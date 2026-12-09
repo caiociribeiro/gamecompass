@@ -98,7 +98,7 @@ export function Dashboard() {
         <p className="lede" style={{ margin: 0 }}>
           {ready
             ? "Seu perfil está preenchido. Confira a afinidade e as pendências técnicas de cada título."
-            : "Complete seu perfil e explore os jogos consultados na Steam."}
+            : "Complete seu perfil e explore os jogos do catálogo."}
         </p>
       </div>
 

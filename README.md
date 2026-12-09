@@ -9,7 +9,7 @@ Protótipo do TCC. O catálogo tem 120 jogos reais e um índice manual de 327 CP
 ```text
 Navegador (React, :5173) ──/api──▶ API FastAPI (:8000) ──▶ Neo4j (jogos, peças, contas)
                                         │
-                                        └──▶ Steam (busca por nome e jogos fora do catálogo, com cache)
+                                        └──▶ Steam (complemento: busca além do catálogo e jogos fora dele, com cache)
 
 Pipeline Python (scripts/) ──▶ coleta na Steam, interpreta requisitos, cruza com o índice de hardware ──▶ Neo4j
 ```

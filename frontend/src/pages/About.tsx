@@ -7,14 +7,15 @@ export function About() {
       <PageHeader
         eyebrow="Sobre"
         title="GameCompass conectado"
-        lede="Jogos consultados na Steam e CPUs e GPUs lidas do catálogo no Neo4j."
+        lede="Jogos, CPUs e GPUs lidos do catálogo do GameCompass no Neo4j."
       />
       <div className="about-panels">
         <section className="panel">
           <h2>Dados dos jogos</h2>
           <p>
-          Pesquise seus jogos pelo nome e escolha suas âncoras. Títulos, capas, gêneros gerais e requisitos vêm da
-          Steam. Categorias de jogabilidade como Plataforma, Roguelike, Tiro e Puzzle são complementadas
+          Pesquise seus jogos pelo nome e escolha suas âncoras. O catálogo do GameCompass reúne 120 jogos, com
+          títulos, gêneros gerais e requisitos coletados das páginas da Steam e revisados. Jogos fora do catálogo
+          são buscados na Steam, e as capas são carregadas de lá. Categorias de jogabilidade como Plataforma, Roguelike, Tiro e Puzzle são complementadas
           pelo GameCompass. As sugestões são consultadas quando você solicitar.
         </p>
         </section>

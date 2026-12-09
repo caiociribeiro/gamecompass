@@ -98,9 +98,11 @@ Efeito nas recomendações:
 | `GET /api/hardware` | CPUs e GPUs `manual_v1` carregadas |
 | `GET /api/games?appids=123,456` | Até 30 jogos, do grafo ou, se faltarem, da Steam |
 | `GET /api/games/{appid}` | Detalhes de um jogo |
-| `GET /api/games/search?q=nome` | Busca por nome na Steam |
-| `GET /api/games/anchors` | Sugestões editoriais de âncora (`data/catalog/anchor_suggestions.json`) |
+| `GET /api/games/search?q=nome` | Busca por nome: primeiro nos títulos do catálogo, depois a Steam completa a lista (até 20, sem repetir) |
+| `GET /api/games/anchors` | Sugestões editoriais de âncora (`data/catalog/anchor_suggestions.json`), lidas do catálogo; a Steam só é consultada para alguma que falte |
 | `GET /api/games/discover` | Candidatos ligados às âncoras por gênero e temática |
+
+A busca por nome ignora maiúsculas, acentos e pontuação; todas as palavras precisam aparecer, e títulos que começam com a busca vêm primeiro. Se a Steam falhar, a busca devolve o que o catálogo achou, com um aviso em `issues`; só responde 502/503 quando o catálogo não achou nada e a Steam falhou.
 
 O cache da Steam guarda até 128 consultas por seis horas, com no máximo três chamadas simultâneas por processo. Falhas ficam visíveis e não viram dados fictícios.
 
