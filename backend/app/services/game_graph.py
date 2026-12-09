@@ -1,6 +1,8 @@
 """Lê o catálogo Game/Genre/Tag e reavalia requisitos com o hardware atual."""
 
 import json
+import re
+import unicodedata
 
 from .hardware import requirements_block
 
@@ -45,6 +47,34 @@ def read_graph_games(driver, database, *, ids=(), anchors=(), genres=(), tags=()
         game["shared_facets"] = row["shared"]
         result.append(game)
     return result
+
+
+TITLES = "MATCH (c:Game) WHERE c.catalog_format = $format RETURN c.id AS id, c.title AS title"
+
+
+def fold(text):
+    """Minúsculas, sem acentos e sem pontuação: "The Witcher® 3:" -> "the witcher 3"."""
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", plain.casefold()).split())
+
+
+def search_graph_titles(driver, database, query, *, limit=20):
+    """Jogos do catálogo cujo título contém todas as palavras da busca; começa-com vem primeiro."""
+    words = fold(query).split()
+    if not words:
+        return []
+    with driver.session(database=database, default_access_mode="READ") as session:
+        rows = session.execute_read(lambda tx: tx.run(TITLES, format="steam_games_v1").data())
+    found = []
+    for row in rows:
+        title = row.get("title")
+        if not isinstance(title, str) or not isinstance(row.get("id"), str):
+            continue
+        folded = fold(title)
+        title_words = folded.split()
+        if all(any(word in part for part in title_words) for word in words):
+            found.append((not folded.startswith(" ".join(words)), folded, row["id"], title))
+    return [{"id": appid, "title": title} for _, _, appid, title in sorted(found)[:limit]]
 
 
 def refresh_requirements(game, context):

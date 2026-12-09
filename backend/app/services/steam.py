@@ -200,12 +200,16 @@ class SteamClient:
 def game_preview(snapshot: Snapshot) -> dict:
     """Identidade e capa reais, sem processar requisitos ou consultar hardware."""
     data = snapshot.data
-    image = data.get("header_image")
-    parsed = urlsplit(image) if isinstance(image, str) else None
-    image = image if parsed and parsed.scheme == "https" and parsed.hostname and parsed.hostname.endswith((".steamstatic.com", ".steamcdn-a.akamaihd.net")) else None
     appid = str(data["steam_appid"])
-    return {"id": appid, "title": data["name"], "image_url": image,
+    return {"id": appid, "title": data["name"], "image_url": steam_image(data.get("header_image")),
             "store_url": f"https://store.steampowered.com/app/{appid}/"}
+
+
+def steam_image(image) -> str | None:
+    """Só aceita capas servidas por HTTPS pelos domínios de imagem da Steam."""
+    parsed = urlsplit(image) if isinstance(image, str) else None
+    ok = parsed and parsed.scheme == "https" and parsed.hostname and parsed.hostname.endswith((".steamstatic.com", ".steamcdn-a.akamaihd.net"))
+    return image if ok else None
 
 
 def normalize_game(snapshot: Snapshot, context: dict | None) -> dict:
