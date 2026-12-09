@@ -97,6 +97,22 @@ docker compose down
 
 O `down` encerra os serviços e preserva os volumes. **Não use `docker compose down -v`**: o `-v` apaga o volume do Neo4j, com contas, catálogo e interações.
 
+### Backup das contas
+
+O catálogo volta sozinho a partir dos arquivos versionados; as contas não. Para guardar contas, perfis, reações e a lista quero jogar:
+
+```bash
+docker compose run --rm data python scripts/backup_accounts.py export
+```
+
+O arquivo vai para `data/backups/contas-<data>.json`, fora do Git e legível só pelo seu usuário, porque tem e-mails e hashes de senha. Para restaurar (num banco novo, depois de o catálogo carregar):
+
+```bash
+docker compose run --rm data python scripts/backup_accounts.py restore --input data/backups/contas-<data>.json
+```
+
+Restaurar de novo não duplica nada. Sessões não entram no backup: cada pessoa só precisa entrar de novo. Reações a jogos que saíram do catálogo são contadas como puladas.
+
 ## Limites do protótipo
 
 - **Afinidade:** os pesos são heurísticos e não representam probabilidade. A avaliação com usuários ainda é necessária.

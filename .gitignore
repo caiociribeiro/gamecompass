@@ -25,6 +25,9 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
+# Backups das contas: têm e-mails e hashes de senha
+data/backups/
+
 # Playwright (teste de ponta a ponta)
 frontend/test-results/
 frontend/playwright-report/
