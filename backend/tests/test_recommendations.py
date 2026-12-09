@@ -23,6 +23,8 @@ class RecommendationDriver(FakeDriver):
         if self.error:
             raise self.error
         self.queries.append((query, params))
+        if 'shared_genres' in query:
+            return FakeResult(self.similar_rows)
         if 'c.catalog_json' not in query:
             return FakeResult(self.rows)
         ids, excluded = params.get('ids', []), params.get('excluded', [])
@@ -94,6 +96,17 @@ class RecommendationApiTests(unittest.TestCase):
         self.assertEqual(sum('c.catalog_json' not in query for query, _ in self.driver.queries), 1)
         self.assertEqual(self.steam.calls, [])
         self.assertEqual(len(data['anchors']), 3)
+
+    def test_upgrades_list_single_swaps_for_games_that_match_but_do_not_run(self):
+        data = self.client.post('/api/recommendations', json=self.payload).json()
+        self.assertEqual(data['upgrades'], [])
+        self.payload['hardware']['ramGb'] = 4
+        data = self.client.post('/api/recommendations', json=self.payload).json()
+        self.assertEqual({m['game']['id'] for m in data['excluded']}, {'104', '105'})
+        ram = next(item for item in data['upgrades'] if item['kind'] == 'RAM')
+        self.assertEqual(ram['count'], 2)
+        self.assertEqual(ram['steps'][-1]['models'][0]['name'], '8 GB de RAM no total')
+        self.assertEqual(data['calculation']['engine_version'], 'rules_v1')
 
     def test_detail_comparison_matches_recommendation_and_old_flat_scores_are_not_trusted(self):
         self.driver.games['104']['min_gpu_score'] = 1

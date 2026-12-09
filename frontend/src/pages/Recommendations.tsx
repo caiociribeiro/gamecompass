@@ -15,6 +15,7 @@ import { HeartIcon } from "../components/PixelIcons"
 import { useGridCols, usePerRow } from "../lib/useGridCols"
 import { LoadingBar } from "../components/PhaseOverlay"
 import { StepNav } from "../components/StepNav"
+import { UpgradePanel } from "../components/UpgradePanel"
 import "../styles/results.css"
 import { apiError } from "../lib/api"
 import type { GameMatch, Reaction } from "../types"
@@ -177,6 +178,7 @@ export function Recommendations() {
             <span className="tg p">{result.pending.length} com validação pendente</span>
             <span className="tg r">{result.excluded.length} com restrições identificadas</span>
           </div>
+          <UpgradePanel options={recommendations?.upgrades ?? []} excluded={result.excluded.length} />
           <div className="flt">
             <label className="flt-name">
               Filtrar a lista

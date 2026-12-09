@@ -139,7 +139,17 @@ export type CalculationMetadata = {
   hardware_sha256: string | null
   curation_sha256: string | null
 }
+/** Troca de uma peça só e os jogos (que combinam, mas não rodam) que ela libera. Calculada fora do rules_v1. */
+export type UpgradeStep = {
+  level: number
+  count: number
+  models: { name: string; partId: string | null }[]
+  games: { id: string; title: string }[]
+}
+export type UpgradeOption = { kind: "CPU" | "GPU" | "RAM"; label: string; count: number; steps: UpgradeStep[] }
+
 export type RecommendationResult = RecommendationGroups & {
+  upgrades?: UpgradeOption[]
   anchors: Game[]
   issues: { appid: string; message: string }[]
   source: string
@@ -151,4 +161,16 @@ export type ComparisonResult = {
   issues: { appid: string; message: string }[]
   calculation: CalculationMetadata
   interactions?: InteractionSummary
+}
+
+/** Jogo do catálogo parecido com o da ficha (gêneros, temáticas e estúdio em comum). */
+export type SimilarGame = {
+  id: string
+  title: string
+  image_url: string | null
+  developer: string | null
+  year: number | null
+  shared_genres: string[]
+  shared_themes: string[]
+  same_developer: boolean
 }

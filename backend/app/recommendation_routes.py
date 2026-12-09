@@ -9,6 +9,7 @@ from .catalog_routes import context_or_pending, game_collection, discover_collec
 from .schemas.recommendations import ComparisonInput, RecommendationInput, SteamID
 from .services.hardware import read_hardware, matching_context, MANUAL_SCORE_VERSION
 from .services.recommendation_engine import ENGINE_VERSION, MIN_AFFINITY, build_recommendations, describe_match
+from .services.upgrade_advisor import upgrade_options
 
 router = APIRouter(prefix='/api', tags=['Recomendações'])
 
@@ -88,8 +89,10 @@ def recommendations(profile: RecommendationInput, request: Request):
     by_id.update({game['id']: game for game in reactions['games']})
     by_id.update({game['id']: game for game in anchors})
     result = build_recommendations(reactions['user'], list(by_id.values()), hardware)
+    # Fora do rules_v1: só conta quantos jogos de `excluded` passariam a rodar com uma peça trocada.
+    upgrades = upgrade_options(reactions['user'], result['excluded'], hardware)
     result = {group: with_reactions(matches, reactions['reacted']) for group, matches in result.items()}
-    return {**result, 'anchors': anchors, 'issues': [*issues, *candidates['issues'], *reactions['issues']],
+    return {**result, 'upgrades': upgrades, 'anchors': anchors, 'issues': [*issues, *candidates['issues'], *reactions['issues']],
         'source': candidates.get('source', 'steam'), 'calculation': calculation_metadata(context),
         'interactions': reactions['summary']}
 
