@@ -8,6 +8,7 @@ import { useCatalog } from "../context/CatalogContext"
 import { useSession } from "../context/SessionContext"
 import { useSound } from "../context/SoundContext"
 import { OPERATING_SYSTEMS, RAM_OPTIONS, WINDOWS_VERSIONS } from "../data/hardware"
+import { detectBrowserHardware, type BrowserHardware } from "../lib/detectHardware"
 import { hardwareSummary } from "../lib/hardware"
 import { rankParts, surveyLabel } from "../lib/hardwareRank"
 import gpuSurvey from "../data/steamGpuSurvey.json"
@@ -48,6 +49,8 @@ export function Hardware() {
   const [saved, setSaved] = useState(false)
   const [justFilled, setJustFilled] = useState<number | null>(null)
   const lastSent = useRef<string | null>(null)
+  const [detected, setDetected] = useState<BrowserHardware | null>(null)
+  const [detecting, setDetecting] = useState(false)
   const stored = user?.hardware
   const cpuKnown = hardware.CPU.some((part) => part.id === cpuId)
   const gpuKnown = hardware.GPU.some((part) => part.id === gpuId)
@@ -96,6 +99,24 @@ export function Hardware() {
   ]
   const filled = slotValues.filter(Boolean).length
   const changed = (slot: number) => { setSaved(false); setJustFilled(slot) }
+  // Só roda com o clique: lê o que o navegador informa e preenche o que deu para identificar.
+  const detect = async () => {
+    setDetecting(true)
+    try {
+      const found = await detectBrowserHardware(hardware.GPU)
+      setDetected(found)
+      if (found.gpu.status === "found" && found.gpu.options.length === 1) { setGpuId(found.gpu.options[0].id); changed(1) }
+      if (found.os) {
+        if (found.os !== os) setWindowsVersion("")
+        setOs(found.os)
+        if (found.os === "Windows" && found.windowsVersion) setWindowsVersion(found.windowsVersion)
+        changed(3)
+      }
+    } finally {
+      setDetecting(false)
+    }
+  }
+  const gpu = detected?.gpu
 
   return (
     <div className="page">
@@ -118,6 +139,53 @@ export function Hardware() {
       <button type="button" className="btn ghost small" disabled={hardwareLoading} onClick={refresh}>
         Atualizar catálogo
       </button>
+      <section className="panel detect-panel" aria-labelledby="detect-title">
+        <h2 id="detect-title">Detectar pelo navegador</h2>
+        <p>
+          O navegador pode informar a placa de vídeo e o sistema. O processador ele não revela, e a memória vem só
+          aproximada; esses dois você escolhe abaixo. Nada é enviado: a leitura acontece aqui mesmo.
+        </p>
+        <button type="button" className="btn ghost small" disabled={gpuUnavailable || detecting} onClick={() => { void detect() }}>
+          {detecting ? "Detectando…" : detected ? "Detectar de novo" : "Detectar pelo navegador"}
+        </button>
+        {detected && gpu && (
+          <ul className="plain-list detect-list" role="status">
+            <li>
+              <b>Placa de vídeo:</b>{" "}
+              {gpu.status === "found" && gpu.options.length === 1 && <>{gpu.options[0].name}, preenchida. Confira se está certa.</>}
+              {gpu.status === "found" && gpu.options.length > 1 && (
+                <>
+                  o navegador informou “{gpu.renderer}”, e o catálogo tem mais de uma versão. Escolha a sua:
+                  <span className="chips detect-chips">
+                    {gpu.options.map((option) => (
+                      <button key={option.id} type="button" className={`chip${gpuId === option.id ? " on" : ""}`} aria-pressed={gpuId === option.id}
+                        onClick={() => { play("select"); setGpuId(option.id); changed(1) }}>
+                        {option.name}
+                      </button>
+                    ))}
+                  </span>
+                </>
+              )}
+              {gpu.status === "notebook" && <>“{gpu.renderer}” é de notebook, e o catálogo ainda não trata notebooks à parte. Escolha a mais próxima abaixo.</>}
+              {gpu.status === "unknown" && <>o navegador informou “{gpu.renderer}”, mas esse modelo não está no catálogo. Escolha abaixo.</>}
+              {gpu.status === "none" && <>o navegador não informou. Escolha abaixo.</>}
+            </li>
+            <li>
+              <b>Sistema:</b>{" "}
+              {detected.os === "Windows" && detected.windowsVersion && <>Windows {detected.windowsVersion}, preenchido.</>}
+              {detected.os === "Windows" && !detected.windowsVersion && <>Windows, preenchido. Escolha a versão abaixo.</>}
+              {detected.os && detected.os !== "Windows" && <>{detected.os}, preenchido.</>}
+              {!detected.os && <>o navegador não informou. Escolha abaixo.</>}
+            </li>
+            <li>
+              <b>Processador e memória:</b>{" "}
+              {detected.memoryHintGb
+                ? <>o navegador indica cerca de {detected.memoryHintGb} GB{detected.memoryHintGb === 8 ? " ou mais" : ""} de memória, sem precisão; escolha os dois abaixo.</>
+                : <>o navegador não informa; escolha abaixo.</>}
+            </li>
+          </ul>
+        )}
+      </section>
       <div className="pc-cols">
         <aside className="pc" aria-label="Seu computador montado">
           <div className={`pc-mon${filled === 4 ? " on" : ""}`}>

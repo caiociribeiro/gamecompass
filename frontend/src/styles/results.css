@@ -244,3 +244,10 @@ details.below-cut > p.hint { margin-top: 0; }
   .below-parts li { grid-template-columns: 1fr auto; }
   .below-parts li > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* detecção do computador pelo navegador (Fase 3) */
+.detect-panel { margin: 14px 0; }
+.detect-panel h2 { font-size: 14px; margin-bottom: 8px; }
+.detect-list { margin-top: 12px; }
+.plain-list.detect-list li { display: block; }
+.detect-chips { display: flex; margin-top: 8px; }
