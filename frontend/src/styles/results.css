@@ -183,6 +183,7 @@ details.excluded li span { color: var(--muted); }
 .pc-saved.error { color: var(--red); animation: none; }
 .history-sub { margin: 14px 0 6px; color: var(--muted); }
 .history-eye { display: inline-block; width: 22px; text-align: center; color: var(--cyan); flex: none; }
+.history-star { display: inline-block; width: 22px; text-align: center; color: var(--yellow); flex: none; }
 
 /* escolha do personagem na Conta */
 /* Quadrados iguais, largos o bastante para o nome mais comprido ("Cavaleiro") caber inteiro. */

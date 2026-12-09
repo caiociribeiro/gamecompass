@@ -114,6 +114,8 @@ export type Interaction = {
   reactedAt: number | null
   firstViewedAt: number | null
   lastViewedAt: number | null
+  /** Quando entrou na lista quero jogar; null quando não está nela. */
+  wishlistedAt?: number | null
 }
 export type InteractionSummary = { authenticated: boolean; likedAnchors: string[]; hidden: string[] }
 export type GameMatch = {

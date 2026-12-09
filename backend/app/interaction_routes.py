@@ -1,11 +1,11 @@
-"""Visualizações e reações (curtir/não curtir) do usuário da sessão em jogos do catálogo."""
+"""Visualizações, reações (curtir/não curtir) e lista quero jogar do usuário da sessão em jogos do catálogo."""
 
 import time
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
 from .auth_routes import authenticated, database, same_origin, store_of
-from .schemas.auth import ReactionInput
+from .schemas.auth import ReactionInput, WishlistInput
 from .schemas.recommendations import SteamID
 
 router = APIRouter(prefix='/api/me', tags=['Interações'], dependencies=[Depends(same_origin)])
@@ -32,6 +32,16 @@ def reaction(appid: SteamID, payload: ReactionInput, request: Request):
     user, _ = authenticated(request)
     found = database(lambda: store_of(request).set_reaction(
         user_id=user['id'], game_id=appid, reaction=payload.reaction, now=int(time.time())))
+    if found is None:
+        raise HTTPException(404, NOT_IN_CATALOG)
+    return found
+
+
+@router.put('/games/{appid}/wishlist')
+def wishlist(appid: SteamID, payload: WishlistInput, request: Request):
+    user, _ = authenticated(request)
+    found = database(lambda: store_of(request).set_wishlist(
+        user_id=user['id'], game_id=appid, saved=payload.saved, now=int(time.time())))
     if found is None:
         raise HTTPException(404, NOT_IN_CATALOG)
     return found

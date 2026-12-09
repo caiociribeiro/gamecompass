@@ -59,6 +59,12 @@ class ProfilePatch(BaseModel):
         return list(dict.fromkeys(value))
 
 
+class WishlistInput(BaseModel):
+    """Marca ou desmarca o jogo na lista quero jogar."""
+    model_config = ConfigDict(extra='forbid')
+    saved: bool
+
+
 class ReactionInput(BaseModel):
     """Reação a um jogo; None remove a reação sem apagar as visualizações."""
     model_config = ConfigDict(extra='forbid')

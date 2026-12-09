@@ -118,6 +118,27 @@ class UserStoreNeo4jTests(unittest.TestCase):
         self.store.set_reaction(user_id=ana['id'], game_id=other, reaction=None, now=now)
         self.assertEqual(self.store.list_interactions(ana['id']), [])
 
+    def test_wishlist_survives_clearing_history(self):
+        now = int(time.time())
+        ana = self.store.create_user(name='Ana', email=self.email('wish'), password_hash='hash', now=now)
+        with self.driver.session(database=settings.neo4j_database) as session:
+            rows = session.run("MATCH (g:Game) RETURN g.id AS id ORDER BY g.id LIMIT 2").data()
+        if len(rows) < 2:
+            self.skipTest('Catálogo de jogos não carregado no Neo4j.')
+        kept, gone = rows[0]['id'], rows[1]['id']
+        saved = self.store.set_wishlist(user_id=ana['id'], game_id=kept, saved=True, now=now)
+        self.assertEqual((saved['wishlistedAt'], saved['views']), (now, 0))
+        self.assertEqual(self.store.set_wishlist(user_id=ana['id'], game_id=kept, saved=True, now=now + 9)['wishlistedAt'], now)
+        self.store.record_view(user_id=ana['id'], game_id=kept, now=now + 1)
+        self.store.set_reaction(user_id=ana['id'], game_id=kept, reaction='liked', now=now + 2)
+        self.store.record_view(user_id=ana['id'], game_id=gone, now=now + 3)
+        self.assertEqual(self.store.clear_interactions(ana['id']), 2)
+        items = self.store.list_interactions(ana['id'])
+        self.assertEqual([(i['gameId'], i['views'], i['reaction'], i['lastViewedAt'], i['wishlistedAt']) for i in items],
+                         [(kept, 0, None, None, now)])
+        self.assertIsNone(self.store.set_wishlist(user_id=ana['id'], game_id=kept, saved=False, now=now)['wishlistedAt'])
+        self.assertEqual(self.store.list_interactions(ana['id']), [])
+
 
 if __name__ == '__main__':
     unittest.main()

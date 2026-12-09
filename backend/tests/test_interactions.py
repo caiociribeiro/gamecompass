@@ -1,4 +1,4 @@
-"""Visualizações e reações: rotas, isolamento entre contas e efeito nas recomendações (regra A).
+"""Visualizações, reações e lista quero jogar: rotas, isolamento entre contas e efeito nas recomendações (regra A).
 
 O Neo4j é substituído por um repositório em memória com o mesmo contrato de UserStore. A parte
 Cypher é verificada em test_users_neo4j.py (GAMECOMPASS_TEST_NEO4J=1).
@@ -31,7 +31,7 @@ class InteractionStore(MemoryStore):
     def _row(self, user_id, game_id):
         rel = self.links[(user_id, game_id)]
         found = interaction_from({'game_id': game_id, 'title': self.known[game_id], 'rel': rel})
-        if not found['reaction'] and not found['views']:
+        if not found['reaction'] and not found['views'] and not found['wishlistedAt']:
             del self.links[(user_id, game_id)]
         return found
 
@@ -53,6 +53,14 @@ class InteractionStore(MemoryStore):
         rel['reaction'], rel['reacted_at'] = reaction, (now if reaction else None)
         return self._row(user_id, game_id)
 
+    def set_wishlist(self, *, user_id, game_id, saved, now):
+        self._check()
+        if game_id not in self.known:
+            return None
+        rel = self._link(user_id, game_id)
+        rel['wishlisted_at'] = (rel.get('wishlisted_at') or now) if saved else None
+        return self._row(user_id, game_id)
+
     def list_interactions(self, user_id):
         self._check()
         return [self._row(u, g) for (u, g) in list(self.links) if u == user_id]
@@ -61,7 +69,10 @@ class InteractionStore(MemoryStore):
         self._check()
         mine = [key for key in self.links if key[0] == user_id]
         for key in mine:
-            del self.links[key]
+            if self.links[key].get('wishlisted_at'):
+                self.links[key] = {'views': 0, 'wishlisted_at': self.links[key]['wishlisted_at']}
+            else:
+                del self.links[key]
         return len(mine)
 
 
@@ -154,6 +165,38 @@ class InteractionApiTests(unittest.TestCase):
         self.assertEqual(len(self.client.get('/api/me/interactions').json()['items']), 2)
         self.assertEqual(self.client.delete('/api/me/interactions').json(), {'removed': 2})
         self.assertEqual(self.client.get('/api/me/interactions').json()['items'], [])
+
+    def test_wishlist_is_saved_apart_from_reactions_and_survives_clearing_history(self):
+        saved = self.client.put('/api/me/games/105/wishlist', json={'saved': True}).json()
+        self.assertEqual((saved['gameId'], saved['views'], saved['reaction']), ('105', 0, None))
+        self.assertIsNotNone(saved['wishlistedAt'])
+        # Marcar de novo não muda a data original.
+        again = self.client.put('/api/me/games/105/wishlist', json={'saved': True}).json()
+        self.assertEqual(again['wishlistedAt'], saved['wishlistedAt'])
+        self.client.post('/api/me/games/105/view')
+        self.client.put('/api/me/games/105/reaction', json={'reaction': 'liked'})
+        self.client.post('/api/me/games/104/view')
+        self.assertEqual(self.client.delete('/api/me/interactions').json(), {'removed': 2})
+        items = self.client.get('/api/me/interactions').json()['items']
+        self.assertEqual([(i['gameId'], i['views'], i['reaction'], i['wishlistedAt']) for i in items],
+                         [('105', 0, None, saved['wishlistedAt'])])
+        removed = self.client.put('/api/me/games/105/wishlist', json={'saved': False}).json()
+        self.assertIsNone(removed['wishlistedAt'])
+        self.assertEqual(self.client.get('/api/me/interactions').json()['items'], [])
+
+    def test_wishlist_does_not_change_recommendations(self):
+        before = self.client.post('/api/recommendations', json=self.payload).json()
+        self.client.put('/api/me/games/104/wishlist', json={'saved': True})
+        after = self.client.post('/api/recommendations', json=self.payload).json()
+        self.assertEqual(self.ids(after), self.ids(before))
+        self.assertEqual(after['interactions'], before['interactions'])
+
+    def test_wishlist_input_is_validated(self):
+        anonymous = self.new_client()
+        self.assertEqual(anonymous.put('/api/me/games/104/wishlist', json={'saved': True}).status_code, 401)
+        self.assertEqual(self.client.put('/api/me/games/104/wishlist', json={}).status_code, 422)
+        self.assertEqual(self.client.put('/api/me/games/104/wishlist', json={'saved': True, 'x': 1}).status_code, 422)
+        self.assertEqual(self.client.put('/api/me/games/999999/wishlist', json={'saved': True}).status_code, 404)
 
     def test_database_failure_is_a_503(self):
         self.store.error = ServiceUnavailable('Fixture sem banco')
