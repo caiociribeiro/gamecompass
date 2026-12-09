@@ -38,11 +38,12 @@ def account_from(row: dict) -> dict:
 
 
 def interaction_from(row: dict) -> dict:
-    """Formato público de uma interação: só o jogo, a reação, as visualizações e as datas."""
+    """Formato público de uma interação: só o jogo, a reação, as visualizações, a lista quero jogar e as datas."""
     rel = row["rel"]
     return {"gameId": row["game_id"], "title": row.get("title"), "reaction": rel.get("reaction"),
             "views": int(rel.get("views") or 0), "reactedAt": rel.get("reacted_at"),
-            "firstViewedAt": rel.get("first_viewed_at"), "lastViewedAt": rel.get("last_viewed_at")}
+            "firstViewedAt": rel.get("first_viewed_at"), "lastViewedAt": rel.get("last_viewed_at"),
+            "wishlistedAt": rel.get("wishlisted_at")}
 
 
 def profile_properties(changes: dict) -> dict:
@@ -165,13 +166,22 @@ class UserStore:
             " RETURN g.id AS game_id, g.title AS title, r {.*} AS rel",
             uid=user_id, gid=game_id, reaction=reaction, now=now)
 
+    def set_wishlist(self, *, user_id: str, game_id: str, saved: bool, now: int) -> dict | None:
+        """Lista quero jogar: só marca o jogo; não entra no cálculo das sugestões."""
+        return self._interaction(
+            "MATCH (u:User {id: $uid}), (g:Game {id: $gid}) MERGE (u)-[r:INTERACTED]->(g)"
+            " ON CREATE SET r.views = 0"
+            " SET r.wishlisted_at = CASE WHEN $saved THEN coalesce(r.wishlisted_at, $now) ELSE NULL END"
+            " RETURN g.id AS game_id, g.title AS title, r {.*} AS rel",
+            uid=user_id, gid=game_id, saved=saved, now=now)
+
     def _interaction(self, query: str, **params) -> dict | None:
         rows = self._run(query, **params)
         if not rows:
             return None
         found = interaction_from(rows[0])
-        if not found["reaction"] and not found["views"]:
-            # Reação removida de um jogo nunca visto: não deixa uma relação vazia no grafo.
+        if not found["reaction"] and not found["views"] and not found["wishlistedAt"]:
+            # Reação ou marcação removida de um jogo nunca visto: não deixa uma relação vazia no grafo.
             self._run("MATCH (:User {id: $uid})-[r:INTERACTED]->(:Game {id: $gid}) DELETE r",
                       uid=params["uid"], gid=params["gid"])
         return found
@@ -179,9 +189,16 @@ class UserStore:
     def list_interactions(self, user_id: str) -> list[dict]:
         rows = self._run(
             "MATCH (:User {id: $uid})-[r:INTERACTED]->(g:Game) RETURN g.id AS game_id, g.title AS title, r {.*} AS rel"
-            " ORDER BY coalesce(r.reacted_at, r.last_viewed_at, 0) DESC, g.id", uid=user_id)
+            " ORDER BY coalesce(r.reacted_at, r.last_viewed_at, r.wishlisted_at, 0) DESC, g.id", uid=user_id)
         return [interaction_from(row) for row in rows]
 
     def clear_interactions(self, user_id: str) -> int:
-        rows = self._run("MATCH (:User {id: $uid})-[r:INTERACTED]->(:Game) DELETE r RETURN count(r) AS removed", uid=user_id)
+        """Apaga visualizações e reações; a lista quero jogar fica, porque é escolha da pessoa e não histórico."""
+        rows = self._run(
+            "MATCH (:User {id: $uid})-[r:INTERACTED]->(:Game)"
+            " WITH r, r.wishlisted_at IS NOT NULL AS keep"
+            " FOREACH (_ IN CASE WHEN keep THEN [1] ELSE [] END |"
+            "   SET r.views = 0 REMOVE r.reaction, r.reacted_at, r.first_viewed_at, r.last_viewed_at)"
+            " FOREACH (_ IN CASE WHEN keep THEN [] ELSE [1] END | DELETE r)"
+            " RETURN count(*) AS removed", uid=user_id)
         return int(rows[0]["removed"]) if rows else 0

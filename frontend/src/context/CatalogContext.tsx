@@ -22,7 +22,10 @@ type CatalogValue = {
   /** Verdadeiro quando uma curtida foi salva depois do último cálculo: a afinidade ainda não a considera. */
   reactionsStale: boolean
   reactToGame: (appid: string, reaction: Reaction | null) => Promise<void>
-  recordView: (appid: string) => void
+  /** Registra a visualização e devolve a interação gravada (null se não foi possível). */
+  recordView: (appid: string) => Promise<Interaction | null>
+  /** Marca ou desmarca o jogo na lista quero jogar; não muda as sugestões. */
+  setWishlist: (appid: string, saved: boolean) => Promise<Interaction>
   clearHistory: () => Promise<number>
 }
 /** Duração da queda do card não curtido; sem animação para quem pede movimento reduzido. */
@@ -125,8 +128,10 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   }, [])
   const recordView = useCallback((appid: string) => {
     // Registro silencioso: jogo fora do catálogo ou falha de rede não devem atrapalhar a leitura.
-    apiPost(`/me/games/${encodeURIComponent(appid)}/view`, {}).catch(() => undefined)
+    return apiPost<Interaction>(`/me/games/${encodeURIComponent(appid)}/view`, {}).catch(() => null)
   }, [])
+  const setWishlist = useCallback((appid: string, saved: boolean) =>
+    apiPut<Interaction>(`/me/games/${encodeURIComponent(appid)}/wishlist`, { saved }), [])
   const clearHistory = useCallback(async () => {
     const result = await apiDelete<{ removed: number }>("/me/interactions")
     setReactions({})
@@ -196,9 +201,9 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => ({ games, hardware, gamesLoading: anchorLoading || discoveryLoading,
     hardwareLoading, gamesError, hardwareError, gameIssues, discovered: Boolean(recommendations), leaving,
     candidateSource: recommendations?.source ?? null, recommendations, calculationKey,
-    refresh, loadGame, compareGame, discoverGames, reactions, reactionsStale, reactToGame, recordView, clearHistory }), [games, hardware, anchorLoading, discoveryLoading,
+    refresh, loadGame, compareGame, discoverGames, reactions, reactionsStale, reactToGame, recordView, setWishlist, clearHistory }), [games, hardware, anchorLoading, discoveryLoading,
     hardwareLoading, gamesError, hardwareError, gameIssues, recommendations, calculationKey, refresh, loadGame, compareGame, discoverGames,
-    reactions, reactionsStale, reactToGame, recordView, clearHistory, leaving])
+    reactions, reactionsStale, reactToGame, recordView, setWishlist, clearHistory, leaving])
   return <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>
 }
 export function useCatalog() {

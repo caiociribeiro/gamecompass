@@ -85,6 +85,10 @@ ul, ol { margin: 0; padding: 0; }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .btn.ghost { background: var(--panel2); color: #fff; }
 .btn.ghost:hover { background: var(--panel3); color: #fff; }
+.wish-btn { margin-left: 12px; }
+.wish-btn[aria-pressed="true"] { color: var(--yellow); }
+/* A fonte pixel não tem a estrela; ela vem da fonte do texto, um pouco maior. */
+.wish-star { font: 22px/1 var(--body); vertical-align: -3px; }
 .btn.danger { background: var(--red-soft); color: var(--ink); }
 .btn.small { font-size: 13px; padding: 8px 10px; border-width: 3px; box-shadow: 3px 3px 0 var(--ink); }
 .btn[disabled], .btn:disabled {

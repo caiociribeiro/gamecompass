@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { PageHeader } from "../components/PageHeader"
 import { useCatalog } from "../context/CatalogContext"
 import { useSession } from "../context/SessionContext"
@@ -16,7 +16,7 @@ export function Account() {
   const [nameNote, setNameNote] = useState<string | null>(null)
   const [passwordNote, setPasswordNote] = useState<string | null>(null)
   const [confirmClear, setConfirmClear] = useState(false)
-  const { reactToGame, clearHistory } = useCatalog()
+  const { reactToGame, setWishlist, clearHistory } = useCatalog()
   const [history, setHistory] = useState<Interaction[] | null>(null)
   const [historyNote, setHistoryNote] = useState<string | null>(null)
   const [confirmHistory, setConfirmHistory] = useState(false)
@@ -32,8 +32,12 @@ export function Account() {
     return () => controller.abort()
   }, [userId])
   if (!user) return null
-  const reacted = (history ?? []).filter((item) => item.reaction)
-  const viewedOnly = (history ?? []).filter((item) => !item.reaction && item.views > 0)
+  // A lista quero jogar é guardada na mesma relação, mas não é histórico: fica fora das contagens e da limpeza.
+  const wishlist = (history ?? []).filter((item) => item.wishlistedAt)
+    .sort((a, b) => (b.wishlistedAt ?? 0) - (a.wishlistedAt ?? 0))
+  const seen = (history ?? []).filter((item) => item.reaction || item.views > 0)
+  const reacted = seen.filter((item) => item.reaction)
+  const viewedOnly = seen.filter((item) => !item.reaction)
 
   return (
     <div className="page narrow">
@@ -161,6 +165,34 @@ export function Account() {
       </section>
 
       <section className="panel account-panel">
+        <h2>Quero jogar</h2>
+        <p>Jogos que você guardou na ficha para ver depois. A lista não muda as sugestões e continua mesmo se você limpar o histórico.</p>
+        {history !== null && wishlist.length === 0 && (
+          <p className="hint">Nenhum jogo na lista. Use o botão "Quero jogar" na ficha de um jogo.</p>
+        )}
+        {wishlist.length > 0 && (
+          <ul className="plain-list history-list">
+            {wishlist.map((item) => (
+              <li key={item.gameId}>
+                <span className="history-game">
+                  <span className="history-star" aria-hidden="true">★</span>
+                  <Link to={`/app/jogos/${encodeURIComponent(item.gameId)}`}>{item.title ?? `Jogo ${item.gameId}`}</Link>
+                </span>
+                <button type="button" className="btn ghost small" onClick={() => {
+                  setHistoryNote(null)
+                  setWishlist(item.gameId, false)
+                    .then(() => setHistory((current) => (current ?? []).map((entry) => entry.gameId === item.gameId ? { ...entry, wishlistedAt: null } : entry)))
+                    .catch((error) => setHistoryNote(apiError(error)))
+                }}>
+                  Tirar da lista
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="panel account-panel">
         <h2>Histórico de jogos</h2>
         <p>
           Guardamos só o código do jogo, se você curtiu ou não, quantas vezes abriu a página dele e as datas. Jogos que
@@ -168,7 +200,7 @@ export function Account() {
         </p>
         {history === null && !historyNote && <p className="hint" role="status">Carregando o histórico…</p>}
         {history !== null && (
-          <p className="hint">{history.length} {history.length === 1 ? "jogo visto" : "jogos vistos"} · {reacted.length} com reação.</p>
+          <p className="hint">{seen.length} {seen.length === 1 ? "jogo visto" : "jogos vistos"} · {reacted.length} com reação.</p>
         )}
         {reacted.length > 0 && (
           <ul className="plain-list history-list">
@@ -213,7 +245,11 @@ export function Account() {
             <p className="form-error">Tem certeza? Isso não pode ser desfeito.</p>
             <button type="button" className="btn danger" onClick={() => {
               clearHistory()
-                .then((removed) => { setHistory([]); setHistoryNote(`Histórico removido (${removed} ${removed === 1 ? "registro" : "registros"}).`) })
+                .then((removed) => {
+                  // A lista quero jogar sobrevive à limpeza; o resto da relação zera.
+                  setHistory((current) => (current ?? []).filter((item) => item.wishlistedAt)
+                    .map((item) => ({ ...item, reaction: null, reactedAt: null, views: 0, firstViewedAt: null, lastViewedAt: null })))
+                  setHistoryNote(`Histórico removido (${removed} ${removed === 1 ? "registro" : "registros"}).`) })
                 .catch((error) => setHistoryNote(apiError(error)))
                 .finally(() => setConfirmHistory(false))
             }}>
@@ -222,7 +258,7 @@ export function Account() {
             <button type="button" className="btn ghost" onClick={() => setConfirmHistory(false)}>Cancelar</button>
           </div>
         ) : (
-          <button type="button" className="btn ghost" disabled={!history?.length} onClick={() => setConfirmHistory(true)}>
+          <button type="button" className="btn ghost" disabled={!seen.length} onClick={() => setConfirmHistory(true)}>
             Limpar histórico de jogos
           </button>
         )}

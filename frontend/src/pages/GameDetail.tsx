@@ -25,7 +25,7 @@ export function GameDetail() {
     }
   }
   const { user } = useSession()
-  const { hardware, compareGame, recommendations, calculationKey, reactions, reactionsStale, reactToGame, recordView } = useCatalog()
+  const { hardware, compareGame, recommendations, calculationKey, reactions, reactionsStale, reactToGame, recordView, setWishlist } = useCatalog()
   const cached = recommendations && [...recommendations.items, ...recommendations.pending, ...recommendations.excluded].find((item) => item.game.id === id)
   const [computed, setComputed] = useState<{ key: string; match: GameMatch } | null>(null)
   const matchKey = JSON.stringify([id, calculationKey])
@@ -38,12 +38,17 @@ export function GameDetail() {
   useEffect(() => setTab("comparison"), [id])
   useTitle(game?.title ?? "Jogo")
   const [reactionError, setReactionError] = useState<string | null>(null)
+  // Estado da lista quero jogar, conhecido pela resposta do registro de visualização; null enquanto não se sabe.
+  const [wish, setWish] = useState<{ id: string; saved: boolean } | null>(null)
+  const [wishBusy, setWishBusy] = useState(false)
+  const [wishError, setWishError] = useState<string | null>(null)
+  const wishlisted = wish && wish.id === id ? wish.saved : null
   const viewed = useRef<string | null>(null)
   useEffect(() => {
     // Uma visualização por abertura da página, mesmo com a renderização dupla do modo de desenvolvimento.
     if (!id || !user || viewed.current === id) return
     viewed.current = id
-    recordView(id)
+    recordView(id).then((found) => { if (found) setWish({ id, saved: Boolean(found.wishlistedAt) }) })
   }, [id, user?.id, recordView])
   const reaction = id && reactions[id] !== undefined ? reactions[id] : match?.reaction
   useEffect(() => {
@@ -109,6 +114,20 @@ export function GameDetail() {
           <a className="btn" href={game.store_url} target="_blank" rel="noreferrer">
             Abrir na Steam <span aria-hidden="true">↗</span>
           </a>
+          {wishlisted !== null && (
+            <button type="button" className="btn ghost wish-btn" aria-pressed={wishlisted} disabled={wishBusy} onClick={() => {
+              setWishError(null)
+              setWishBusy(true)
+              setWishlist(game.id, !wishlisted)
+                .then((found) => setWish({ id: game.id, saved: Boolean(found.wishlistedAt) }))
+                .catch((error) => setWishError(apiError(error)))
+                .finally(() => setWishBusy(false))
+            }}>
+              <span className="wish-star" aria-hidden="true">{wishlisted ? "★" : "☆"}</span> {wishlisted ? "Na lista quero jogar" : "Quero jogar"}
+            </button>
+          )}
+          {wishError && <p className="hint" role="alert">{wishError}</p>}
+          {wishlisted && <p className="hint">Guardado na sua lista, na página Conta. Não muda as sugestões.</p>}
           <div className="affinity-box">
             <div className="affinity-row">
               <div className="meter" aria-hidden="true"><span style={{ width: `${match.affinity}%` }} /></div>
