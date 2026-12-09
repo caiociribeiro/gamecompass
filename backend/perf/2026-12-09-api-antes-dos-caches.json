@@ -1,0 +1,265 @@
+{
+  "measured_at": "2026-12-09T13:28:32+00:00",
+  "base": "http://127.0.0.1:8000",
+  "environment": {
+    "client": "Python 3.14.6",
+    "os": "Linux 7.0.0-44-generic",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1334U",
+    "cores": 12,
+    "api_server": "uvicorn, 4 processos, antes dos caches",
+    "container": {
+      "image": "gamecompass-api",
+      "cpu_limit": "sem limite",
+      "memory_limit": "sem limite"
+    },
+    "note": "cliente, API e Neo4j na mesma máquina"
+  },
+  "latency": [
+    {
+      "source": "Neo4j",
+      "session": "logada",
+      "method": "GET",
+      "path": "/health/neo4j",
+      "first_call_ms": 10.0,
+      "first_call_status": 200,
+      "n": 50,
+      "min_ms": 1.0,
+      "p50_ms": 1.5,
+      "p95_ms": 2.1,
+      "p99_ms": 3.6,
+      "max_ms": 3.6,
+      "mean_ms": 1.5,
+      "errors": 0
+    },
+    {
+      "source": "Neo4j",
+      "session": "logada",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "first_call_ms": 2.2,
+      "first_call_status": 200,
+      "n": 50,
+      "min_ms": 1.6,
+      "p50_ms": 1.9,
+      "p95_ms": 2.5,
+      "p99_ms": 2.6,
+      "max_ms": 2.6,
+      "mean_ms": 2.0,
+      "errors": 0
+    },
+    {
+      "source": "Neo4j",
+      "session": "logada",
+      "method": "GET",
+      "path": "/api/hardware",
+      "first_call_ms": 15.5,
+      "first_call_status": 200,
+      "n": 50,
+      "min_ms": 12.0,
+      "p50_ms": 14.7,
+      "p95_ms": 22.8,
+      "p99_ms": 23.1,
+      "max_ms": 23.1,
+      "mean_ms": 16.2,
+      "errors": 0
+    },
+    {
+      "source": "Neo4j",
+      "session": "logada",
+      "method": "GET",
+      "path": "/api/games?appids=1091500,292030,1245620",
+      "first_call_ms": 24.9,
+      "first_call_status": 200,
+      "n": 50,
+      "min_ms": 24.1,
+      "p50_ms": 30.0,
+      "p95_ms": 37.1,
+      "p99_ms": 44.3,
+      "max_ms": 44.3,
+      "mean_ms": 30.3,
+      "errors": 0
+    },
+    {
+      "source": "Neo4j",
+      "session": "logada",
+      "method": "GET",
+      "path": "/api/games/1245620",
+      "first_call_ms": 24.2,
+      "first_call_status": 200,
+      "n": 50,
+      "min_ms": 21.6,
+      "p50_ms": 26.5,
+      "p95_ms": 34.0,
+      "p99_ms": 38.9,
+      "max_ms": 38.9,
+      "mean_ms": 27.2,
+      "errors": 0
+    },
+    {
+      "source": "Neo4j",
+      "session": "logada",
+      "method": "GET",
+      "path": "/api/me/interactions",
+      "first_call_ms": 26.2,
+      "first_call_status": 200,
+      "n": 50,
+      "min_ms": 2.2,
+      "p50_ms": 2.9,
+      "p95_ms": 3.6,
+      "p99_ms": 7.3,
+      "max_ms": 7.3,
+      "mean_ms": 3.0,
+      "errors": 0
+    },
+    {
+      "source": "Neo4j",
+      "session": "logada",
+      "method": "PATCH",
+      "path": "/api/me/profile",
+      "first_call_ms": 6.5,
+      "first_call_status": 200,
+      "n": 50,
+      "min_ms": 2.8,
+      "p50_ms": 4.5,
+      "p95_ms": 5.9,
+      "p99_ms": 6.5,
+      "max_ms": 6.5,
+      "mean_ms": 4.5,
+      "errors": 0
+    },
+    {
+      "source": "Neo4j",
+      "session": "logada",
+      "method": "POST",
+      "path": "/api/recommendations",
+      "first_call_ms": 265.4,
+      "first_call_status": 200,
+      "n": 50,
+      "min_ms": 141.5,
+      "p50_ms": 159.5,
+      "p95_ms": 221.8,
+      "p99_ms": 231.7,
+      "max_ms": 231.7,
+      "mean_ms": 166.1,
+      "errors": 0
+    },
+    {
+      "source": "Neo4j",
+      "session": "anônima",
+      "method": "POST",
+      "path": "/api/recommendations",
+      "first_call_ms": 157.8,
+      "first_call_status": 200,
+      "n": 50,
+      "min_ms": 142.3,
+      "p50_ms": 158.2,
+      "p95_ms": 226.4,
+      "p99_ms": 267.2,
+      "max_ms": 267.2,
+      "mean_ms": 167.8,
+      "errors": 0
+    },
+    {
+      "source": "Neo4j",
+      "session": "logada",
+      "method": "POST",
+      "path": "/api/games/1245620/comparison",
+      "first_call_ms": 48.0,
+      "first_call_status": 200,
+      "n": 50,
+      "min_ms": 27.1,
+      "p50_ms": 29.7,
+      "p95_ms": 36.8,
+      "p99_ms": 41.3,
+      "max_ms": 41.3,
+      "mean_ms": 30.8,
+      "errors": 0
+    },
+    {
+      "source": "Steam",
+      "session": "logada",
+      "method": "GET",
+      "path": "/api/games/search?q=elden",
+      "first_call_ms": 866.7,
+      "first_call_status": 200,
+      "n": 5,
+      "min_ms": 4.9,
+      "p50_ms": 9.1,
+      "p95_ms": 9.7,
+      "p99_ms": 9.7,
+      "max_ms": 9.7,
+      "mean_ms": 7.8,
+      "errors": 0
+    },
+    {
+      "source": "Steam",
+      "session": "logada",
+      "method": "GET",
+      "path": "/api/games/anchors",
+      "first_call_ms": 5.1,
+      "first_call_status": 200,
+      "n": 5,
+      "min_ms": 3.4,
+      "p50_ms": 3.7,
+      "p95_ms": 4.4,
+      "p99_ms": 4.4,
+      "max_ms": 4.4,
+      "mean_ms": 3.7,
+      "errors": 0
+    }
+  ],
+  "load": {
+    "endpoint": "POST /api/recommendations (sessão logada, perfil completo)",
+    "seconds_per_level": 10.0,
+    "levels": [
+      {
+        "users": 1,
+        "seconds": 10.1,
+        "ok": 59,
+        "errors": 0,
+        "throughput_rps": 5.84,
+        "n": 59,
+        "min_ms": 144.4,
+        "p50_ms": 159.9,
+        "p95_ms": 238.5,
+        "p99_ms": 272.0,
+        "max_ms": 272.3,
+        "mean_ms": 168.5,
+        "docker_stats_mid": {
+          "gamecompass-api": {
+            "cpu": "87.86%",
+            "mem": "350.4MiB"
+          },
+          "gamecompass-neo4j": {
+            "cpu": "295.99%",
+            "mem": "977.2MiB"
+          }
+        }
+      },
+      {
+        "users": 10,
+        "seconds": 10.5,
+        "ok": 122,
+        "errors": 0,
+        "throughput_rps": 11.66,
+        "n": 122,
+        "min_ms": 373.3,
+        "p50_ms": 774.5,
+        "p95_ms": 1186.5,
+        "p99_ms": 1330.7,
+        "max_ms": 1353.6,
+        "mean_ms": 796.8,
+        "docker_stats_mid": {
+          "gamecompass-api": {
+            "cpu": "412.02%",
+            "mem": "382.6MiB"
+          },
+          "gamecompass-neo4j": {
+            "cpu": "70.06%",
+            "mem": "797.2MiB"
+          }
+        }
+      }
+    ]
+  }
+}

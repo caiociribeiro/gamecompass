@@ -107,6 +107,34 @@ O teste de regressão de 13/11 com os 4 processos mostrou:
 - **Limitador de login:** no teste, cada processo contava as falhas sozinho, e o bloqueio veio depois de 12 tentativas erradas, não 5. Por isso o limitador passou a guardar as falhas no Neo4j, compartilhadas por todos os processos. Na verificação seguinte, o bloqueio voltou a vir na 6ª tentativa.
 - **Cache da Steam:** cada processo tem o seu, então a primeira busca de um termo pode ir à Steam até 4 vezes.
 
+## Caches por processo (09/12/2026)
+
+O perfil (`cProfile`) de `POST /api/recommendations` mostrou três trabalhos repetidos a cada pedido, sem depender do banco:
+- **Arquivos versionados:** `matching_context` relia e validava o CSV de peças, os aliases e a curadoria do disco.
+- **Requisitos:** `refresh_requirements` interpretava de novo o texto de requisitos de cada jogo.
+- **Normalização de texto:** a ordenação das sugestões de troca chamava `fold` centenas de milhares de vezes para os mesmos nomes.
+
+Agora cada processo guarda:
+- os três arquivos já interpretados, relidos se a data de modificação ou o tamanho de algum mudar (`catalog_files`);
+- a interpretação de cada bloco de requisitos, até 4.096 blocos, com chave no texto, no jogo, no nível e nos hashes do índice, dos aliases, da curadoria e das notas atuais do banco (`requirements_block`). Cada chamada recebe uma cópia;
+- o resultado de `fold`, que é uma função pura (até 8.192 textos).
+
+Nada muda no resultado: com o código antigo e o novo, as respostas de `/api/recommendations` (dois perfis) e de `GET /api/games/{id}` (três jogos) saíram idênticas byte a byte, com o cache vazio e com o cache cheio.
+
+Medição com `measure_api.py --users 1,10 --seconds 10`, 4 processos, mesma máquina, antes (`2026-12-09-api-antes-dos-caches.json`) e depois (`2026-12-09-api-com-caches.json`):
+
+| Medida | Antes | Depois |
+|---|---|---|
+| `POST /api/recommendations`, logada, p50 / p95 | 159,5 / 221,8 ms | 89,6 / 111,1 ms |
+| `POST /api/recommendations`, anônima, p50 / p95 | 158,2 / 226,4 ms | 85,1 / 101,6 ms |
+| `GET /api/games/{id}`, p50 | 26,5 ms | 14,7 ms |
+| `GET /api/games?appids=` (3), p50 | 30,0 ms | 19,8 ms |
+| Carga, 1 cliente | 5,84 req/s, p50 159,9 ms | 10,06 req/s, p50 90,9 ms |
+| Carga, 10 clientes | 11,66 req/s, p50 774,5 ms | 21,40 req/s, p50 406,3 ms |
+| Memória da API (10 clientes) | 383 MB | 376 MB |
+
+A primeira chamada de cada processo ainda faz todo o trabalho; as seguintes reaproveitam. Os caches não são compartilhados entre os 4 processos.
+
 ## Como repetir
 
 Com a stack no ar (`docker compose up -d`):

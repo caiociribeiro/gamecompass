@@ -1,10 +1,13 @@
 """Lê somente o índice manual carregado no Neo4j, sem escrever no grafo."""
 
+from collections import OrderedDict
+from copy import deepcopy
 import hashlib
 import json
 import os
 from pathlib import Path
 import sys
+from threading import Lock
 
 ROOT = Path(os.getenv("GAMECOMPASS_ROOT", Path(__file__).resolve().parents[3]))
 PIPELINE = ROOT / "scripts"
@@ -63,32 +66,84 @@ def read_hardware(driver, database: str) -> dict:
     return result
 
 
+CATALOG_FILES = {
+    "catalog": "data/catalog/hardware_manual_v1.csv",
+    "aliases": "data/catalog/hardware_aliases.json",
+    "curation": "data/catalog/requirements_curation.json",
+}
+_FILES_CACHE: dict = {}
+
+
+def _file_stamp() -> tuple:
+    stats = [(ROOT / path).stat() for path in CATALOG_FILES.values()]
+    return tuple((stat.st_mtime_ns, stat.st_size) for stat in stats)
+
+
+def catalog_files() -> dict:
+    """Índice, aliases e curadoria versionados, lidos uma vez por processo e relidos se algum arquivo mudar."""
+    stamp = _file_stamp()
+    cached = _FILES_CACHE.get("value")
+    if cached and cached[0] == stamp:
+        return cached[1]
+    paths = {name: ROOT / path for name, path in CATALOG_FILES.items()}
+    records = read_catalog(paths["catalog"], catalog_format="manual")
+    identities = {(r["component_type"], normalize_name(r["name"])): r for r in records}
+    value = {
+        "aliases": read_aliases(paths["aliases"], identities),
+        "curation": read_curation(paths["curation"], identities),
+        **{f"{name}_sha256": hashlib.sha256(path.read_bytes()).hexdigest() for name, path in paths.items()},
+    }
+    _FILES_CACHE["value"] = (stamp, value)
+    return value
+
+
 def matching_context(hardware: dict) -> dict:
     """Usa as notas do banco; os arquivos versionados validam apenas aliases."""
-    catalog_path = ROOT / "data/catalog/hardware_manual_v1.csv"
-    aliases_path = ROOT / "data/catalog/hardware_aliases.json"
-    curation_path = ROOT / "data/catalog/requirements_curation.json"
-    records = read_catalog(catalog_path, catalog_format="manual")
-    identities = {(r["component_type"], normalize_name(r["name"])): r for r in records}
-    aliases = read_aliases(aliases_path, identities)
+    files = catalog_files()
     catalog = {
         (kind, normalize_name(part["name"])): {**part, "component_type": kind}
         for kind in ("CPU", "GPU") for part in hardware[kind]
     }
     # Uma identidade ainda não carregada permanece desconhecida no banco.
-    aliases = {key: target for key, target in aliases.items() if target in catalog}
+    aliases = {key: target for key, target in files["aliases"].items() if target in catalog}
     return {
-        "catalog": catalog, "aliases": aliases,
-        "curation": read_curation(curation_path, identities),
-        "curation_sha256": hashlib.sha256(curation_path.read_bytes()).hexdigest(),
-        "catalog_sha256": hashlib.sha256(catalog_path.read_bytes()).hexdigest(),
-        "aliases_sha256": hashlib.sha256(aliases_path.read_bytes()).hexdigest(),
+        "catalog": catalog, "aliases": aliases, "curation": files["curation"],
+        "curation_sha256": files["curation_sha256"], "catalog_sha256": files["catalog_sha256"],
+        "aliases_sha256": files["aliases_sha256"],
         "hardware_sha256": hashlib.sha256(json.dumps(hardware, sort_keys=True).encode()).hexdigest(),
     }
 
 
+REQUIREMENTS_CACHE_SIZE = 4096
+_REQUIREMENTS_CACHE: "OrderedDict[tuple, dict | None]" = OrderedDict()
+_REQUIREMENTS_LOCK = Lock()
+CONTEXT_KEYS = ("catalog_sha256", "aliases_sha256", "curation_sha256", "hardware_sha256")
+
+
 def requirements_block(html: object, context: dict | None, *, appid: str = "",
                        platform: str = "", level: str = "") -> dict | None:
+    """Interpretação de um bloco de requisitos, guardada por processo.
+
+    A chave inclui o texto, o jogo, o nível e os hashes de tudo o que entra no cálculo (índice,
+    aliases, curadoria e notas atuais do banco). Cada chamada recebe uma cópia própria.
+    """
+    if context is None or not isinstance(html, str):
+        return _requirements_block(html, context, appid=appid, platform=platform, level=level)
+    key = (html, appid, platform, level, *(context.get(name) for name in CONTEXT_KEYS))
+    with _REQUIREMENTS_LOCK:
+        if key in _REQUIREMENTS_CACHE:
+            _REQUIREMENTS_CACHE.move_to_end(key)
+            return deepcopy(_REQUIREMENTS_CACHE[key])
+    block = _requirements_block(html, context, appid=appid, platform=platform, level=level)
+    with _REQUIREMENTS_LOCK:
+        _REQUIREMENTS_CACHE[key] = deepcopy(block)
+        while len(_REQUIREMENTS_CACHE) > REQUIREMENTS_CACHE_SIZE:
+            _REQUIREMENTS_CACHE.popitem(last=False)
+    return block
+
+
+def _requirements_block(html: object, context: dict | None, *, appid: str = "",
+                        platform: str = "", level: str = "") -> dict | None:
     if not isinstance(html, str) or not html.strip():
         return None
     text = clean_html(html)

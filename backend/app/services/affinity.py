@@ -1,5 +1,6 @@
 """Afinidade por preferências e Jaccard das âncoras; regras preservadas do TCC1."""
 
+from functools import lru_cache
 import math
 import unicodedata
 
@@ -13,7 +14,9 @@ def ordered_sum(values):
     return total
 
 
+@lru_cache(maxsize=8192)
 def fold(value):
+    # Função pura: o cache só evita refazer a normalização dos mesmos nomes a cada pedido.
     return ''.join(char for char in unicodedata.normalize('NFD', value)
                    if not unicodedata.combining(char)).lower()
 
