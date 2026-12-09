@@ -4,6 +4,7 @@ import json
 import re
 import unicodedata
 
+from .affinity import key
 from .hardware import requirements_block
 
 QUERY = """
@@ -114,13 +115,13 @@ def similar_games(driver, database, appid, *, hidden=(), limit=6):
         return []
     games = {game["id"]: game for game in read_graph_games(driver, database,
         ids=[appid, *(row["id"] for _, row in pool)])}
-    developer = (games.get(appid) or {}).get("developer")
+    developer = key((games.get(appid) or {}).get("developer") or "")
     result = []
     for jaccard, row in pool:
         game = games.get(row["id"])
         if not game:
             continue
-        same = bool(developer) and game.get("developer") == developer
+        same = bool(developer) and key(game.get("developer") or "") == developer
         result.append((-(jaccard + (STUDIO_BONUS if same else 0)), game["title"], game["id"], {
             "id": game["id"], "title": game["title"], "image_url": game.get("image_url"),
             "developer": game.get("developer"), "year": game.get("year"),
