@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { apiDelete, apiError, apiGet, apiPost, apiPut } from "../lib/api"
 import { calculationProfile, type CalculationProfile } from "../lib/calculation"
 import { discoveryFilters, RequestScope } from "../lib/discovery"
@@ -171,9 +171,12 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     return () => controller.abort()
   }, [revision])
 
+  // A geração muda antes dos efeitos comuns da árvore toda: os efeitos dos filhos (como a ficha do jogo,
+  // aberta direto pelo endereço) rodam antes dos do provedor e já pedem dados com a geração nova.
+  useLayoutEffect(() => { generation.current += 1 }, [revision, anchorIds, userId])
+
   useEffect(() => {
     const controller = new AbortController()
-    generation.current += 1
     setGames([])
     setGameIssues([])
     setGamesError(null)

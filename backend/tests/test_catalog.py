@@ -61,6 +61,7 @@ class FakeDriver:
         self.error = None
         self.graph_rows = []
         self.title_rows = []
+        self.similar_rows = []
     def session(self, **kwargs):
         self.session_options = kwargs
         return self
@@ -72,6 +73,8 @@ class FakeDriver:
     def run(self, query, **params):
         if self.error: raise self.error
         self.queries.append((query, params))
+        if "shared_genres" in query:
+            return FakeResult(self.similar_rows)
         if "c.catalog_json" in query:
             return FakeResult(self.graph_rows)
         return FakeResult(self.title_rows if "AS title" in query else self.rows)
@@ -201,6 +204,59 @@ class CatalogTests(unittest.TestCase):
         data = self.client.get("/api/games/discover").json()
         self.assertEqual(data["source"], "steam")
         self.assertTrue(any("catalogados" in issue["message"] for issue in data["issues"]))
+
+    def similar_fixture(self):
+        """Fixture: o jogo 10 tem 4 facetas (RPG, Ação, Fantasia, Exploração); os candidatos variam o que compartilham."""
+        self.driver.similar_rows = [
+            {"id": "11", "title": "Jogo fixture 11", "shared_genres": ["RPG"], "shared_tags": ["Fantasia"], "mine": 4, "theirs": 2},
+            {"id": "12", "title": "Jogo fixture 12", "shared_genres": ["RPG", "Ação"], "shared_tags": [], "mine": 4, "theirs": 6},
+            {"id": "13", "title": "Jogo fixture 13", "shared_genres": ["Ação"], "shared_tags": [], "mine": 4, "theirs": 4},
+        ]
+        rows = []
+        for appid, developer in (("11", "Outro estúdio"), ("12", "Estúdio fixture"), ("13", "Estúdio fixture")):
+            game = normalize_game(Snapshot(fixture_data(appid), {"source_url": "https://example.org/fixture"}), None)
+            game["developer"] = developer
+            rows.append({"id": appid, "catalog_json": json.dumps(game), "genres": [], "tags": [], "shared": []})
+        target = normalize_game(Snapshot(fixture_data("10"), {"source_url": "https://example.org/fixture"}), None)
+        rows.append({"id": "10", "catalog_json": json.dumps(target), "genres": [], "tags": [], "shared": []})
+        self.driver.graph_rows = rows
+
+    def test_similar_games_rank_by_shared_genres_and_themes_then_studio(self):
+        self.similar_fixture()
+        response = self.client.get("/api/games/10/similar")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["source"], "neo4j")
+        # 11: 2/(4+2-2)=0,50; 12: 2/(4+6-2)=0,25 + estúdio; 13: 1/(4+4-1)=0,14 + estúdio.
+        self.assertEqual([item["id"] for item in data["items"]], ["11", "12", "13"])
+        first, second = data["items"][0], data["items"][1]
+        self.assertEqual((first["shared_genres"], first["shared_themes"], first["same_developer"]), (["RPG"], ["Fantasia"], False))
+        self.assertTrue(second["same_developer"])
+        self.assertTrue(first["image_url"].startswith("https://"))
+        self.assertNotIn("platforms", first)
+        params = next(params for query, params in self.driver.queries if "shared_genres" in query)
+        self.assertEqual((params["id"], params["hidden"]), ("10", []))
+        self.assertEqual(self.calls, [])
+
+    def test_similar_games_studio_breaks_close_ties(self):
+        self.similar_fixture()
+        self.driver.similar_rows[1]["theirs"] = 4  # 12: 2/(4+4-2)=0,33 + 0,10 do estúdio = 0,43.
+        self.driver.similar_rows[0]["theirs"] = 6  # 11: 2/(4+6-2)=0,25, sem estúdio; 13 fica em 0,14 + 0,10.
+        ids = [item["id"] for item in self.client.get("/api/games/10/similar").json()["items"]]
+        self.assertEqual(ids, ["12", "11", "13"])
+
+    def test_similar_games_outside_the_catalog_are_empty_not_invented(self):
+        response = self.client.get("/api/games/10/similar")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["items"], [])
+        self.assertEqual(self.calls, [])
+
+    def test_similar_games_need_the_database(self):
+        self.driver.error = ServiceUnavailable("fixture")
+        self.assertEqual(self.client.get("/api/games/10/similar").status_code, 503)
+
+    def test_similar_games_reject_invalid_appid(self):
+        self.assertEqual(self.client.get("/api/games/abc/similar").status_code, 422)
 
     def test_graph_discovery_rejects_invalid_filters(self):
         for params in ({"anchor_ids": "1,2,3,4"}, {"tags": "Fantasia,,Terror"}, {"genres": "a" * 81}):

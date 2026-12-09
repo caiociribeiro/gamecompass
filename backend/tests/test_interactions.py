@@ -127,6 +127,17 @@ class InteractionApiTests(unittest.TestCase):
         self.assertEqual(self.client.post('/api/me/games/999999/view').status_code, 404)
         self.assertEqual(self.client.put('/api/me/games/999999/reaction', json={'reaction': 'liked'}).status_code, 404)
 
+    def test_similar_games_hide_what_the_session_disliked(self):
+        self.client.put('/api/me/games/104/reaction', json={'reaction': 'disliked'})
+        self.client.put('/api/me/games/105/reaction', json={'reaction': 'liked'})
+        self.client.get('/api/games/101/similar')
+        params = next(params for query, params in self.driver.queries if 'shared_genres' in query)
+        self.assertEqual(params['hidden'], ['104'])
+        anonymous = self.new_client()
+        anonymous.get('/api/games/101/similar')
+        params = [params for query, params in self.driver.queries if 'shared_genres' in query][-1]
+        self.assertEqual(params['hidden'], [])
+
     def test_foreign_origin_cannot_write(self):
         response = self.client.put('/api/me/games/104/reaction', json={'reaction': 'liked'},
                                    headers={'Origin': 'https://site-malicioso.example'})

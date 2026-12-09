@@ -5,10 +5,11 @@ import re
 from fastapi import APIRouter, HTTPException, Query, Request
 from neo4j.exceptions import DriverError, Neo4jError
 
+from .auth_routes import optional_user, store_of
 from .core.config import settings
 from .services.hardware import ROOT, read_hardware, matching_context
 from .services.steam import SteamError, game_preview, normalize_game, steam_image
-from .services.game_graph import read_graph_games, refresh_requirements, search_graph_titles
+from .services.game_graph import read_graph_games, refresh_requirements, search_graph_titles, similar_games
 
 router = APIRouter(prefix="/api", tags=["Catálogo"])
 _UNSET = object()
@@ -163,6 +164,23 @@ def discover_collection(request, anchors, genre_names, tag_names, *, context=_UN
         return result
     except SteamError as exc:
         raise HTTPException(exc.status_code, str(exc)) from exc
+
+
+@router.get("/games/{appid}/similar")
+def similar(appid: str, request: Request):
+    """Jogos do catálogo com gêneros, temáticas e estúdio em comum; os não curtidos da sessão ficam de fora."""
+    if not re.fullmatch(r"[1-9][0-9]{0,9}", appid):
+        raise HTTPException(422, "Identificador de jogo inválido.")
+    try:
+        user = optional_user(request)
+        hidden = [item["gameId"] for item in store_of(request).list_interactions(user["id"])
+                  if item["reaction"] == "disliked"] if user else []
+        items = similar_games(request.app.state.neo4j_driver, settings.neo4j_database, appid, hidden=hidden)
+    except (DriverError, Neo4jError, OSError, ValueError) as exc:
+        raise HTTPException(503, "Não foi possível consultar jogos parecidos no catálogo.") from exc
+    for item in items:
+        item["image_url"] = steam_image(item["image_url"])
+    return {"items": items, "source": "neo4j"}
 
 
 @router.get("/games/{appid}")

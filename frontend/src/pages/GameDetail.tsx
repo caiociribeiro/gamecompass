@@ -4,6 +4,7 @@ import { Cover } from "../components/GameCard"
 import { useTitle } from "../components/PageHeader"
 import { ReactionButtons } from "../components/ReactionButtons"
 import { RequirementsComparison } from "../components/RequirementsComparison"
+import { SimilarGames } from "../components/SimilarGames"
 import { useCatalog } from "../context/CatalogContext"
 import { useSession } from "../context/SessionContext"
 import { OPERATING_SYSTEMS } from "../data/hardware"
@@ -34,6 +35,7 @@ export function GameDetail() {
   const [revision, setRevision] = useState(0)
   const [system, setSystem] = useState<OperatingSystem>(user?.hardware?.os ?? "Windows")
   const [tab, setTab] = useState<"comparison" | "steam" | "why">("comparison")
+  useEffect(() => setTab("comparison"), [id])
   useTitle(game?.title ?? "Jogo")
   const [reactionError, setReactionError] = useState<string | null>(null)
   const viewed = useRef<string | null>(null)
@@ -248,6 +250,7 @@ export function GameDetail() {
           </ul>
         </section>
       )}
+      <SimilarGames appid={game.id} returnTo={back.to} reactions={reactions} />
     </div>
   )
 }

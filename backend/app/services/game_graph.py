@@ -77,6 +77,59 @@ def search_graph_titles(driver, database, query, *, limit=20):
     return [{"id": appid, "title": title} for _, _, appid, title in sorted(found)[:limit]]
 
 
+SIMILAR = """
+MATCH (g:Game {id: $id}) WHERE g.catalog_format = $format
+OPTIONAL MATCH (g)-[:HAS_GENRE|HAS_TAG]->(facet)
+WITH g, collect(DISTINCT facet) AS facets
+UNWIND facets AS facet
+MATCH (facet)<-[:HAS_GENRE|HAS_TAG]-(c:Game)
+WHERE c.catalog_format = $format AND c.id <> g.id AND NOT c.id IN $hidden
+WITH facets, c, collect(DISTINCT facet) AS shared
+OPTIONAL MATCH (c)-[:HAS_GENRE|HAS_TAG]->(own)
+WITH facets, c, shared, count(DISTINCT own) AS theirs
+RETURN c.id AS id, [f IN shared WHERE f:Genre | f.name] AS shared_genres,
+       [f IN shared WHERE f:Tag | f.name] AS shared_tags, size(facets) AS mine, theirs
+"""
+STUDIO_BONUS = 0.1
+SIMILAR_POOL = 12
+
+
+def similar_games(driver, database, appid, *, hidden=(), limit=6):
+    """Jogos do catálogo parecidos com `appid`: Jaccard de gêneros e temáticas, com bônus pequeno para o mesmo estúdio.
+
+    É uma lista de navegação, separada do motor rules_v1; não altera afinidade nem requisitos.
+    """
+    with driver.session(database=database, default_access_mode="READ") as session:
+        rows = session.execute_read(lambda tx: tx.run(SIMILAR, id=appid, format="steam_games_v1",
+            hidden=list(hidden)).data())
+    scored = []
+    for row in rows:
+        shared = len(row["shared_genres"]) + len(row["shared_tags"])
+        union = row["mine"] + row["theirs"] - shared
+        if shared and union > 0:
+            scored.append((shared / union, row))
+    scored.sort(key=lambda item: (-item[0], item[1]["id"]))
+    pool = scored[:SIMILAR_POOL]
+    if not pool:
+        return []
+    games = {game["id"]: game for game in read_graph_games(driver, database,
+        ids=[appid, *(row["id"] for _, row in pool)])}
+    developer = (games.get(appid) or {}).get("developer")
+    result = []
+    for jaccard, row in pool:
+        game = games.get(row["id"])
+        if not game:
+            continue
+        same = bool(developer) and game.get("developer") == developer
+        result.append((-(jaccard + (STUDIO_BONUS if same else 0)), game["title"], game["id"], {
+            "id": game["id"], "title": game["title"], "image_url": game.get("image_url"),
+            "developer": game.get("developer"), "year": game.get("year"),
+            "shared_genres": row["shared_genres"], "shared_themes": row["shared_tags"],
+            "same_developer": same, "similarity": round(jaccard * 100)}))
+    result.sort(key=lambda item: item[:3])
+    return [item for *_, item in result[:limit]]
+
+
 def refresh_requirements(game, context):
     """O texto preservado evita servir notas de hardware antigas do snapshot."""
     for name, platform in game["platforms"].items():

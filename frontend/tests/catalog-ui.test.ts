@@ -27,7 +27,7 @@ test("React usa a API e descarta respostas de outro perfil, hardware ou conta", 
   }
   const result = () => ({ items: [match()], pending: [], excluded: [], anchors, issues: [], source: "neo4j",
     calculation: { engine_version: "rules_v1", minimum_affinity: 28, score_version: "manual_v1", hardware_sha256: "fixture", curation_sha256: "fixture" } })
-  const requests: any[] = [], comparisons: any[] = [], patches: any[] = []
+  const requests: any[] = [], comparisons: any[] = [], patches: any[] = [], similarRequests: string[] = []
   let signedIn = true
   const ui = await mountReact(t, {
     source: `
@@ -51,6 +51,16 @@ test("React usa a API e descarta respostas de outro perfil, hardware ou conta", 
       if (path === "/api/auth/logout") { signedIn = false; return Response.json({ status: "ok" }) }
       if (path === "/api/me/profile") { assert.equal(options.method, "PATCH"); patches.push(JSON.parse(options.body)); return Response.json(user) }
       if (path === "/api/hardware") return Response.json(hardware)
+      if (path === "/api/me/games/202/reaction") return Response.json({ gameId: "202", title: "Rejeitado fixture", reaction: "disliked", views: 0 })
+      if (path.endsWith("/similar")) {
+        similarRequests.push(path)
+        return Response.json({ source: "neo4j", items: [
+          { id: "201", title: "Parecido fixture", image_url: null, developer: "Fixture", year: 2026,
+            shared_genres: ["Puzzle"], shared_themes: ["Fantasia"], same_developer: true },
+          { id: "202", title: "Rejeitado fixture", image_url: null, developer: "Outro", year: 2026,
+            shared_genres: ["Puzzle"], shared_themes: [], same_developer: false },
+        ] })
+      }
       if (path === "/api/games") return Response.json({ items: anchors, issues: [], source: "neo4j" })
       if (path === "/api/recommendations" || path.endsWith("/comparison")) {
         assert.equal(options.method, "POST")
@@ -89,6 +99,15 @@ test("React usa a API e descarta respostas de outro perfil, hardware ou conta", 
   assert.equal(m.probe.location.pathname, "/app/jogos/104")
   assert.equal(comparisons.length, 0)
   assert(document.body.textContent.includes("Conferência feita pela API."))
+  for (let attempt = 0; attempt < 20 && !document.querySelector(".similar"); attempt++) await act(async () => { await new Promise((r) => setTimeout(r, 5)) })
+  assert.deepEqual(similarRequests, ["/api/games/104/similar"])
+  assert(document.body.textContent.includes("Jogos parecidos"))
+  assert(document.body.textContent.includes("Em comum: Puzzle, Fantasia · mesmo estúdio"))
+  assert(document.querySelector('.similar a[href="/app/jogos/201"]'))
+  assert(document.querySelector('.similar a[href="/app/jogos/202"]'))
+  await act(async () => { await m.probe.catalog.reactToGame("202", "disliked"); await new Promise((r) => setTimeout(r, 750)) })
+  assert(!document.querySelector('.similar a[href="/app/jogos/202"]'), "não curtido some da lista de parecidos")
+  assert(document.querySelector('.similar a[href="/app/jogos/201"]'))
   const back = document.querySelector("a.back")!
   await act(async () => back.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 })))
   assert.equal(m.probe.location.pathname, "/app/recomendacoes")
