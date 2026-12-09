@@ -158,6 +158,25 @@ class ApiFlowTests(unittest.TestCase):
         for match in groups["excluded"]:
             self.assertEqual(match["compatibility"], "incompatible")
 
+    def test_05a_melhor_troca_e_jogos_parecidos_vem_do_catalogo(self):
+        weak = {**profile(), "hardware": {**hardware(gpu="NVIDIA GeForce GTX 650"), "cpuId": "Intel Core i3-4130", "ramGb": 8}}
+        status, result = self.call("POST", "/api/recommendations", weak)
+        self.assertEqual(status, 200, result)
+        self.assertGreater(len(result["upgrades"]), 0, "Um PC fraco deveria ter alguma troca que libera jogos.")
+        excluded = {match["game"]["id"] for match in result["excluded"]}
+        for option in result["upgrades"]:
+            self.assertIn(option["kind"], ("CPU", "GPU", "RAM"))
+            self.assertEqual(option["count"], option["steps"][-1]["count"])
+            for step in option["steps"]:
+                self.assertTrue(step["models"])
+                self.assertLessEqual({game["id"] for game in step["games"]}, excluded)
+        status, similar = self.call("GET", f"/api/games/{ANCHORS[0]}/similar")
+        self.assertEqual(status, 200, similar)
+        ids = [item["id"] for item in similar["items"]]
+        self.assertTrue(ids, "Um jogo do catálogo deveria ter jogos parecidos.")
+        self.assertNotIn(ANCHORS[0], ids)
+        self.assertTrue(all(item["shared_genres"] or item["shared_themes"] for item in similar["items"]))
+
     def test_05b_reacoes_a_jogos_mudam_as_recomendacoes_e_podem_ser_apagadas(self):
         def listed():
             status, result = self.call("POST", "/api/recommendations", profile())

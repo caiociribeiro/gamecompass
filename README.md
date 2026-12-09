@@ -63,10 +63,11 @@ Para **atualizar** o catálogo (trocar jogos, revisar requisitos ou peças), que
 | API | `docker compose run --rm --no-deps api python -m unittest discover -s tests -v` | Sim |
 | Scripts de dados | `python -m unittest discover -s scripts -p "test_*.py" -v` | Sim |
 | Frontend (unidade, interface e build) | `cd frontend && npm test && npm run build` | Sim |
-| Ponta a ponta pela API | `GAMECOMPASS_E2E=1 python3 tests/e2e/test_api_flow.py` | Não (precisa do catálogo no Neo4j) |
+| API e carregadores com Neo4j real | `GAMECOMPASS_TEST_NEO4J=1` em `test_users_neo4j.py`; `scripts/test_*_loader.py --integration` | Sim (job `neo4j`) |
+| Ponta a ponta pela API | `GAMECOMPASS_E2E=1 python3 tests/e2e/test_api_flow.py` | Sim (job `neo4j`) |
 | Ponta a ponta no navegador | `cd frontend && npm run e2e` | Não (precisa do catálogo no Neo4j) |
 
-O CI (`.github/workflows/ci.yml`) roda em todo pull request e em todo push para o `master`, sem Neo4j, Steam ou segredos. Os testes de ponta a ponta criam uma conta descartável e a apagam no fim.
+O CI (`.github/workflows/ci.yml`) roda em todo pull request e em todo push para o `master`, sem Steam nem segredos. O job `neo4j` sobe um Neo4j 5.23 vazio e descartável, carrega o catálogo versionado, confere que uma segunda carga não muda nada e roda os testes com banco real e o ponta a ponta pela API. Os testes de ponta a ponta criam uma conta descartável e a apagam no fim (no CI, ela some com o banco do job).
 
 ## Pastas
 
