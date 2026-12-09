@@ -29,6 +29,10 @@ FastAPI em Python 3.12. Cuida de contas e sessões, das reações aos jogos, da 
 
 A resposta traz `items` (requisitos atendidos), `pending` (com afinidade, aguardando validação), `excluded` (com restrição), `anchors`, `issues`, `source`, `calculation` e `interactions`. `calculation` informa `engine_version: rules_v1`, a versão do índice, o limiar e os hashes de hardware e curadoria.
 
+Dois campos são calculados fora do `rules_v1`, em módulos próprios, e não mudam os grupos acima:
+- **`upgrades`** (`services/upgrade_advisor.py`): para os jogos de `excluded`, qual troca de uma peça só (CPU, GPU ou RAM) faz cada um passar a rodar, repetindo a validação do motor com a peça trocada. Cada opção tem degraus com o nível exigido, os modelos de menor desempenho que bastam (um por fabricante) e os jogos liberados. Não considera preço nem compatibilidade física.
+- **`below`** (`services/below_cut.py`): os candidatos abaixo do corte de afinidade, do mais próximo ao mais distante (até 12, com o total), e quanto cada dimensão somou (`breakdown`). A nota exibida é sempre a do motor.
+
 **Afinidade (0 a 100, limiar 28):** gêneros escolhidos 40%, gêneros das âncoras 25%, temáticas escolhidas 15%, temáticas das âncoras 15% e estúdio em comum 5%.
 - **Preferências:** medem a fração atendida.
 - **Âncoras:** usam interseção/união (Jaccard), com as três semelhanças agregadas em 60/25/15%.
@@ -98,6 +102,7 @@ Efeito nas recomendações:
 | `GET /api/hardware` | CPUs e GPUs `manual_v1` carregadas |
 | `GET /api/games?appids=123,456` | Até 30 jogos, do grafo ou, se faltarem, da Steam |
 | `GET /api/games/{appid}` | Detalhes de um jogo |
+| `GET /api/games/{appid}/similar` | Até 6 jogos do catálogo com gêneros, temáticas e estúdio em comum (sem os não curtidos da sessão) |
 | `GET /api/games/search?q=nome` | Busca por nome: primeiro nos títulos do catálogo, depois a Steam completa a lista (até 20, sem repetir) |
 | `GET /api/games/anchors` | Sugestões editoriais de âncora (`data/catalog/anchor_suggestions.json`), lidas do catálogo; a Steam só é consultada para alguma que falte |
 | `GET /api/games/discover` | Candidatos ligados às âncoras por gênero e temática |

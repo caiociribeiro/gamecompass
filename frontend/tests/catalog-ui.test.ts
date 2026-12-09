@@ -94,6 +94,15 @@ test("React usa a API e descarta respostas de outro perfil, hardware ou conta", 
   assert.equal(m.probe.catalog.discovered, true)
   await act(async () => m.probe.session.updateUser({ genres: ["Indie", "Puzzle"] }))
   assert.equal(requests.length, 3)
+  // Filtros extras pela URL: o jogo fixture não tem preço, então "Gratuitos" o esconde; limpar traz de volta.
+  await act(async () => m.probe.navigate("/app/recomendacoes?q=Resultado&preco=free&ordem=title"))
+  assert(!document.querySelector('a[href="/app/jogos/104"]'))
+  assert(document.body.textContent.includes("Nenhum jogo encontrado com esses filtros."))
+  const clear = [...document.querySelectorAll("button")].find((button) => button.textContent === "Limpar filtros")!
+  await act(async () => clear.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 })))
+  assert.equal(m.probe.location.search, "?q=Resultado&ordem=title")
+  assert(document.querySelector('a[href="/app/jogos/104"]'))
+  await act(async () => m.probe.navigate("/app/recomendacoes?q=Resultado"))
   const card = document.querySelector('a[href="/app/jogos/104"]')!
   await act(async () => card.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 })))
   assert.equal(m.probe.location.pathname, "/app/jogos/104")

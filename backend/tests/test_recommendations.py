@@ -108,6 +108,18 @@ class RecommendationApiTests(unittest.TestCase):
         self.assertEqual(ram['steps'][-1]['models'][0]['name'], '8 GB de RAM no total')
         self.assertEqual(data['calculation']['engine_version'], 'rules_v1')
 
+    def test_games_below_the_cut_come_with_their_breakdown(self):
+        data = self.client.post('/api/recommendations', json=self.payload).json()
+        self.assertEqual((data['below']['total'], data['below']['items']), (0, []))
+        self.driver.games['105'].update(genres=['Puzzle'], themes=['Relaxante'], developer='Outro estúdio fixture')
+        data = self.client.post('/api/recommendations', json=self.payload).json()
+        listed = {m['game']['id'] for group in ('items', 'pending', 'excluded') for m in data[group]}
+        self.assertNotIn('105', listed)
+        below = data['below']['items']
+        self.assertEqual([item['game']['id'] for item in below], ['105'])
+        self.assertLess(below[0]['affinity'], data['calculation']['minimum_affinity'])
+        self.assertIn('nenhum dos seus gêneros', next(p['detail'] for p in below[0]['breakdown'] if p['id'] == 'genres'))
+
     def test_detail_comparison_matches_recommendation_and_old_flat_scores_are_not_trusted(self):
         self.driver.games['104']['min_gpu_score'] = 1
         result = self.client.post('/api/recommendations', json=self.payload).json()

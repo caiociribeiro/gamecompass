@@ -16,6 +16,8 @@ import { useGridCols, usePerRow } from "../lib/useGridCols"
 import { LoadingBar } from "../components/PhaseOverlay"
 import { StepNav } from "../components/StepNav"
 import { UpgradePanel } from "../components/UpgradePanel"
+import { BelowCut } from "../components/BelowCut"
+import { activeOptions, LIST_PARAMS, MODE_OPTIONS, PRICE_OPTIONS, readListOptions, sortByOption, SORT_OPTIONS, matchesOptions, YEAR_OPTIONS, type ListOptions } from "../lib/listFilters"
 import "../styles/results.css"
 import { apiError } from "../lib/api"
 import type { GameMatch, Reaction } from "../types"
@@ -95,13 +97,29 @@ export function Recommendations() {
     else next.delete(key)
     setParams(next, { replace: true })
   }
+  const options = readListOptions(params)
+  function updateOption(key: keyof ListOptions, value: string) {
+    const next = new URLSearchParams(params)
+    if (value === "any" || value === "affinity") next.delete(LIST_PARAMS[key])
+    else next.set(LIST_PARAMS[key], value)
+    setParams(next, { replace: true })
+  }
+  function clearOptions() {
+    const next = new URLSearchParams(params)
+    for (const key of ["price", "year", "mode"] as const) next.delete(LIST_PARAMS[key])
+    setParams(next, { replace: true })
+  }
+  const optionSelects: [keyof ListOptions, string, [string, string][]][] = [
+    ["price", "Preço", PRICE_OPTIONS], ["year", "Lançamento", YEAR_OPTIONS], ["mode", "Modo de jogo", MODE_OPTIONS], ["sort", "Ordenar por", SORT_OPTIONS],
+  ]
   const result = recommendations ?? EMPTY_RESULT
   const needle = fold(query.trim())
-  const matches = (title: string) => fold(title).includes(needle)
-  const items = result.items.filter((match) => matches(match.game.title) && (filter === "all" || match.meets === filter))
-  const pending = filter === "all" || filter === "pending" ? result.pending.filter((match) => matches(match.game.title)) : []
-  const excluded = filter === "all" || filter === "incompatible" ? result.excluded.filter((match) => matches(match.game.title)) : []
-  const resetKey = `${query}|${filter}|${result.items.length}|${result.pending.length}`
+  const matches = (match: GameMatch) => fold(match.game.title).includes(needle) && matchesOptions(match.game, options)
+  const sorted = (list: GameMatch[]) => sortByOption(list, options.sort, (match) => match.game)
+  const items = sorted(result.items.filter((match) => matches(match) && (filter === "all" || match.meets === filter)))
+  const pending = filter === "all" || filter === "pending" ? sorted(result.pending.filter(matches)) : []
+  const excluded = filter === "all" || filter === "incompatible" ? sorted(result.excluded.filter(matches)) : []
+  const resetKey = `${query}|${filter}|${params.toString()}|${result.items.length}|${result.pending.length}`
   const width = usePerRow()
   const size = pageSize(width.perRow)
   const itemPage = usePage(items, size, `${resetKey}|${size}`)
@@ -188,6 +206,19 @@ export function Recommendations() {
                 onChange={(event) => updateFilter("q", event.target.value)}
               />
             </label>
+            <div className="flt-options">
+              {optionSelects.map(([key, label, choices]) => (
+                <label key={key}>
+                  {label}
+                  <select value={options[key]} onChange={(event) => updateOption(key, event.target.value)}>
+                    {choices.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+                  </select>
+                </label>
+              ))}
+              {activeOptions(options) > 0 && (
+                <button type="button" className="btn small ghost" onClick={clearOptions}>Limpar filtros</button>
+              )}
+            </div>
             <div className="chips" role="group" aria-label="Situação dos requisitos">
               {STATUS_FILTERS.map(([value, label]) => (
                 <button key={value} type="button" className={`chip${filter === value ? " on" : ""}`} aria-pressed={filter === value}
@@ -254,6 +285,9 @@ export function Recommendations() {
                   ))}
               </ul>
             </details>
+          )}
+          {recommendations?.below && (
+            <BelowCut below={recommendations.below} hidden={(id) => reactions[id] === "disliked"} />
           )}
         </>
       )}

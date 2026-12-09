@@ -30,9 +30,11 @@ O Vite encaminha `/api` para `API_PORT` do `.env` da raiz (8000 por padrão), ou
 4. **Fase 2, Âncoras:** três jogos escolhidos por busca, pelo botão Usar ou arrastando a capa até um espaço. As oito sugestões editoriais vêm de `data/catalog/anchor_suggestions.json`.
 5. **Fase 3, Computador:** CPU e GPU do catálogo, RAM e sistema. As GPUs aparecem primeiro pela participação na Steam Hardware Survey (`src/data/steamGpuSurvey.json`, gerado por `scripts/steam_hw_survey.py`); as CPUs, pela pontuação do catálogo. O computador salva sozinho quando está completo.
 6. **Fase 4, Sugestões:** a busca só acontece quando a pessoa pede.
-   - **Organização:** a lista vem em atendidos, aguardando validação e com restrição, 12 por página, com filtros por nome e situação.
+   - **Organização:** a lista vem em atendidos, aguardando validação e com restrição, em páginas de linhas completas, com filtros por nome, situação, preço, lançamento e modo de jogo (Cooperativo ou Competitivo) e ordenação por afinidade, ano, preço ou nome. Os filtros ficam na URL (`q`, `status`, `preco`, `ano`, `modo`, `ordem`); jogos sem preço ou ano saem quando o filtro correspondente está ativo.
+   - **Melhor troca:** painel com a troca de uma peça só que faz mais jogos que combinam passarem a rodar.
+   - **Abaixo do corte:** seção recolhível com os jogos que não chegaram a 28% de afinidade e quanto cada parte da nota somou.
    - **Corações:** curtir reforça a afinidade das próximas sugestões; não curtir tira o jogo da lista.
-7. **Ficha do jogo:** três abas: comparação com o PC, requisitos na Steam e por que combina.
+7. **Ficha do jogo:** três abas: comparação com o PC, requisitos na Steam e por que combina; abaixo delas, jogos parecidos do catálogo.
 8. **Conta:** nome, senha, e-mail (só ao clicar em Mostrar), histórico de reações e de jogos vistos, limpar perfil e sair.
 
 **Comportamentos gerais:**

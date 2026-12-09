@@ -43,6 +43,8 @@ export type Game = {
   summary: string
   image_url: string | null
   store_url: string
+  /** Preço em reais na coleta da Steam (0 = gratuito); null quando a loja não informou. */
+  price?: number | null
   price_text: string | null
   platforms: Record<
     OperatingSystem,
@@ -148,8 +150,24 @@ export type UpgradeStep = {
 }
 export type UpgradeOption = { kind: "CPU" | "GPU" | "RAM"; label: string; count: number; steps: UpgradeStep[] }
 
+/** Uma das dimensões da afinidade (gêneros, âncoras, estúdio, temáticas) e quanto ela somou. */
+export type AffinityPart = { id: string; label: string; weight: number; value: number; points: number; detail: string }
+/** Candidatos abaixo do corte de afinidade, do mais próximo ao mais distante. Calculado fora do rules_v1. */
+export type BelowCut = {
+  total: number
+  minimum_affinity: number
+  items: {
+    game: Pick<Game, "id" | "title" | "image_url" | "developer" | "year" | "genres" | "themes" | "price_text">
+    affinity: number
+    missing: number
+    reasons: string[]
+    breakdown: AffinityPart[]
+  }[]
+}
+
 export type RecommendationResult = RecommendationGroups & {
   upgrades?: UpgradeOption[]
+  below?: BelowCut
   anchors: Game[]
   issues: { appid: string; message: string }[]
   source: string
