@@ -220,7 +220,7 @@ export function Anchors() {
         </p>
       )}
       <label className="anchor-search">
-        Buscar jogos na Steam
+        Buscar jogos
         <input
           value={query}
           maxLength={100}

@@ -7,8 +7,8 @@ from neo4j.exceptions import DriverError, Neo4jError
 
 from .core.config import settings
 from .services.hardware import ROOT, read_hardware, matching_context
-from .services.steam import SteamError, game_preview, normalize_game
-from .services.game_graph import read_graph_games, refresh_requirements
+from .services.steam import SteamError, game_preview, normalize_game, steam_image
+from .services.game_graph import read_graph_games, refresh_requirements, search_graph_titles
 
 router = APIRouter(prefix="/api", tags=["Catálogo"])
 _UNSET = object()
@@ -65,10 +65,24 @@ def game_collection(request, appids, *, context=_UNSET):
 
 @router.get("/games/search")
 def search_games(request: Request, q: str = Query(min_length=2, max_length=100)):
+    """Catálogo primeiro; a Steam só completa a lista e, se falhar, não derruba o que o catálogo achou."""
+    if not 2 <= len(" ".join(q.split())) <= 100:
+        raise HTTPException(422, "Digite de 2 a 100 caracteres para pesquisar.")
     try:
-        return request.app.state.steam_client.search(q)
+        found = search_graph_titles(request.app.state.neo4j_driver, settings.neo4j_database, q)
+    except (DriverError, Neo4jError, OSError, ValueError):
+        found = []
+    try:
+        steam = request.app.state.steam_client.search(q)["items"]
     except SteamError as exc:
-        raise HTTPException(exc.status_code, str(exc)) from exc
+        if not found:
+            raise HTTPException(exc.status_code, str(exc)) from exc
+        return {"items": found, "source": "neo4j",
+                "issues": [{"appid": "", "message": "A busca na Steam falhou; mostrando só os jogos do catálogo."}]}
+    known = {item["id"] for item in found}
+    extra = [item for item in steam if item["id"] not in known]
+    source = "mixed" if found and extra else "neo4j" if found else "steam"
+    return {"items": (found + extra)[:20], "source": source, "issues": []}
 
 
 @router.get("/games/anchors")
@@ -84,13 +98,26 @@ def anchor_suggestions(request: Request):
     except (OSError, ValueError, UnicodeError) as exc:
         raise HTTPException(503, "As sugestões de âncoras estão indisponíveis. Use a busca pelo nome.") from exc
     try:
-        snapshots, issues = request.app.state.steam_client.get_many(appids)
-        if not snapshots:
-            raise HTTPException(503, "Não foi possível carregar as sugestões da Steam. Tente novamente.")
-        return {"items": [{**game_preview(snapshot), "source": snapshot.source} for snapshot in snapshots],
-                "issues": issues, "source": "steam", "selection": "editorial"}
+        stored = read_graph_games(request.app.state.neo4j_driver, settings.neo4j_database, ids=appids)
+    except (DriverError, Neo4jError, OSError, ValueError):
+        stored = []
+    by_id = {game["id"]: {"id": game["id"], "title": game["title"], "image_url": steam_image(game.get("image_url")),
+                          "store_url": f"https://store.steampowered.com/app/{game['id']}/", "source": game.get("source")}
+             for game in stored}
+    missing = [appid for appid in appids if appid not in by_id]
+    try:
+        snapshots, issues = request.app.state.steam_client.get_many(missing) if missing else ([], [])
     except SteamError as exc:
-        raise HTTPException(exc.status_code, str(exc)) from exc
+        if not by_id:
+            raise HTTPException(exc.status_code, str(exc)) from exc
+        snapshots, issues = [], [{"appid": appid, "message": str(exc)} for appid in missing]
+    by_id.update({str(snapshot.data["steam_appid"]): {**game_preview(snapshot), "source": snapshot.source}
+                  for snapshot in snapshots})
+    if not by_id:
+        raise HTTPException(503, "Não foi possível carregar as sugestões da Steam. Tente novamente.")
+    source = "mixed" if stored and snapshots else "neo4j" if stored else "steam"
+    return {"items": [by_id[appid] for appid in appids if appid in by_id],
+            "issues": issues, "source": source, "selection": "editorial"}
 
 
 def named_filters(value):

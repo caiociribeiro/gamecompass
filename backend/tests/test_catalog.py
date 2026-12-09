@@ -14,7 +14,7 @@ import httpx
 from neo4j.exceptions import ServiceUnavailable
 
 from app.main import app
-from app.services.hardware import matching_context, read_hardware
+from app.services.hardware import ROOT, matching_context, read_hardware
 from app.services.steam import SteamClient, SteamError, Snapshot, normalize_game
 
 
@@ -60,6 +60,7 @@ class FakeDriver:
         self.queries = []
         self.error = None
         self.graph_rows = []
+        self.title_rows = []
     def session(self, **kwargs):
         self.session_options = kwargs
         return self
@@ -71,7 +72,9 @@ class FakeDriver:
     def run(self, query, **params):
         if self.error: raise self.error
         self.queries.append((query, params))
-        return FakeResult(self.graph_rows if "c.catalog_json" in query else self.rows)
+        if "c.catalog_json" in query:
+            return FakeResult(self.graph_rows)
+        return FakeResult(self.title_rows if "AS title" in query else self.rows)
     def close(self): pass
 
 
@@ -373,6 +376,47 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
         self.assertEqual(self.driver.queries, [])
 
+    def catalog_anchor_rows(self, appids):
+        rows = []
+        for appid in appids:
+            game = normalize_game(Snapshot(fixture_data(appid), {"source_url": "https://example.org/fixture"}), None)
+            rows.append({"id": appid, "catalog_json": json.dumps(game), "genres": ["RPG"], "tags": [], "shared": []})
+        return rows
+
+    def editorial_selection(self):
+        return json.loads((ROOT / "data/catalog/anchor_suggestions.json").read_text(encoding="utf-8"))["appids"]
+
+    def test_anchor_suggestions_come_from_the_catalog_without_steam(self):
+        appids = self.editorial_selection()
+        self.driver.graph_rows = self.catalog_anchor_rows(appids)
+        response = self.client.get("/api/games/anchors")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual([item["id"] for item in data["items"]], appids)
+        self.assertEqual(data["source"], "neo4j")
+        self.assertEqual(data["issues"], [])
+        self.assertEqual(data["items"][0]["title"], f"Jogo fixture {appids[0]}")
+        self.assertTrue(data["items"][0]["image_url"].startswith("https://"))
+        self.assertNotIn("platforms", data["items"][0])
+        self.assertEqual(self.calls, [])
+
+    def test_anchor_suggestions_only_ask_steam_for_games_missing_from_the_catalog(self):
+        appids = self.editorial_selection()
+        self.driver.graph_rows = self.catalog_anchor_rows(appids[1:])
+        data = self.client.get("/api/games/anchors").json()
+        self.assertEqual([item["id"] for item in data["items"]], appids)
+        self.assertEqual(data["source"], "mixed")
+        self.assertEqual([call.url.params["appids"] for call in self.calls], [appids[0]])
+
+    def test_anchor_suggestions_from_the_catalog_survive_steam_being_down(self):
+        appids = self.editorial_selection()
+        self.driver.graph_rows = self.catalog_anchor_rows(appids[1:])
+        self.responses[appids[0]] = (503, {})
+        response = self.client.get("/api/games/anchors")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.json()["items"]), len(appids) - 1)
+        self.assertEqual(response.json()["issues"][0]["appid"], appids[0])
+
     def test_anchor_suggestions_use_real_snapshots_without_hardware_queries(self):
         self.driver.error = ServiceUnavailable("fixture")
         response = self.client.get("/api/games/anchors")
@@ -418,6 +462,40 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
         self.assertEqual(self.driver.queries, [])
 
+    def test_search_finds_catalog_games_ignoring_accents_case_and_word_order(self):
+        self.driver.title_rows = [{"id": "620", "title": "Portal 2"}, {"id": "292030", "title": "The Witcher® 3: Wild Hunt"},
+            {"id": "1145360", "title": "Hades"}, {"id": "1091500", "title": "Jogo fixture 1091500"}]
+        self.search_rows = []
+        data = self.client.get("/api/games/search", params={"q": "WITCHÉR 3"}).json()
+        self.assertEqual(data["items"], [{"id": "292030", "title": "The Witcher® 3: Wild Hunt"}])
+        self.assertEqual(data["source"], "neo4j")
+        query, params = next((query, params) for query, params in self.driver.queries if "AS title" in query)
+        self.assertEqual(params["format"], "steam_games_v1")
+
+    def test_search_lists_catalog_games_first_and_adds_steam_without_duplicates(self):
+        self.driver.title_rows = [{"id": "1091500", "title": "Jogo fixture 1091500"}]
+        self.search_rows = [{"id": 7, "name": "Jogo fixture 7", "type": "app"},
+            {"id": 1091500, "name": "Jogo fixture 1091500", "type": "app"}]
+        data = self.client.get("/api/games/search", params={"q": "fixture"}).json()
+        self.assertEqual([item["id"] for item in data["items"]], ["1091500", "7"])
+        self.assertEqual(data["source"], "mixed")
+
+    def test_search_keeps_catalog_results_when_steam_is_down(self):
+        self.driver.title_rows = [{"id": "1091500", "title": "Jogo fixture 1091500"}]
+        self.responses["search"] = (503, {})
+        response = self.client.get("/api/games/search", params={"q": "fixture"})
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["items"], [{"id": "1091500", "title": "Jogo fixture 1091500"}])
+        self.assertEqual(data["source"], "neo4j")
+        self.assertTrue(data["issues"])
+
+    def test_search_still_uses_steam_when_the_database_is_down(self):
+        self.driver.error = ServiceUnavailable("fixture")
+        response = self.client.get("/api/games/search", params={"q": "fixture"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["items"], [{"id": "1091500", "title": "Jogo fixture 1091500"}])
+
     def test_search_by_name_does_not_load_game_details(self):
         response = self.client.get("/api/games/search", params={"q": "Cyberpunk"})
         self.assertEqual(response.status_code, 200)
@@ -425,7 +503,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 1)
         self.assertEqual(self.calls[0].url.params["term"], "Cyberpunk")
         self.assertNotIn("appids", self.calls[0].url.params)
-        self.assertEqual(self.driver.queries, [])
+        self.assertFalse(any("c.catalog_json" in query for query, _ in self.driver.queries))
 
     def test_search_is_cached_and_is_not_an_appid_route(self):
         for query in ("Cyberpunk", "cyberpunk"):
