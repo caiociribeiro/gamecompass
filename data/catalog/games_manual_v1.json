@@ -2,11 +2,11 @@
   "schema_version": "steam_games_v1",
   "score_version": "manual_v1",
   "currency": "BRL",
-  "processed_at": "2026-11-13T12:03:14.625175+00:00",
+  "processed_at": "2026-12-13T17:23:33.984468+00:00",
   "catalog_sha256": "c8656660a4812f55acb5d7e53edcb20e8903e3610e63a8a6083feb017cc68c5c",
   "aliases_sha256": "9b2b27d8cad3ed1c8018598a56dd601dabc5290cf6b98d6e8b44e19387244a8a",
   "selection_sha256": "f08414fff213bbb3c9c11b602dda40cc61b74a3f9e8c3d99c74ad4c842f2afa8",
-  "curation_sha256": "d1befed82646b82a091f102ed4bac0786b0eaee39966110ad17fce0fe1be2c9f",
+  "curation_sha256": "f98c19dde64a8c88e2b2c80e98ecc57e76add697880041736bdb7fbaeffcb107",
   "hardware": [
     {
       "component_type": "CPU",
@@ -3551,7 +3551,7 @@
             "requirements": {
               "ram_gb": 2,
               "cpu_score": 5,
-              "gpu_score": 3
+              "gpu_score": 1
             },
             "issues": [],
             "hardware": {
@@ -3579,15 +3579,15 @@
                 "status": "resolved",
                 "component_type": "GPU",
                 "query": "256 mb video memory, shader model 3.0+",
-                "required_score": 3,
+                "required_score": 1,
                 "alternatives": [
                   {
                     "status": "matched",
                     "component_type": "GPU",
-                    "query": "NVIDIA GeForce GTS 450",
-                    "name": "NVIDIA GeForce GTS 450",
+                    "query": "NVIDIA GeForce 7600 256MB",
+                    "name": "NVIDIA GeForce 7600 256MB",
                     "method": "exact",
-                    "performance_score": 3,
+                    "performance_score": 1,
                     "score_version": "manual_v1",
                     "score_status": "classified"
                   }
@@ -3665,11 +3665,11 @@
                 "method": "manual_reference",
                 "original_query": "256 mb video memory, shader model 3.0+",
                 "reference_models": [
-                  "NVIDIA GeForce GTS 450"
+                  "NVIDIA GeForce 7600 256MB"
                 ],
                 "source_url": "https://store.steampowered.com/app/413150/",
-                "reviewed_at": "2026-10-31T12:27:26.475455+00:00",
-                "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+                "reviewed_at": "2026-12-13T17:23:33.749645+00:00",
+                "notes": "Referência no nível do mínimo literal (revisão de 13/12/2026, casos de ouro). Placa de 256 MB com shader model 3.0, exatamente o que a Steam pede. A referência anterior (NVIDIA GeForce GTS 450) ficava acima do mínimo publicado e reprovava computadores que rodam o jogo. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
               }
             ],
             "os_text": "Windows Vista or greater"
@@ -3822,7 +3822,7 @@
       "status": "needs_review",
       "min_ram_gb": 2,
       "min_cpu_score": 5,
-      "min_gpu_score": 3,
+      "min_gpu_score": 1,
       "rec_ram_gb": null,
       "rec_cpu_score": null,
       "rec_gpu_score": null
@@ -4327,8 +4327,8 @@
             "status": "resolved",
             "requirements": {
               "ram_gb": 4,
-              "cpu_score": 25,
-              "gpu_score": 3
+              "cpu_score": 5,
+              "gpu_score": 2
             },
             "issues": [],
             "hardware": {
@@ -4336,15 +4336,15 @@
                 "status": "resolved",
                 "component_type": "CPU",
                 "query": "Dual Core 2.4 GHz",
-                "required_score": 25,
+                "required_score": 5,
                 "alternatives": [
                   {
                     "status": "matched",
                     "component_type": "CPU",
-                    "query": "Intel Core i3-3240",
-                    "name": "Intel Core i3-3240",
+                    "query": "Intel Core 2 Duo E6600",
+                    "name": "Intel Core 2 Duo E6600",
                     "method": "exact",
-                    "performance_score": 25,
+                    "performance_score": 5,
                     "score_version": "manual_v1",
                     "score_status": "classified"
                   }
@@ -4356,15 +4356,15 @@
                 "status": "resolved",
                 "component_type": "GPU",
                 "query": "1GB VRAM / DirectX 10+ support",
-                "required_score": 3,
+                "required_score": 2,
                 "alternatives": [
                   {
                     "status": "matched",
                     "component_type": "GPU",
-                    "query": "NVIDIA GeForce GTS 450",
-                    "name": "NVIDIA GeForce GTS 450",
+                    "query": "NVIDIA GeForce GT 240 1GB",
+                    "name": "NVIDIA GeForce GT 240 1GB",
                     "method": "exact",
-                    "performance_score": 3,
+                    "performance_score": 2,
                     "score_version": "manual_v1",
                     "score_status": "classified"
                   }
@@ -4441,22 +4441,22 @@
                 "method": "manual_reference",
                 "original_query": "Dual Core 2.4 GHz",
                 "reference_models": [
-                  "Intel Core i3-3240"
+                  "Intel Core 2 Duo E6600"
                 ],
                 "source_url": "https://store.steampowered.com/app/1145360/",
-                "reviewed_at": "2026-10-31T12:27:26.475867+00:00",
-                "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+                "reviewed_at": "2026-12-13T17:23:33.749645+00:00",
+                "notes": "Referência no nível do mínimo literal (revisão de 13/12/2026, casos de ouro). Dual core de 2,4 GHz, a frequência que a Steam pede. A referência anterior (Intel Core i3-3240) ficava acima do mínimo publicado e reprovava computadores que rodam o jogo. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
               },
               {
                 "component_type": "GPU",
                 "method": "manual_reference",
                 "original_query": "1GB VRAM / DirectX 10+ support",
                 "reference_models": [
-                  "NVIDIA GeForce GTS 450"
+                  "NVIDIA GeForce GT 240 1GB"
                 ],
                 "source_url": "https://store.steampowered.com/app/1145360/",
-                "reviewed_at": "2026-10-31T12:27:26.476102+00:00",
-                "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+                "reviewed_at": "2026-12-13T17:23:33.749645+00:00",
+                "notes": "Referência no nível do mínimo literal (revisão de 13/12/2026, casos de ouro). Placa de 1 GB com DirectX 10.1, o que a Steam pede. A referência anterior (NVIDIA GeForce GTS 450) ficava acima do mínimo publicado e reprovava computadores que rodam o jogo. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
               }
             ],
             "os_text": "Windows 7 SP1"
@@ -4742,8 +4742,8 @@
       ],
       "status": "needs_review",
       "min_ram_gb": 4,
-      "min_cpu_score": 25,
-      "min_gpu_score": 3,
+      "min_cpu_score": 5,
+      "min_gpu_score": 2,
       "rec_ram_gb": 8,
       "rec_cpu_score": 30,
       "rec_gpu_score": 10
