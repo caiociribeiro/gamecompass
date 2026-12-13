@@ -26,7 +26,8 @@ def windows_check(text, version, level='minimum'):
     if re.search(r'\b(?:server|phone|arm64|arm|only|somente|apenas|earlier|older|lower|not\s+supported)\b', restrictions, re.I):
         return pending(f'O requisito possui restrições específicas: {text}. Confira antes de jogar.')
     normalized = re.sub(r'[®™]', '', text)
-    normalized = re.sub(r'windows(?=\d)', 'Windows ', normalized, flags=re.I)
+    # Grafias abreviadas ou com erro na Steam: "Windows7", "WIN7", "Win7", "Window 10".
+    normalized = re.sub(r'\bwin(?:dows?)?\s*(?=xp|vista|\d)', 'Windows ', normalized, flags=re.I)
     normalized = re.sub(r'(?<=\d)x(?:64|86)\b', '', normalized, flags=re.I)
     versions = []
     windows = bool(re.fullmatch('xp|vista', normalized.strip(), re.I))

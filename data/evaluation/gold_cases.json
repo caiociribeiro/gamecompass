@@ -787,11 +787,7 @@
         "Processador",
         "Memória RAM"
       ],
-      "why": "O mínimo é 2 GHz, 2 GB, 256 MB de vídeo e shader model 3.0. Um Core 2 Duo de 3 GHz, 4 GB e uma GT 1030 cumprem com folga.",
-      "known_divergence": {
-        "actual": "incompatible",
-        "reason": "A curadoria de 31/10/2026 (TCC1) usa a GeForce GTS 450 (classe 3) como referência de \"256 mb video memory, shader model 3.0+\". É um exemplo representativo, acima do mínimo literal (que uma placa de classe 1 cumpre), e a GT 1030 DDR4 (classe 2) fica abaixo dela. Erro na direção segura (reprova a mais)."
-      }
+      "why": "O mínimo é 2 GHz, 2 GB, 256 MB de vídeo e shader model 3.0. Um Core 2 Duo de 3 GHz, 4 GB e uma GT 1030 cumprem com folga."
     },
     {
       "id": "low-hades-min",
@@ -805,11 +801,7 @@
         "Processador",
         "Memória RAM"
       ],
-      "why": "O mínimo é um dual core de 2,4 GHz, 4 GB e 1 GB de vídeo com DirectX 10. Um Core 2 Duo E8400 (dual core, 3,0 GHz), 4 GB e uma GT 1030 cumprem.",
-      "known_divergence": {
-        "actual": "incompatible",
-        "reason": "A curadoria de 31/10/2026 (TCC1) usa o Core i3-3240 (classe 25) para \"Dual Core 2.4 GHz\" e a GTS 450 (classe 3) para \"1GB VRAM / DirectX 10+\". Ambos estão acima do mínimo literal (um Core 2 Duo de 2,4 GHz é classe 5). Erro na direção segura (reprova a mais)."
-      }
+      "why": "O mínimo é um dual core de 2,4 GHz, 4 GB e 1 GB de vídeo com DirectX 10. Um Core 2 Duo E8400 (dual core, 3,0 GHz), 4 GB e uma GT 1030 cumprem."
     },
     {
       "id": "gtx1050ti-cyberpunk-rec",
@@ -979,11 +971,7 @@
       "ok_checks": [
         "Placa de vídeo"
       ],
-      "why": "O texto lista \"GeForce GTX 630 / Radeon HD 6570\". A GTX 630 não existe com esse nome (política: nomes com erro de grafia ficam pendentes), mas a Radeon HD 6570 é identificada e o computador a supera; uma alternativa identificada basta para aprovar.",
-      "known_divergence": {
-        "actual": "needs_review",
-        "reason": "O requisito de sistema vem como \"WIN7-64 bit\" (mínimo) e \"Win7 -64 bit\" (recomendado); o windows_check não reconhece \"WIN7\" sem o espaço e deixa o sistema operacional pendente. Erro na direção segura (pede conferência a mais). 5 outros blocos do catálogo de 120 jogos têm texto de sistema não reconhecido por outros motivos."
-      }
+      "why": "O texto lista \"GeForce GTX 630 / Radeon HD 6570\". A GTX 630 não existe com esse nome (política: nomes com erro de grafia ficam pendentes), mas a Radeon HD 6570 é identificada e o computador a supera; uma alternativa identificada basta para aprovar."
     },
     {
       "id": "top-re2-rec",
