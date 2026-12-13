@@ -124,6 +124,14 @@ class UserStore:
         self._run("MATCH (:User {id: $uid})-[:HAS_SESSION]->(s:Session) WHERE s.token_hash <> $keep DETACH DELETE s",
                   uid=user_id, keep=keep_token_hash)
 
+    def delete_user(self, user_id: str) -> bool:
+        """Apaga a conta, as sessões e as interações (reações, visualizações, quero jogar). Os jogos ficam."""
+        rows = self._run(
+            "MATCH (u:User {id: $uid}) OPTIONAL MATCH (u)-[:HAS_SESSION]->(s:Session)"
+            " WITH u, collect(s) AS sessions FOREACH (s IN sessions | DETACH DELETE s)"
+            " DETACH DELETE u RETURN count(*) AS removed", uid=user_id)
+        return bool(rows and rows[0]["removed"])
+
     def update_profile(self, *, user_id: str, changes: dict, now: int) -> dict | None:
         rows = self._run("MATCH (u:User {id: $uid}) SET u += $props, u.profile_updated_at = $now RETURN u {.*} AS user",
                          uid=user_id, props=profile_properties(changes), now=now)

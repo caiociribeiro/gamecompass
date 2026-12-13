@@ -63,6 +63,11 @@ class MemoryStore:
         self.sessions = {key: value for key, value in self.sessions.items()
                          if value[0] != user_id or key == keep_token_hash}
 
+    def delete_user(self, user_id):
+        self._check()
+        self.sessions = {key: value for key, value in self.sessions.items() if value[0] != user_id}
+        return self.users.pop(user_id, None) is not None
+
     def recent_failures(self, *, key, since):
         self._check()
         return len([moment for moment in self.failures.get(key, []) if moment > since])
@@ -270,6 +275,42 @@ class AuthApiTests(unittest.TestCase):
         fresh = self.new_client()
         self.assertEqual(fresh.post('/api/auth/login', json={'email': CREDENTIALS['email'], 'password': CREDENTIALS['password']}).status_code, 401)
         self.assertEqual(fresh.post('/api/auth/login', json={'email': CREDENTIALS['email'], 'password': 'nova-senha-123'}).status_code, 200)
+
+    def test_delete_account_needs_the_password_and_ends_every_session(self):
+        self.register()
+        self.register(self.new_client(), email='bia@example.invalid')  # outra conta não pode ser afetada
+        other = self.new_client()
+        other.post('/api/auth/login', json={'email': CREDENTIALS['email'], 'password': CREDENTIALS['password']})
+        self.assertEqual(self.client.request('DELETE', '/api/me/account', json={}).status_code, 422)
+        wrong = self.client.request('DELETE', '/api/me/account', json={'password': 'errada-errada'})
+        self.assertEqual((wrong.status_code, wrong.json()['detail']), (400, 'A senha não confere.'))
+        self.assertEqual(len(self.store.users), 2)
+        done = self.client.request('DELETE', '/api/me/account', json={'password': CREDENTIALS['password']})
+        self.assertEqual(done.status_code, 200)
+        self.assertIn('gc_session=""', done.headers['set-cookie'])
+        self.assertEqual([user['email'] for user in self.store.users.values()], ['bia@example.invalid'])
+        # Todas as sessões da conta acabam, inclusive em outro navegador, e o login deixa de funcionar.
+        self.assertEqual(other.get('/api/auth/me').status_code, 401)
+        fresh = self.new_client()
+        self.assertEqual(fresh.post('/api/auth/login', json={'email': CREDENTIALS['email'], 'password': CREDENTIALS['password']}).status_code, 401)
+        # O mesmo e-mail pode criar uma conta nova, vazia.
+        self.assertEqual(self.register(fresh).status_code, 201)
+
+    def test_delete_account_requires_a_session_and_same_origin(self):
+        self.assertEqual(self.client.request('DELETE', '/api/me/account', json={'password': 'x'}).status_code, 401)
+        self.register()
+        forged = self.client.request('DELETE', '/api/me/account', json={'password': CREDENTIALS['password']},
+                                     headers={'Origin': 'https://evil.example'})
+        self.assertEqual(forged.status_code, 403)
+        self.assertEqual(len(self.store.users), 1)
+
+    def test_delete_account_limits_wrong_password_attempts(self):
+        self.register()
+        for _ in range(auth_routes.limiter.limit):
+            self.client.request('DELETE', '/api/me/account', json={'password': 'errada-errada'})
+        blocked = self.client.request('DELETE', '/api/me/account', json={'password': CREDENTIALS['password']})
+        self.assertEqual(blocked.status_code, 429)
+        self.assertEqual(len(self.store.users), 1)
 
     def test_cross_site_writes_are_blocked_but_known_origins_work(self):
         evil = self.client.post('/api/auth/register', json=CREDENTIALS, headers={'Origin': 'https://evil.example'})

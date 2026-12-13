@@ -139,6 +139,28 @@ class UserStoreNeo4jTests(unittest.TestCase):
         self.assertIsNone(self.store.set_wishlist(user_id=ana['id'], game_id=kept, saved=False, now=now)['wishlistedAt'])
         self.assertEqual(self.store.list_interactions(ana['id']), [])
 
+    def test_delete_user_removes_account_sessions_and_interactions_but_not_games(self):
+        now = int(time.time())
+        ana = self.store.create_user(name='Ana', email=self.email('delete'), password_hash='hash', now=now)
+        bia = self.store.create_user(name='Bia', email=self.email('keep'), password_hash='hash', now=now)
+        self.store.create_session(user_id=ana['id'], token_hash=f'del-{self.tag}', now=now, expires_at=now + 60)
+        with self.driver.session(database=settings.neo4j_database) as session:
+            game = session.run("MATCH (g:Game) RETURN g.id AS id ORDER BY g.id LIMIT 1").single()
+        if game is not None:
+            for user in (ana, bia):
+                self.store.set_reaction(user_id=user['id'], game_id=game['id'], reaction='liked', now=now)
+            self.store.set_wishlist(user_id=ana['id'], game_id=game['id'], saved=True, now=now)
+        self.assertTrue(self.store.delete_user(ana['id']))
+        self.assertFalse(self.store.delete_user(ana['id']))  # repetir não quebra
+        self.assertIsNone(self.store.find_by_email(self.email('delete')))
+        self.assertIsNone(self.store.user_for_session(f'del-{self.tag}', now))
+        with self.driver.session(database=settings.neo4j_database) as session:
+            orphans = session.run("MATCH (s:Session {token_hash: $hash}) RETURN count(s) AS n", hash=f'del-{self.tag}').single()['n']
+            still = session.run("MATCH (g:Game {id: $gid}) RETURN count(g) AS n", gid=game['id']).single()['n'] if game else 1
+        self.assertEqual((orphans, still), (0, 1))
+        if game is not None:
+            self.assertEqual([i['reaction'] for i in self.store.list_interactions(bia['id'])], ['liked'])
+
 
 if __name__ == '__main__':
     unittest.main()

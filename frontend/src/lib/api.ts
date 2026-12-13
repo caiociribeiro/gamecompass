@@ -56,6 +56,6 @@ export function apiPatch<T>(path: string, body: unknown, signal?: AbortSignal, o
 export function apiPut<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
   return apiRequest<T>(path, signal, body, "PUT")
 }
-export function apiDelete<T>(path: string, signal?: AbortSignal): Promise<T> {
-  return apiRequest<T>(path, signal, undefined, "DELETE")
+export function apiDelete<T>(path: string, signal?: AbortSignal, body?: unknown): Promise<T> {
+  return apiRequest<T>(path, signal, body, "DELETE")
 }
