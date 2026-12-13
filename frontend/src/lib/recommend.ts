@@ -1,11 +1,31 @@
 // Apresentação e preenchimento do formulário. O cálculo é feito pela FastAPI.
 import type { Game, GameMatch, HardwareCatalog, HardwareProfile, UserProfile } from "../types"
 
-export function compatibilityLabel(match: Pick<GameMatch, "compatibility" | "meets" | "estimated">): string {
+type LabelInput = Pick<GameMatch, "compatibility" | "meets" | "estimated"> & { assessments?: GameMatch["assessments"] }
+
+/**
+ * Mínimos atendidos e recomendados publicados, mas ainda sem comparação (por exemplo, "GTX 1060" sem a memória).
+ * Não quer dizer que o computador fique abaixo dos recomendados: só que a comparação não foi feita.
+ */
+export function recommendedPending(match: LabelInput) {
+  return match.meets === "minimum" && match.assessments?.recommended.available === true &&
+    match.assessments.recommended.compatibility === "needs_review"
+}
+
+export function compatibilityLabel(match: LabelInput): string {
   const label = match.meets === "recommended" ? "Atende aos recomendados"
-    : match.meets === "minimum" ? "Atende aos mínimos"
+    : match.meets === "minimum" ? (recommendedPending(match) ? "Atende aos mínimos; recomendados a conferir" : "Atende aos mínimos")
       : match.compatibility === "incompatible" ? "Não atende aos mínimos" : "Validação dos mínimos pendente"
   return match.estimated && match.compatibility !== "needs_review" ? `${label} (estimativa)` : label
+}
+
+export type CompatibilityBadge = { label: string; tone: "ok" | "min" | "pending" }
+
+/** Selo da capa. Recomendados ainda sem comparação não levam o selo "MÍNIMO", que sugere um computador no limite. */
+export function compatibilityBadge(match: LabelInput): CompatibilityBadge {
+  if (match.meets === "recommended") return { label: "RECOMENDADO", tone: "ok" }
+  if (match.meets === "minimum") return recommendedPending(match) ? { label: "REC. A CONFERIR", tone: "min" } : { label: "MÍNIMO", tone: "min" }
+  return { label: "PENDENTE", tone: "pending" }
 }
 
 export function anchorsOf(user: UserProfile, games: Game[]) {

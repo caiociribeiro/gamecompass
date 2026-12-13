@@ -73,9 +73,11 @@ test("React usa a API e descarta respostas de outro perfil, hardware ou conta", 
   const { m, act, dom } = ui
   for (let attempt = 0; attempt < 20 && m.probe.session.status !== "ready"; attempt++) await act(async () => { await new Promise((r) => setTimeout(r, 5)) })
   assert.equal(m.probe.session.user?.id, "qa")
-  assert.equal(requests.length, 0)
-  let first, second
-  await act(async () => { first = m.probe.catalog.discoverGames() })
+  // Com o perfil completo, a página pede as sugestões sozinha: esse é o primeiro pedido.
+  for (let attempt = 0; attempt < 20 && requests.length === 0; attempt++) await act(async () => { await new Promise((r) => setTimeout(r, 5)) })
+  assert.equal(requests.length, 1)
+  const first = new Promise((r) => setTimeout(r, 20))
+  let second
   assert.doesNotMatch(JSON.stringify(requests[0].body), /email|password|performance_score/)
   await act(async () => { m.probe.session.updateUser({ genres: ["Puzzle", "Indie"] }); await new Promise((r) => setTimeout(r, 700)) })
   assert.equal(requests[0].signal.aborted, true)
@@ -136,9 +138,14 @@ test("React usa a API e descarta respostas de outro perfil, hardware ou conta", 
   assert.equal(m.probe.session.user, null)
   await act(async () => { await m.probe.session.login("fixture@example.invalid", "senha-de-teste-1"); m.probe.navigate("/app/recomendacoes") })
   assert.equal(m.probe.session.user?.id, "qa")
-  let failed
-  await act(async () => { failed = m.probe.catalog.discoverGames() })
-  await act(async () => { requests[3].resolve(Response.json({ detail: "API fixture indisponível." }, { status: 503 })); await failed })
+  // De volta às sugestões, a página pede sozinha de novo.
+  for (let attempt = 0; attempt < 20 && requests.length < 4; attempt++) await act(async () => { await new Promise((r) => setTimeout(r, 5)) })
+  assert.equal(requests.length, 4)
+  await act(async () => {
+    requests[3].resolve(Response.json({ detail: "API fixture indisponível." }, { status: 503 }))
+    await new Promise((r) => setTimeout(r, 30))
+  })
   assert.equal(m.probe.catalog.recommendations, null)
   assert.equal(m.probe.catalog.gamesError, "API fixture indisponível.")
+  assert.equal(requests.length, 4, "uma falha da API não pode virar repetição automática")
 })

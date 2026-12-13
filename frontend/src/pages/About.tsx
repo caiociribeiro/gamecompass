@@ -16,7 +16,7 @@ export function About() {
           Pesquise seus jogos pelo nome e escolha suas âncoras. O catálogo do GameCompass reúne 120 jogos, com
           títulos, gêneros gerais e requisitos coletados das páginas da Steam e revisados. Jogos fora do catálogo
           são buscados na Steam, e as capas são carregadas de lá. Categorias de jogabilidade como Plataforma, Roguelike, Tiro e Puzzle são complementadas
-          pelo GameCompass. As sugestões são consultadas quando você solicitar.
+          pelo GameCompass. As sugestões são calculadas quando você abre a página de sugestões com o perfil completo.
         </p>
         </section>
         <section className="panel">

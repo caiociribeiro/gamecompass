@@ -48,7 +48,15 @@ async function mount(t: TestContext, route: string, element: string, handler: (p
     await ui.settle()
   }
   const type = async (input: HTMLInputElement, value: string) => { await ui.type(input, value); await ui.settle() }
-  return { m: ui.m, dom: ui.dom, requests: ui.log, button: ui.button, click, type, settle: ui.settle }
+  // Filtros de situação: o texto traz a contagem ("Todos 5"), então são achados pelo data-status.
+  const status = (value: string) => document.querySelector(`button[data-status="${value}"]`) as HTMLButtonElement | null
+  const clickStatus = async (value: string) => {
+    const target = status(value)
+    assert(target, `filtro "${value}" não encontrado`)
+    await ui.click(target)
+    await ui.settle()
+  }
+  return { m: ui.m, dom: ui.dom, requests: ui.log, button: ui.button, click, type, settle: ui.settle, status, clickStatus }
 }
 
 test("RF28: a Conta só busca o e-mail quando a pessoa clica em Mostrar, e Ocultar esconde de novo", { timeout: 20000 }, async (t) => {
@@ -104,7 +112,8 @@ test("RF24: filtros por nome e por situação dos requisitos nas Sugestões", { 
     if (path === "/api/recommendations") return Response.json(result)
     throw new Error("Requisição inesperada: " + path)
   })
-  await ui.click("Buscar sugestões")
+  // Perfil completo: as sugestões chegam sozinhas, sem clicar em buscar.
+  assert(!ui.button("Buscar sugestões"), "a busca deve ser automática")
   const count = () => document.querySelector(".count")!.textContent
   const titles = () => [...document.querySelectorAll(".game-card-shell h3")].map((item) => item.textContent)
   const excludedOpen = () => (document.querySelector("details.excluded") as HTMLDetailsElement | null)?.open ?? null
@@ -118,30 +127,31 @@ test("RF24: filtros por nome e por situação dos requisitos nas Sugestões", { 
   assert.equal(ui.m.probe.location.search, "?q=QU%C3%89ST")
 
   // Situação combinada com o nome.
-  await ui.click("Apenas mínimos atendidos")
+  await ui.clickStatus("minimum")
   assert.equal(count(), "Exibindo 1 de 5 resultados.")
   assert.deepEqual(titles(), ["Gamma Quest"])
-  assert.equal(ui.button("Apenas mínimos atendidos")!.getAttribute("aria-pressed"), "true")
+  assert.equal(ui.status("minimum")!.getAttribute("aria-pressed"), "true")
+  assert.equal(ui.status("minimum")!.textContent, "Apenas mínimos atendidos 2")
 
-  await ui.click("Validação pendente")
+  await ui.clickStatus("pending")
   assert.deepEqual(titles(), ["Delta Quest"])
 
   // Sem nome: "Com restrições" abre a lista de jogos com restrição.
   await ui.type(document.querySelector(".flt-name input") as HTMLInputElement, "")
-  await ui.click("Com restrições")
+  await ui.clickStatus("incompatible")
   assert.equal(count(), "Exibindo 1 de 5 resultados.")
   assert.deepEqual(titles(), [])
   assert.equal(excludedOpen(), true)
   assert(document.querySelector("details.excluded")!.textContent!.includes("Omega Block"))
 
-  await ui.click("Recomendados atendidos")
+  await ui.clickStatus("recommended")
   assert.deepEqual(titles(), ["Alpha Quest"])
 
   // Filtro sem resultado mostra a mensagem própria; "Todos" volta à lista inteira.
   await ui.type(document.querySelector(".flt-name input") as HTMLInputElement, "zzz")
   assert(document.body.textContent!.includes("Nenhum jogo encontrado com esses filtros."))
   await ui.type(document.querySelector(".flt-name input") as HTMLInputElement, "")
-  await ui.click("Todos")
+  await ui.clickStatus("all")
   assert.equal(count(), "Exibindo 5 de 5 resultados.")
   assert.equal(ui.m.probe.location.search, "")
 })
@@ -162,7 +172,8 @@ test("não curtir salva na hora, o card cai e só depois sai da lista", { timeou
     if (path === "/api/me/games/301/reaction") { reactions.push(JSON.parse(options.body)); return Response.json({ gameId: "301", reaction: "disliked", views: 0 }) }
     throw new Error("Requisição inesperada: " + path)
   })
-  await ui.click("Buscar sugestões")
+  // Perfil completo: as sugestões chegam sozinhas, sem clicar em buscar.
+  assert(!ui.button("Buscar sugestões"), "a busca deve ser automática")
   const card = () => [...document.querySelectorAll(".game-card-shell")].find((item) => item.querySelector("h3")?.textContent === "Primeiro Jogo")
   const dislike = card()!.querySelector('button[aria-label="Não curtir este jogo"]')!
   await ui.m.React.act(async () => { dislike.dispatchEvent(new ui.dom.window.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 })) })
