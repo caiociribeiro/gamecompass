@@ -32,7 +32,7 @@ class EngineParityTests(unittest.TestCase):
             self.assertEqual(actual, expected, path)
 
     def test_frozen_typescript_cases(self):
-        cases = json.loads((Path(__file__).parent / 'fixtures/engine_parity.json').read_text())
+        cases = json.loads((Path(__file__).parent / 'fixtures/engine_parity.json').read_text(encoding='utf-8'))
         self.assertGreater(len(cases), 100)
         for index, case in enumerate(cases):
             with self.subTest(index=index, function=case['function']):

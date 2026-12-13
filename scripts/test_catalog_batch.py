@@ -42,7 +42,7 @@ class CatalogBatchTests(unittest.TestCase):
         self.save_rule()
         self.selection = self.root / "selection.json"
         self.selection.write_text(json.dumps({"schema_version": "steam_games_v1", "tag_vocabulary": ["Fantasia"],
-            "games": [{"id": "999001", "tags": ["Fantasia"], "curation_notes": "Fixture inventada."}]}))
+            "games": [{"id": "999001", "tags": ["Fantasia"], "curation_notes": "Fixture inventada."}]}), encoding="utf-8")
         self.raw_dir = self.root / "raw"
         raw = json.dumps({"999001": {"success": True, "data": {
             "steam_appid": 999001, "name": "Jogo fixture de teste", "type": "game", "is_free": True,
@@ -54,7 +54,7 @@ class CatalogBatchTests(unittest.TestCase):
             "country": "br", "language": "portuguese"})
 
     def save_rule(self):
-        self.curation.write_text(json.dumps({"schema_version": FORMAT, "rules": [self.rule]}))
+        self.curation.write_text(json.dumps({"schema_version": FORMAT, "rules": [self.rule]}), encoding="utf-8")
 
     def block(self):
         return process_requirements(self.html, self.index, self.aliases, catalog_format="manual")
@@ -136,7 +136,7 @@ class CatalogBatchTests(unittest.TestCase):
             with self.assertRaises(ValueError): read_curation(self.curation, self.index)
 
     def test_duplicate_field_rules_are_rejected(self):
-        self.curation.write_text(json.dumps({"schema_version": FORMAT, "rules": [self.rule, self.rule]}))
+        self.curation.write_text(json.dumps({"schema_version": FORMAT, "rules": [self.rule, self.rule]}), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "repetida"):
             read_curation(self.curation, self.index)
 
@@ -149,7 +149,7 @@ class CatalogBatchTests(unittest.TestCase):
         self.assertIsNone(data["games"][0]["rec_cpu_score"])
         validate_catalog(data)
         source = self.root / "games.json"
-        source.write_text(json.dumps(data))
+        source.write_text(json.dumps(data), encoding="utf-8")
         args = ["--input", str(source), "--catalog", str(self.csv), "--aliases", str(self.aliases_path),
                 "--curation", str(self.curation), "--dry-run"]
         self.assertEqual(load_main(args), 0)
@@ -190,13 +190,13 @@ class CatalogBatchTests(unittest.TestCase):
         output = self.root / "processed"
         output.mkdir()
         for name in ("games_manual_v1.json", "hardware_manual_v1.csv"):
-            (output / name).write_text("preserve")
+            (output / name).write_text("preserve", encoding="utf-8")
         with (self.raw_dir / "999001/appdetails.json").open("ab") as f: f.write(b"x")
         with patch.object(update_catalog, "load_hardware_main") as hardware:
             self.assertEqual(update_catalog.main([*self.args(), "--load"]), 1)
         hardware.assert_not_called()
         for name in ("games_manual_v1.json", "hardware_manual_v1.csv"):
-            self.assertEqual((output / name).read_text(), "preserve")
+            self.assertEqual((output / name).read_text(encoding="utf-8"), "preserve")
 
     def test_hardware_failure_stops_the_game_load(self):
         with patch.object(update_catalog, "load_games_main", return_value=0) as games, \

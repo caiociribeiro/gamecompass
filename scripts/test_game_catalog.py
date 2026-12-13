@@ -16,9 +16,9 @@ from review_game_requirements import main as review_main, review_catalog
 
 class GameCatalogTests(unittest.TestCase):
     def test_editorial_genres_extend_steam_genres_with_separate_provenance(self):
-        selected = json.loads(self.selection.read_text())
+        selected = json.loads(self.selection.read_text(encoding="utf-8"))
         selected["games"][0].update(editorial_genres=["Roguelike"], genre_curation_notes="Classificação de teste.")
-        self.selection.write_text(json.dumps(selected))
+        self.selection.write_text(json.dumps(selected), encoding="utf-8")
         data = self.build()
         game = data["games"][0]
         self.assertEqual(game["genres"], ["RPG", "Roguelike"])
@@ -27,12 +27,12 @@ class GameCatalogTests(unittest.TestCase):
         self.assertIn("Roguelike", prepare_payload(data)[0]["genres"])
 
     def test_invalid_or_unexplained_editorial_genres_are_rejected(self):
-        original = json.loads(self.selection.read_text())
+        original = json.loads(self.selection.read_text(encoding="utf-8"))
         for genres, note in [(["Categoria desconhecida"], "nota"), (["Puzzle", "Puzzle"], "nota"),
                              (["Puzzle"], ""), ("Puzzle", "nota"), ([True], "nota")]:
             selected = deepcopy(original)
             selected["games"][0].update(editorial_genres=genres, genre_curation_notes=note)
-            self.selection.write_text(json.dumps(selected))
+            self.selection.write_text(json.dumps(selected), encoding="utf-8")
             with self.assertRaises(ValueError): read_selection(self.selection)
 
     def test_processed_genres_cannot_disagree_with_their_sources(self):
@@ -47,7 +47,7 @@ class GameCatalogTests(unittest.TestCase):
         self.root = Path(self.directory.name)
         self.selection = self.root / "selection.json"
         self.selection.write_text(json.dumps({"schema_version": "steam_games_v1", "tag_vocabulary": ["Fantasia"],
-            "games": [{"id": "101", "tags": ["Fantasia"], "curation_notes": "Fixture editorial inventada."}]}))
+            "games": [{"id": "101", "tags": ["Fantasia"], "curation_notes": "Fixture editorial inventada."}]}), encoding="utf-8")
         self.catalog = ROOT / "data/catalog/hardware_manual_v1.csv"
         self.aliases = ROOT / "data/catalog/hardware_aliases.json"
         self.snapshots = self.root / "raw"
@@ -163,16 +163,16 @@ class GameCatalogTests(unittest.TestCase):
         source.write_text(json.dumps(self.build()), encoding="utf-8")
         output = self.root / "review.json"
         self.assertEqual(review_main(["--input", str(source), "--output", str(output)]), 0)
-        report = json.loads(output.read_text())
+        report = json.loads(output.read_text(encoding="utf-8"))
         self.assertEqual(report["source"]["input_sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
         self.assertEqual(report["summary"]["minimum"]["resolved"], 1)
         self.assertEqual(report["summary"]["with_comparison_basis"], 1)
 
     def test_review_cli_preserves_previous_output_when_input_is_invalid(self):
         source = self.root / "invalid.json"
-        source.write_text('{"schema_version":"invalid"}')
+        source.write_text('{"schema_version":"invalid"}', encoding="utf-8")
         output = self.root / "previous-review.json"
-        output.write_text('{"previous":"preserve"}')
+        output.write_text('{"previous":"preserve"}', encoding="utf-8")
         original = output.read_bytes()
         self.assertEqual(review_main(["--input", str(source), "--output", str(output)]), 1)
         self.assertEqual(output.read_bytes(), original)
@@ -200,12 +200,12 @@ class GameCatalogTests(unittest.TestCase):
             self.build()
 
     def test_unreviewed_tags_and_duplicate_ids_are_rejected(self):
-        source = json.loads(self.selection.read_text())
+        source = json.loads(self.selection.read_text(encoding="utf-8"))
         for change in ("tag", "duplicate"):
             value = deepcopy(source)
             if change == "tag": value["games"][0]["tags"] = ["Tag desconhecida"]
             else: value["games"].append(value["games"][0])
-            self.selection.write_text(json.dumps(value))
+            self.selection.write_text(json.dumps(value), encoding="utf-8")
             with self.assertRaises(ValueError): read_selection(self.selection)
 
     def test_invalid_scores_and_mixed_versions_are_rejected(self):
@@ -233,10 +233,10 @@ class GameCatalogTests(unittest.TestCase):
 
     def test_processing_failure_keeps_previous_output(self):
         output = self.root / "processed.json"
-        output.write_text("previous")
+        output.write_text("previous", encoding="utf-8")
         with (self.snapshots / "101/appdetails.json").open("ab") as stream: stream.write(b"x")
         self.assertEqual(process_main(["--snapshot-dir", str(self.snapshots), "--selection", str(self.selection), "--output", str(output)]), 1)
-        self.assertEqual(output.read_text(), "previous")
+        self.assertEqual(output.read_text(encoding="utf-8"), "previous")
 
     def test_processing_cannot_overwrite_raw_or_selection(self):
         for output in (self.selection, self.snapshots / "101/appdetails.json"):
@@ -246,11 +246,11 @@ class GameCatalogTests(unittest.TestCase):
 
     def test_load_dry_run_needs_no_database_and_rejects_stale_catalog(self):
         output = self.root / "processed.json"
-        output.write_text(json.dumps(self.build()))
+        output.write_text(json.dumps(self.build()), encoding="utf-8")
         self.assertEqual(load_main(["--input", str(output), "--dry-run"]), 0)
-        data = json.loads(output.read_text())
+        data = json.loads(output.read_text(encoding="utf-8"))
         data["catalog_sha256"] = "0" * 64
-        output.write_text(json.dumps(data))
+        output.write_text(json.dumps(data), encoding="utf-8")
         self.assertEqual(load_main(["--input", str(output), "--dry-run"]), 1)
 
 

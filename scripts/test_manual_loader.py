@@ -112,12 +112,12 @@ class LoaderUnitTests(unittest.TestCase):
             prepare_payload(self.path, catalog_format="manual")
 
     def test_timezone_is_required(self):
-        self.path.write_text(self.path.read_text().replace("2026-10-27T00:00:00Z", "2026-10-27T00:00:00"), encoding="utf-8")
+        self.path.write_text(self.path.read_text(encoding="utf-8").replace("2026-10-27T00:00:00Z", "2026-10-27T00:00:00"), encoding="utf-8")
         with self.assertRaises(ValueError):
             prepare_payload(self.path, catalog_format="manual")
 
     def test_other_score_version_is_rejected(self):
-        self.path.write_text(self.path.read_text().replace("manual_v1", "manual_v2"), encoding="utf-8")
+        self.path.write_text(self.path.read_text(encoding="utf-8").replace("manual_v1", "manual_v2"), encoding="utf-8")
         with self.assertRaises(ValueError):
             prepare_payload(self.path, catalog_format="manual")
 

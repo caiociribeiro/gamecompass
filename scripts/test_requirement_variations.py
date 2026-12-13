@@ -134,7 +134,7 @@ class RequirementVariationTests(unittest.TestCase):
             path = Path(directory) / 'curation.json'
             for values in (None, 'not a list', [''], [original['expected_query']], [5], ['a'] * 6):
                 row = {**original, 'query_variants': values}
-                path.write_text(json.dumps({'schema_version': 'gamecompass_requirements_curation_v1', 'rules': [row]}))
+                path.write_text(json.dumps({'schema_version': 'gamecompass_requirements_curation_v1', 'rules': [row]}), encoding='utf-8')
                 with self.subTest(values=values), self.assertRaises(ValueError):
                     read_curation(path, self.index)
 
@@ -146,7 +146,7 @@ class CoverageSummaryTests(unittest.TestCase):
         self.root = Path(self.directory.name)
         self.selection = self.root / 'selection.json'
         self.selection.write_text(json.dumps({'schema_version': 'steam_games_v1', 'tag_vocabulary': ['Fantasia'],
-            'games': [{'id': '999001', 'tags': ['Fantasia'], 'curation_notes': 'Jogo inventado de teste.'}]}))
+            'games': [{'id': '999001', 'tags': ['Fantasia'], 'curation_notes': 'Jogo inventado de teste.'}]}), encoding='utf-8')
 
     def build(self, html):
         import hashlib
@@ -178,7 +178,7 @@ class CoverageSummaryTests(unittest.TestCase):
     def test_cli_can_show_pending_fields_without_creating_an_extra_file(self):
         data = self.build('OS: Windows 10<br>Processor: AMD Ryzen 5 3600<br>Graphics: NVIDIA GeForce GTX 660')
         source = self.root / 'processed.json'
-        source.write_text(json.dumps(data))
+        source.write_text(json.dumps(data), encoding='utf-8')
         before = source.read_bytes(), set(self.root.iterdir())
         output = io.StringIO()
         with redirect_stdout(output):
@@ -192,7 +192,7 @@ class CoverageSummaryTests(unittest.TestCase):
     def test_absent_recommended_is_not_listed_as_a_defective_level(self):
         data = self.build('OS: Windows 10<br>Processor: AMD Ryzen 5 3600<br>Memory: 8 GB RAM<br>Graphics: NVIDIA GeForce GTX 660')
         source = self.root / 'processed.json'
-        source.write_text(json.dumps(data))
+        source.write_text(json.dumps(data), encoding='utf-8')
         output = io.StringIO()
         with redirect_stdout(output):
             self.assertEqual(review_main(['--input', str(source)]), 0)

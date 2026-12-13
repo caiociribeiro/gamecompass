@@ -107,7 +107,8 @@ class BackupAccountsTests(unittest.TestCase):
     def test_backup_file_is_readable_only_by_its_owner_and_never_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = backup_accounts.write_backup({"format": backup_accounts.FORMAT, "users": []}, Path(tmp) / "sub" / "contas.json")
-            self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), 0o600)
+            if os.name == "posix":  # o Windows não tem bits de permissão Unix; o backup roda no contêiner Linux
+                self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), 0o600)
             self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["users"], [])
             with self.assertRaises(FileExistsError):
                 backup_accounts.write_backup({"format": backup_accounts.FORMAT, "users": []}, path)
@@ -117,7 +118,7 @@ class BackupAccountsTests(unittest.TestCase):
             data = Path(tmp)
             calls = []
             with patch.object(backup_accounts.os, "geteuid", return_value=0, create=True), \
-                 patch.object(backup_accounts.os, "chown", side_effect=lambda path, uid, gid: calls.append((Path(path), uid, gid))):
+                 patch.object(backup_accounts.os, "chown", side_effect=lambda path, uid, gid: calls.append((Path(path), uid, gid)), create=True):
                 path = backup_accounts.write_backup({"format": backup_accounts.FORMAT, "users": []}, data / "backups" / "c.json")
             owner = data.stat()
             self.assertEqual(calls, [(data / "backups", owner.st_uid, owner.st_gid), (path, owner.st_uid, owner.st_gid)])

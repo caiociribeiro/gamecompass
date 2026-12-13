@@ -28,7 +28,7 @@ def main(argv=None):
         if args.output_dir.exists():
             if not args.resume or not manifest.is_file():
                 raise ValueError("Pasta já existe; use outra ou --resume para um lote iniciado por este script.")
-            previous = json.loads(manifest.read_text())
+            previous = json.loads(manifest.read_text(encoding="utf-8"))
             if not isinstance(previous, dict):
                 raise ValueError("Manifesto de coleta inválido.")
             original_digest = previous.get("collection_selection_sha256", previous.get("selection_sha256"))
