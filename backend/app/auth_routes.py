@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from neo4j.exceptions import DriverError, Neo4jError
 
 from .core.config import settings
-from .schemas.auth import LoginInput, PasswordChangeInput, ProfilePatch, RegisterInput
+from .schemas.auth import AccountDeleteInput, LoginInput, PasswordChangeInput, ProfilePatch, RegisterInput
 from .services.auth import AttemptLimiter, hash_password, new_token, token_digest, verify_password
 from .services.users import EmailTaken, UserStore, account_from
 
@@ -142,6 +142,23 @@ def change_password(payload: PasswordChangeInput, request: Request):
     new_hash = hash_password(payload.next)
     database(lambda: store_of(request).set_password(
         user_id=user['id'], password_hash=new_hash, keep_token_hash=digest, now=int(time.time())))
+    return {'status': 'ok'}
+
+
+@router.delete('/me/account')
+def delete_account(payload: AccountDeleteInput, request: Request, response: Response):
+    """Exclui a conta da sessão (direito de eliminação da LGPD). Não dá para desfazer."""
+    user, _ = authenticated(request)
+    store = store_of(request)
+    key = client_key(request, f'delete:{user["id"]}')
+    if database(lambda: limiter.blocked(store, key)):
+        raise HTTPException(429, 'Muitas tentativas. Aguarde alguns minutos.')
+    if not verify_password(user['password_hash'], payload.password):
+        database(lambda: limiter.fail(store, key))
+        raise HTTPException(400, 'A senha não confere.')
+    database(lambda: limiter.reset(store, key))
+    database(lambda: store.delete_user(user['id']))
+    response.delete_cookie(COOKIE, path='/', httponly=True, samesite='lax', secure=settings.session_cookie_secure)
     return {'status': 'ok'}
 
 

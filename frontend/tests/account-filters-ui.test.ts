@@ -96,6 +96,40 @@ test("RF28: falha ao buscar o e-mail mostra o aviso e mantém o e-mail escondido
   assert.match(document.querySelector(".account-email")!.textContent!, /Mostrar/)
 })
 
+test("excluir a conta pede a senha, mostra o erro da API e, quando dá certo, sai da conta", { timeout: 20000 }, async (t) => {
+  const deletes: any[] = []
+  let accept = false
+  const ui = await mount(t, "/app/conta", "Account", (path, options) => {
+    if (path === "/api/auth/me") return Response.json(user)
+    if (path === "/api/hardware") return Response.json(hardware)
+    if (path === "/api/games") return Response.json({ items: [], issues: [], source: "neo4j" })
+    if (path === "/api/me/interactions") return Response.json({ items: [] })
+    if (path === "/api/me/account" && options.method === "DELETE") {
+      deletes.push(JSON.parse(options.body))
+      return accept ? Response.json({ status: "ok" }) : Response.json({ detail: "A senha não confere." }, { status: 400 })
+    }
+    throw new Error("Requisição inesperada: " + path)
+  })
+  // Nada acontece até a pessoa pedir; o formulário só aparece depois do primeiro clique.
+  assert.equal(document.querySelector('.delete-account input[name="password"]'), null)
+  await ui.click("Excluir minha conta")
+  const password = document.querySelector('.delete-account input[name="password"]') as HTMLInputElement
+  assert(password, "o campo de senha deve aparecer")
+  assert.equal(deletes.length, 0)
+
+  await ui.type(password, "errada-errada")
+  await ui.click("Excluir conta de vez")
+  assert.deepEqual(deletes, [{ password: "errada-errada" }])
+  assert.equal(document.querySelector('.delete-account [role="alert"]')?.textContent, "A senha não confere.")
+  assert.equal(ui.m.probe.location.pathname, "/app/conta")
+
+  accept = true
+  await ui.type(document.querySelector('.delete-account input[name="password"]') as HTMLInputElement, "senha-de-teste-1")
+  await ui.click("Excluir conta de vez")
+  assert.deepEqual(deletes.at(-1), { password: "senha-de-teste-1" })
+  assert.equal(ui.m.probe.location.pathname, "/")
+})
+
 test("RF24: filtros por nome e por situação dos requisitos nas Sugestões", { timeout: 20000 }, async (t) => {
   const anchors = user.anchorIds.map((id) => game(id, `Âncora ${id}`))
   const result = {

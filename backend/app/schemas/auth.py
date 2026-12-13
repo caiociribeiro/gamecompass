@@ -25,6 +25,12 @@ class LoginInput(BaseModel):
     password: AnyPassword
 
 
+class AccountDeleteInput(BaseModel):
+    """Confirmação da exclusão: a senha atual, para que uma sessão esquecida aberta não baste."""
+    model_config = ConfigDict(extra='forbid')
+    password: AnyPassword
+
+
 class PasswordChangeInput(BaseModel):
     model_config = ConfigDict(extra='forbid')
     current: AnyPassword

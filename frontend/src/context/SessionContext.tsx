@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
-import { ApiError, apiError, apiGet, apiPatch, apiPost } from "../lib/api"
+import { ApiError, apiDelete, apiError, apiGet, apiPatch, apiPost } from "../lib/api"
 import { purgeLegacyStorage } from "../lib/legacyProfile"
 import type { UserProfile } from "../types"
 
@@ -29,6 +29,8 @@ type SessionContextValue = {
   logout: () => Promise<void>
   updateUser: (patch: ProfilePatch) => void
   changePassword: (current: string, next: string) => Promise<string | null>
+  /** Exclui a conta de vez, confirmada pela senha. Devolve a mensagem de erro, ou null quando a conta foi excluída. */
+  deleteAccount: (password: string) => Promise<string | null>
 }
 
 /** Pausa nos cliques antes de enviar as edições do perfil. */
@@ -175,6 +177,29 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         return enqueue(async () => {
           try {
             await apiPost("/auth/password", { current, next })
+            return null
+          } catch (failure) {
+            if (failure instanceof ApiError && failure.status === 401) {
+              epoch.current += 1
+              setUser(null)
+            }
+            return apiError(failure)
+          }
+        })
+      },
+      deleteAccount: (password) => {
+        // Edições ainda não enviadas não importam mais: a conta vai deixar de existir.
+        if (timer.current) clearTimeout(timer.current)
+        timer.current = null
+        draft.current = null
+        return enqueue(async () => {
+          try {
+            await apiDelete("/me/account", undefined, { password })
+            epoch.current += 1
+            setUser(null)
+            setSignedOut(true)
+            setSaving(false)
+            setSaveError(null)
             return null
           } catch (failure) {
             if (failure instanceof ApiError && failure.status === 401) {

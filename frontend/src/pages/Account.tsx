@@ -10,7 +10,10 @@ import "../styles/results.css"
 import type { Interaction } from "../types"
 
 export function Account() {
-  const { user, updateUser, changePassword, logout } = useSession()
+  const { user, updateUser, changePassword, logout, deleteAccount } = useSession()
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteNote, setDeleteNote] = useState<string | null>(null)
   const navigate = useNavigate()
   const [name, setName] = useState(user?.name ?? "")
   const [nameNote, setNameNote] = useState<string | null>(null)
@@ -274,6 +277,47 @@ export function Account() {
       >
         Sair da conta
       </button>
+
+      <section className="panel account-panel delete-account" aria-labelledby="delete-title">
+        <h2 id="delete-title">Excluir conta</h2>
+        <p>
+          Apaga de vez o seu nome, e-mail, senha, perfil de jogo, reações, histórico e a lista quero jogar. Os jogos do
+          catálogo não mudam. Depois disso, o mesmo e-mail pode criar uma conta nova, vazia.
+        </p>
+        {confirmDelete ? (
+          <form
+            className="stack"
+            onSubmit={async (event) => {
+              event.preventDefault()
+              setDeleting(true)
+              const password = (event.currentTarget.elements.namedItem("password") as HTMLInputElement).value
+              const message = await deleteAccount(password)
+              setDeleting(false)
+              if (message) setDeleteNote(message)
+              else navigate("/")
+            }}
+          >
+            <p className="form-error">Isso não pode ser desfeito.</p>
+            <label>
+              Digite sua senha para confirmar
+              <input name="password" type="password" autoComplete="current-password" required />
+            </label>
+            {deleteNote && <p className="form-error" role="alert">{deleteNote}</p>}
+            <div className="row">
+              <button type="submit" className="btn danger" disabled={deleting}>
+                {deleting ? "Excluindo…" : "Excluir conta de vez"}
+              </button>
+              <button type="button" className="btn ghost" onClick={() => { setConfirmDelete(false); setDeleteNote(null) }}>
+                Cancelar
+              </button>
+            </div>
+          </form>
+        ) : (
+          <button type="button" className="btn ghost" onClick={() => setConfirmDelete(true)}>
+            Excluir minha conta
+          </button>
+        )}
+      </section>
     </div>
   )
 }
