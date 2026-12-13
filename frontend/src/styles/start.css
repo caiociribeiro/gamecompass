@@ -18,6 +18,8 @@
 .trail-node.cur b { background: var(--yellow); }
 .trail-node span { position: absolute; top: 48px; left: 50%; transform: translateX(-50%); font: 12px/1.6 var(--px); white-space: nowrap; }
 .trail-node:hover b { filter: brightness(1.15); }
+.trail-node .label-short { display: none; }
+.trail-node span span { position: static; transform: none; font: inherit; }
 /* Faixa do bonequinho: corta o trilho que desliza com transform, sem alargar a página nem cortar os nomes das fases. */
 .trail-lane { position: absolute; left: 0; right: 0; top: -18px; height: 52px; overflow: hidden; pointer-events: none; z-index: 1; }
 .trail-track {
@@ -81,7 +83,7 @@
 .anchor-slot .x { position: absolute; right: 6px; top: 6px; z-index: 3; font: 13px var(--px); background: var(--red); color: var(--ink); border: 3px solid var(--ink); padding: 5px 6px; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
 .anchor-slot .x:disabled { opacity: 0.5; cursor: not-allowed; }
 .anchor-slot .x:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
-.anchor-slot .missing-detail { padding: 8px; font-size: 22px; }
+.anchor-slot .missing-detail { padding: 30px 8px 8px; font-size: 22px; }
 .anchor-slot .missing-detail .x { position: static; margin-top: 6px; }
 .anchor-search { margin: 18px 0 12px; }
 .search-results { list-style: none; display: grid; gap: 8px; margin-bottom: 14px; }
@@ -106,6 +108,11 @@
   .btn.big { font-size: 13px; padding: 14px 12px; }
 }
 @media (max-width: 480px) {
+  /* Como na trilha das fases: "PC" no lugar de "COMPUTADOR" e nomes das pontas alinhados à borda. */
+  .trail-node .label-full { display: none; }
+  .trail-node .label-short { display: inline; }
+  .trail a.trail-node:first-of-type > span { left: 0; transform: none; }
+  .trail a.trail-node:last-of-type > span { left: auto; right: 0; transform: none; }
   .step-cards { grid-template-columns: 1fr; }
   .anchor-slots { gap: 10px; grid-template-columns: minmax(0, 320px); }
   .anchor-slot .nm { font-size: 9px; }

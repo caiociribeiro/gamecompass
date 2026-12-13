@@ -13,7 +13,7 @@ import "../styles/start.css"
 const PHASES = [
   { name: "PERFIL", to: "/app/preferencias", text: "Escolha gêneros e temas que você curte." },
   { name: "ÂNCORAS", to: "/app/ancoras", text: "Escolha três jogos que representam você." },
-  { name: "COMPUTADOR", to: "/app/hardware", text: "Conte as peças do seu PC: processador, placa de vídeo e memória." },
+  { name: "COMPUTADOR", short: "PC", to: "/app/hardware", text: "Conte as peças do seu PC: processador, placa de vídeo e memória." },
   { name: "SUGESTÕES", to: "/app/recomendacoes", text: "Veja os jogos com a afinidade e se o seu PC aguenta." },
 ]
 
@@ -85,15 +85,18 @@ export function Dashboard() {
               aria-label={`Fase ${index + 1}: ${phase.name}${done ? " (concluída)" : ""}`}
             >
               <b aria-hidden="true">{done ? "✓" : index + 1}</b>
-              <span aria-hidden="true">{phase.name}</span>
+              <span aria-hidden="true">
+                {phase.short ? <><span className="label-full">{phase.name}</span><span className="label-short">{phase.short}</span></> : phase.name}
+              </span>
             </Link>
           )
         })}
       </nav>
 
       <div className="progress-head">
+        {/* A trilha tem 4 fases, mas só as 3 primeiras são preenchidas; a 4ª (sugestões) libera quando elas terminam. */}
         <h2>
-          {doneCount} de {steps.length} prontos
+          {doneCount === steps.length ? "Perfil pronto · sugestões liberadas" : `${doneCount} de ${steps.length} etapas do perfil prontas`}
         </h2>
         <p className="lede" style={{ margin: 0 }}>
           {ready

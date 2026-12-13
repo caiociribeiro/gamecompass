@@ -214,6 +214,8 @@ details ul { list-style: none; }
 .phase-node span { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); font: 10px/1.5 var(--px); white-space: nowrap; }
 .phase-node.cur span { color: var(--yellow); }
 .phase-node:hover b { filter: brightness(1.15); }
+.phase-node .label-short { display: none; }
+.phase-node span span { position: static; transform: none; font: inherit; }
 @keyframes bobn { 50% { transform: translateY(-4px); } }
 
 /* rodapé fixo das fases */
@@ -331,6 +333,16 @@ details ul { list-style: none; }
   .app-top .grow { font-size: 10px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .app-top .top-btn { padding: 6px 8px; font-size: 11px; }
   .app-top .avatar { width: 26px; height: 26px; }
+  .app-top .top-sub { display: none; }
+  /* No início, o botão GAMECOMPASS já diz onde a pessoa está; "INÍCIO" só caberia como "I". */
+  .app-top.home .grow { visibility: hidden; }
+  /* Trilha das fases: letra menor e nomes das pontas alinhados à borda, para não se encostarem nem vazarem. */
+  .phase-node span { font-size: 8px; }
+  /* Escondido só da vista: o leitor de tela continua dizendo "COMPUTADOR". */
+  .phase-node .label-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .phase-node .label-short { display: inline; }
+  .phase-track li:nth-child(2) .phase-node span { left: 0; transform: none; }
+  .phase-track li:last-child .phase-node span { left: auto; right: 0; transform: none; }
 }
 .game-card-body .note.ok { color: var(--green); }
 .game-card-body .note.min { color: var(--yellow); }
