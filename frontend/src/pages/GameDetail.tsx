@@ -10,7 +10,7 @@ import { useSession } from "../context/SessionContext"
 import { OPERATING_SYSTEMS } from "../data/hardware"
 import { apiError } from "../lib/api"
 import { gameReturnTarget } from "../lib/navigation"
-import { compatibilityLabel } from "../lib/recommend"
+import { compatibilityBadge, compatibilityLabel, recommendedPending } from "../lib/recommend"
 import type { GameMatch, OperatingSystem } from "../types"
 import "../styles/results.css"
 
@@ -81,8 +81,7 @@ export function GameDetail() {
     { id: "steam", label: "REQUISITOS NA STEAM" },
     ...(match.reasons.length > 0 ? [{ id: "why", label: "POR QUE COMBINA" }] : []),
   ] as { id: typeof tab; label: string }[]
-  const badge = match.meets === "recommended" ? { label: "RECOMENDADO", tone: "ok" as const }
-    : match.meets === "minimum" ? { label: "MÍNIMO", tone: "min" as const } : { label: "PENDENTE", tone: "pending" as const }
+  const badge = compatibilityBadge(match)
   function onTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0
     if (!step) return
@@ -155,10 +154,9 @@ export function GameDetail() {
           {user.hardware && (
             <p className={`banner ${match.compatible ? "ok" : "warn"}`}>
               {compatibilityLabel(match)}.
-              {match.meets === "minimum" && match.assessments.recommended.compatibility === "needs_review" && (
-                <> {match.assessments.recommended.available
-                  ? "A validação dos recomendados está pendente."
-                  : "A Steam não informou requisitos recomendados de hardware para esta plataforma."}</>
+              {recommendedPending(match) && <> A comparação com os recomendados ainda não foi feita; veja os detalhes abaixo.</>}
+              {match.meets === "minimum" && !match.assessments.recommended.available && (
+                <> A Steam não informou requisitos recomendados de hardware para esta plataforma.</>
               )}
             </p>
           )}

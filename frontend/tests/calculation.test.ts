@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { calculationProfile } from "../src/lib/calculation.ts"
 import { apiPost } from "../src/lib/api.ts"
-import { compatibilityLabel } from "../src/lib/recommend.ts"
+import { compatibilityBadge, compatibilityLabel } from "../src/lib/recommend.ts"
 import type { UserProfile } from "../src/types.ts"
 
 const user: UserProfile = { id: "fixture", name: "Fixture",
@@ -41,4 +41,21 @@ test("a apresentação distingue os níveis do servidor e preserva o aviso de es
   assert.equal(compatibilityLabel({ compatibility: "compatible", meets: "recommended", estimated: true }), "Atende aos recomendados (estimativa)")
   assert.equal(compatibilityLabel({ compatibility: "compatible", meets: "minimum", estimated: false }), "Atende aos mínimos")
   assert.equal(compatibilityLabel({ compatibility: "needs_review", meets: null, estimated: false }), "Validação dos mínimos pendente")
+})
+
+test("recomendados ainda sem comparação não levam o selo MÍNIMO", () => {
+  const level = (available: boolean, compatibility: "compatible" | "incompatible" | "needs_review") => ({ available, checks: [], compatibility })
+  const minimum = (recommended: ReturnType<typeof level>) => ({ compatibility: "compatible" as const, meets: "minimum" as const, estimated: false,
+    assessments: { minimum: level(true, "compatible"), recommended } })
+  // Steam cita "GTX 1060" sem a memória: a comparação com os recomendados não foi feita.
+  const pending = minimum(level(true, "needs_review"))
+  assert.equal(compatibilityLabel(pending), "Atende aos mínimos; recomendados a conferir")
+  assert.deepEqual(compatibilityBadge(pending), { label: "REC. A CONFERIR", tone: "min" })
+  // Abaixo dos recomendados, ou sem recomendados publicados: continua "MÍNIMO".
+  for (const recommended of [level(true, "incompatible"), level(false, "needs_review")]) {
+    assert.equal(compatibilityLabel(minimum(recommended)), "Atende aos mínimos")
+    assert.deepEqual(compatibilityBadge(minimum(recommended)), { label: "MÍNIMO", tone: "min" })
+  }
+  assert.deepEqual(compatibilityBadge({ compatibility: "compatible", meets: "recommended", estimated: false }), { label: "RECOMENDADO", tone: "ok" })
+  assert.deepEqual(compatibilityBadge({ compatibility: "needs_review", meets: null, estimated: false }), { label: "PENDENTE", tone: "pending" })
 })

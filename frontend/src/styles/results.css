@@ -64,14 +64,17 @@
 .picked-x:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ---------- Fase 4: sugestões ---------- */
-.sum { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
-.tg { font: 12px/1.5 var(--px); padding: 7px 8px; border: 3px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); color: var(--ink); }
-.tg.g { background: var(--green); }
-.tg.y { background: var(--yellow); }
-.tg.p { background: var(--muted); }
-.tg.r { background: var(--red-soft); }
-.flt { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; margin: 8px 0 6px; }
-.flt-name { flex: 1; min-width: 180px; }
+.flt { display: grid; gap: 10px; margin: 4px 0 6px; }
+.chip-n { display: inline-block; min-width: 2ch; margin-left: 4px; padding: 0 5px; text-align: center;
+  background: var(--ink); color: var(--yellow); }
+.chip.on .chip-n { color: var(--text); }
+.flt-row { display: flex; gap: 10px 14px; flex-wrap: wrap; align-items: flex-start; }
+.flt-name { flex: 1 1 220px; min-width: 0; }
+.flt-name input { width: 100%; }
+.flt-more { flex: 0 1 auto; }
+.flt-more > summary { font: 11px/1.9 var(--px); color: var(--text); cursor: pointer; padding: 10px 4px; }
+.flt-more[open] { flex: 1 1 100%; }
+.flt-more .flt-options { margin-top: 6px; }
 .count { font: 12px/1.8 var(--px); color: var(--muted); margin: 8px 0 4px; }
 .reactions-banner { display: block; font-family: var(--body); font-size: 25px; line-height: 1.1; }
 .reactions-banner .btn { margin-top: 6px; }
@@ -167,14 +170,12 @@ details.excluded li span { color: var(--muted); }
 .link-btn:hover { color: var(--yellow); }
 
 /* explicação dos corações e paginação das sugestões */
-.rx-help { display: grid; gap: 10px; margin: 6px 0 14px; }
-.rx-help h2 { margin: 0; }
-.rx-help ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.rx-help li { display: flex; gap: 12px; align-items: flex-start; font-size: 25px; line-height: 1.15; }
+.rx-help { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin: 6px 0 10px; padding: 8px 12px; }
+.rx-help p { display: grid; gap: 4px; margin: 0; font-size: 22px; line-height: 1.15; }
+.rx-item { display: flex; gap: 8px; align-items: center; }
 .rx-help b { font-weight: 400; color: var(--yellow); }
-.rx-help-icon { flex: none; width: 30px; color: #fff; }
-.rx-help-icon svg { width: 30px; height: auto; display: block; }
-.rx-help .btn { justify-self: start; }
+.rx-help-icon { flex: none; width: 22px; color: #fff; }
+.rx-help-icon svg { width: 22px; height: auto; display: block; }
 .pager { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 4px; }
 .pager .chip { min-width: 40px; text-align: center; }
 .pager .chip:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -251,3 +252,9 @@ details.below-cut > p.hint { margin-top: 0; }
 .detect-list { margin-top: 12px; }
 .plain-list.detect-list li { display: block; }
 .detect-chips { display: flex; margin-top: 8px; }
+
+/* Celular: as situações ficam numa linha só, com rolagem lateral, para os jogos aparecerem mais cedo. */
+@media (max-width: 700px) {
+  .flt > .chips { flex-wrap: nowrap; overflow-x: auto; padding: 0 4px 8px 0; scrollbar-width: thin; }
+  .flt > .chips .chip { flex: none; white-space: nowrap; font-size: 11px; padding: 8px 10px; }
+}

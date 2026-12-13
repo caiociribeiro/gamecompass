@@ -105,7 +105,7 @@ test("do cadastro às recomendações, só pelos botões da tela", async ({ page
   })
 
   await test.step("recomendações: o motor devolve jogos que não são as âncoras", async () => {
-    await page.getByRole("button", { name: "Buscar sugestões" }).click()
+    // Com o perfil completo, as sugestões chegam sozinhas.
     await expect(page.getByText(/Exibindo \d+ de \d+ resultados\./)).toBeVisible({ timeout: 30_000 })
     const links = await page.locator('a[href^="/app/jogos/"]').evaluateAll((items) =>
       items.map((item) => item.getAttribute("href") ?? ""),
