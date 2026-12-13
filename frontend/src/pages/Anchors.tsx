@@ -22,7 +22,7 @@ type Suggestions = {
 
 export function Anchors() {
   const { user, updateUser } = useSession()
-  const { games, loadGame } = useCatalog()
+  const { games, loadGame, gamesLoading } = useCatalog()
   const { play } = useSound()
   const [query, setQuery] = useState("")
   const [results, setResults] = useState<GameSearchResult[]>([])
@@ -90,6 +90,8 @@ export function Anchors() {
   }, [term, full, searchRevision])
   if (!user) return null
   const selected = anchorIds.map((id) => games.find((game) => game.id === id))
+  // Jogos já escolhidos cujos dados ainda estão chegando: é carregamento, não falta de escolha.
+  const loadingSaved = gamesLoading && selected.some((game) => !game)
 
   /** Põe o jogo no espaço `slot` (substitui quem estiver lá) ou no primeiro espaço livre. */
   async function add(result: GameSearchResult, slot?: number) {
@@ -194,6 +196,10 @@ export function Anchors() {
                     ✕
                   </button>
                 </>
+              ) : id && loadingSaved ? (
+                <div className="missing-detail" role="status">
+                  <p>Carregando…</p>
+                </div>
               ) : id ? (
                 <div className="missing-detail">
                   <p>Detalhes do jogo salvo ainda não disponíveis.</p>
@@ -328,7 +334,7 @@ export function Anchors() {
           </ul>
         </section>
       )}
-      <StepFooter id="anchors" />
+      <StepFooter id="anchors" pending={loadingSaved ? "Carregando os jogos que você escolheu…" : undefined} />
     </div>
   )
 }

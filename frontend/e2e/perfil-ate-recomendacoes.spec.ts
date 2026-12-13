@@ -54,7 +54,7 @@ test("do cadastro às recomendações, só pelos botões da tela", async ({ page
   })
 
   await test.step("o painel mostra por onde começar", async () => {
-    await expect(page.getByRole("heading", { name: "0 de 3 prontos" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "0 de 3 etapas do perfil prontas" })).toBeVisible()
     await expect(page.getByText("Próxima etapa")).toBeVisible()
     await page.getByRole("link", { name: "Continuar", exact: true }).click()
     await expect(page).toHaveURL(/\/app\/preferencias$/)
@@ -169,7 +169,7 @@ test("do cadastro às recomendações, só pelos botões da tela", async ({ page
 
   await test.step("o painel termina com o perfil completo", async () => {
     await page.goto("/app")
-    await expect(page.getByRole("heading", { name: "3 de 3 prontos" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Perfil pronto · sugestões liberadas" })).toBeVisible()
     await expect(page.getByRole("link", { name: "Ver recomendações" })).toBeVisible()
   })
 

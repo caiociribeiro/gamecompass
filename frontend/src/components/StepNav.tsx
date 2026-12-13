@@ -4,10 +4,11 @@ import { useSession } from "../context/SessionContext"
 import { phaseProgress, type PhaseId } from "../lib/phaseProgress"
 import { profileSteps } from "../lib/profile"
 
-const NODES: { id: PhaseId; label: string; to: string }[] = [
+// `short`: nome usado no celular, onde "COMPUTADOR" encostaria em "SUGESTÕES".
+const NODES: { id: PhaseId; label: string; short?: string; to: string }[] = [
   { id: "prefs", label: "PERFIL", to: "/app/preferencias" },
   { id: "anchors", label: "ÂNCORAS", to: "/app/ancoras" },
-  { id: "hardware", label: "COMPUTADOR", to: "/app/hardware" },
+  { id: "hardware", label: "COMPUTADOR", short: "PC", to: "/app/hardware" },
   { id: "recs", label: "SUGESTÕES", to: "/app/recomendacoes" },
 ]
 
@@ -35,7 +36,9 @@ export function StepNav({ current, live }: { current: PhaseId; live?: Partial<Re
             <li key={node.id} style={{ position: "absolute", top: 0, left: `calc((100% - 32px) * ${index / 3})` }}>
               <Link className={cls} to={node.to} aria-current={node.id === current ? "step" : undefined} style={{ position: "static", display: "block" }}>
                 <b aria-hidden="true">{done ? "✓" : index + 1}</b>
-                <span>{node.label}</span>
+                {node.short
+                  ? <span><span className="label-full">{node.label}</span><span className="label-short" aria-hidden="true">{node.short}</span></span>
+                  : <span>{node.label}</span>}
                 {done && <span className="sr-only"> (concluída)</span>}
               </Link>
             </li>

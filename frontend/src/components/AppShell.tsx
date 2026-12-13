@@ -68,14 +68,19 @@ export function AppShell() {
   return (
     <div className="shell">
       <i className="stars" aria-hidden="true" />
-      <header className="app-top">
+      <header className={atHome ? "app-top home" : "app-top"}>
         <div className="top-side">
         <button ref={toggleRef} type="button" className="top-btn menu-btn" aria-expanded={open} aria-controls="menu-lateral" aria-label="Abrir menu das fases" onClick={() => setOpen((value) => !value)}>
           ☰
         </button>
         {atHome ? <span className="top-btn ghost" aria-hidden="true">GAMECOMPASS</span> : <Link className="top-btn" to="/app" aria-label="Voltar ao início">◀<span className="lbl"> INÍCIO</span></Link>}
         </div>
-        <span className="grow" aria-live="polite">{label}</span>
+        {/* No celular só cabe "FASE 4": o nome da fase já aparece na trilha logo abaixo. */}
+        <span className="grow" aria-live="polite">
+          {label.split(" · ").map((part, index) => (
+            <span key={part} className={index ? "top-sub" : undefined}>{index ? ` · ${part}` : part}</span>
+          ))}
+        </span>
         <div className="top-side end">
         <button type="button" className="top-btn ghost" aria-pressed={enabled} aria-label={`Som: ${enabled ? "ligado" : "desligado"}`} onClick={toggle}>
           ♪<span className="lbl"> SOM: {enabled ? "LIGADO" : "DESLIGADO"}</span>
