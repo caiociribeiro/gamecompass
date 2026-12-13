@@ -223,7 +223,7 @@ class ManualRequirementsTests(unittest.TestCase):
         review_path = self.root / "review.json"
         review = self.cli("hardware_review.py", "--input", output, "--output", review_path)
         self.assertEqual(review.returncode, 0, review.stderr)
-        self.assertEqual(json.loads(review_path.read_text())["pending_classifications"][0]["name"], "GPU fictícia pendente")
+        self.assertEqual(json.loads(review_path.read_text(encoding="utf-8"))["pending_classifications"][0]["name"], "GPU fictícia pendente")
 
     def test_cli_cannot_overwrite_raw_catalog_or_aliases(self):
         raw = self.root / "raw.html"
@@ -238,7 +238,7 @@ class ManualRequirementsTests(unittest.TestCase):
     def test_invalid_catalog_preserves_existing_processed_output(self):
         output = self.root / "previous.json"
         output.write_bytes(b"previous result\n")
-        self.catalog_path.write_text(self.catalog_path.read_text().replace("manual_v1", "manual_v2"), encoding="utf-8")
+        self.catalog_path.write_text(self.catalog_path.read_text(encoding="utf-8").replace("manual_v1", "manual_v2"), encoding="utf-8")
         result = self.process_cli("--text", self.html(), "--output", output)
         self.assertEqual(result.returncode, 1)
         self.assertEqual(output.read_bytes(), b"previous result\n")

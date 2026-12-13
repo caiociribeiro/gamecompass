@@ -33,9 +33,9 @@ class SnapshotReuseTests(unittest.TestCase):
         self.selection = self.root / "selection.json"
         self.selection.write_text(json.dumps({"schema_version": "steam_games_v1", "tag_vocabulary": ["Fantasia"],
             "games": [{"id": appid, "tags": ["Fantasia"], "curation_notes": "Fixture inventada."}
-                      for appid in ("101", "202")]}))
+                      for appid in ("101", "202")]}), encoding="utf-8")
         self.save(self.source, "101")
-        (self.source / "collection.json").write_text('{"fixture": true}')
+        (self.source / "collection.json").write_text('{"fixture": true}', encoding="utf-8")
 
     def save(self, root, appid, *, language="portuguese"):
         raw = json.dumps({appid: {"success": True, "data": {"steam_appid": int(appid),
@@ -57,7 +57,7 @@ class SnapshotReuseTests(unittest.TestCase):
         for name, raw in before.items():
             self.assertEqual((self.target / "101" / name).read_bytes(), raw)
             self.assertEqual((self.source / "101" / name).read_bytes(), raw)
-        manifest = json.loads((self.target / "collection.json").read_text())
+        manifest = json.loads((self.target / "collection.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["appids"], ["101", "202"])
         self.assertEqual(manifest["reuse_sources"][0]["appids"], ["101"])
         self.assertEqual(manifest["reuse_sources"][0]["source_manifest_sha256"],
@@ -75,7 +75,7 @@ class SnapshotReuseTests(unittest.TestCase):
         with patch("fetch_games.fetch_app", return_value=(raw, metadata)) as fetch, patch("fetch_games.time.sleep"):
             self.assertEqual(fetch_main(["--selection", str(self.selection), "--output-dir", str(self.target), "--resume"]), 0)
         fetch.assert_called_once_with("202", language="portuguese")
-        manifest = json.loads((self.target / "collection.json").read_text())
+        manifest = json.loads((self.target / "collection.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["status"], "ok")
         self.assertEqual(manifest["reuse_sources"][0]["appids"], ["101"])
         self.assertEqual(extract_snapshot(self.target / "202")["id"], "202")
@@ -100,7 +100,7 @@ class SnapshotReuseTests(unittest.TestCase):
             original = path.read_bytes()
             data = json.loads(original)
             data[key] = value
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             with self.subTest(key=key), self.assertRaises(ValueError):
                 self.reuse()
             self.assertFalse(self.target.exists())
@@ -114,17 +114,17 @@ class SnapshotReuseTests(unittest.TestCase):
     def test_destination_without_manifest_is_preserved(self):
         self.target.mkdir()
         marker = self.target / "keep.txt"
-        marker.write_text("keep")
+        marker.write_text("keep", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "manifesto"):
             self.reuse()
-        self.assertEqual(marker.read_text(), "keep")
+        self.assertEqual(marker.read_text(encoding="utf-8"), "keep")
 
     def test_incompatible_selection_cannot_change_existing_lot(self):
         self.reuse()
         manifest = (self.target / "collection.json").read_bytes()
-        data = json.loads(self.selection.read_text())
+        data = json.loads(self.selection.read_text(encoding="utf-8"))
         data["games"].pop()
-        self.selection.write_text(json.dumps(data))
+        self.selection.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "AppIDs"):
             self.reuse()
         self.assertEqual((self.target / "collection.json").read_bytes(), manifest)

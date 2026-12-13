@@ -50,7 +50,7 @@ class NotesOnlyTests(unittest.TestCase):
         self.root = Path(self.directory.name)
         selection = self.root / 'selection.json'
         selection.write_text(json.dumps({'schema_version': 'steam_games_v1', 'tag_vocabulary': ['Fantasia'],
-            'games': [{'id': '999001', 'tags': ['Fantasia'], 'curation_notes': 'Fixture inventada.'}]}))
+            'games': [{'id': '999001', 'tags': ['Fantasia'], 'curation_notes': 'Fixture inventada.'}]}), encoding='utf-8')
         raw = json.dumps({'999001': {'success': True, 'data': {'type': 'game', 'steam_appid': 999001,
             'name': 'Fixture de observações', 'is_free': True, 'genres': [{'description': 'Indie'}],
             'platforms': {'windows': True, 'mac': False, 'linux': False},
