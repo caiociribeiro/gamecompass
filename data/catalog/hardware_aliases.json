@@ -7343,5 +7343,120 @@
     "component_type": "GPU",
     "alias": "AMD Radeon RX 580 (req. 6GB VRAM)",
     "canonical_name": "AMD Radeon RX 580 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "GeForce GTX 630",
+    "canonical_name": "NVIDIA GeForce GT 630"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i3-8350",
+    "canonical_name": "Intel Core i3-8350K"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD R5 1600X",
+    "canonical_name": "AMD Ryzen 5 1600X"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen R5 1600X",
+    "canonical_name": "AMD Ryzen 5 1600X"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia RTX 3060Ti",
+    "canonical_name": "NVIDIA GeForce RTX 3060 Ti 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 6700-XT",
+    "canonical_name": "AMD Radeon RX 6700 XT 12GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "RTX2070",
+    "canonical_name": "NVIDIA GeForce RTX 2070 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon RX 5700XT",
+    "canonical_name": "AMD Radeon RX 5700 XT"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD RX 5700-XT",
+    "canonical_name": "AMD Radeon RX 5700 XT"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX Vega-56 8GB",
+    "canonical_name": "AMD Radeon RX Vega 56 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "ATI Radeon™ RX 5600XT",
+    "canonical_name": "AMD Radeon RX 5600 XT 6GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen 5 3600 processor",
+    "canonical_name": "AMD Ryzen 5 3600"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD 6600 XT, with a minimum of 8GB of VRAM",
+    "canonical_name": "AMD Radeon RX 6600 XT 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 1660, 6 GB",
+    "canonical_name": "NVIDIA GeForce GTX 1660 6GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX Vega 56, 8 GB",
+    "canonical_name": "AMD Radeon RX Vega 56 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Intel Arc A580, 8GB",
+    "canonical_name": "Intel Arc A580 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA RTX 2070 Super (req. 6GB VRAM)",
+    "canonical_name": "NVIDIA GeForce RTX 2070 SUPER 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 6700 XT (req. 6GB VRAM)",
+    "canonical_name": "AMD Radeon RX 6700 XT 12GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel i7-8700 (3.7 GHz 6 Core)",
+    "canonical_name": "Intel Core i7-8700"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen 7 2700X (3.7 GHz 8 Core)",
+    "canonical_name": "AMD Ryzen 7 2700X"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Processor Intel® Core™ i5 2400 3.4 GHz",
+    "canonical_name": "Intel Core i5-2400"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "DX11 Compatible GeForce 760",
+    "canonical_name": "NVIDIA GeForce GTX 760 2GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD R9 390 8GB Memory 8 GB RAM",
+    "canonical_name": "AMD Radeon R9 390 8GB"
   }
 ]

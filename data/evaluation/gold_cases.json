@@ -979,8 +979,8 @@
       "machine": "TOP",
       "game": "883710",
       "level": "recommended",
-      "expect": "needs_review",
-      "why": "O texto cita \"GTX 1060\" (3 GB ou 6 GB, classes diferentes) e \"RX 480 with 3GB VRAM\" (versão que não existe); nenhuma alternativa é identificada com segurança, então o resultado fica pendente em vez de aprovado."
+      "expect": "compatible",
+      "why": "O texto cita \"GTX 1060\" (3 GB ou 6 GB, classes diferentes) e \"RX 480 with 3GB VRAM\" (versão que não existe). Até 14/12/2026 isso deixava o requisito pendente; pela decisão 1 da pendência 16 (REQUIREMENTS_REVIEW_2026_12.md), a placa sem a memória usa a versão mais forte (GTX 1060 6GB) e a alternativa inexistente fica de fora. Uma RTX 4080 com Ryzen 7 5800X3D atende com folga."
     },
     {
       "id": "top-re2-min",
