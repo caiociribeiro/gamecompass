@@ -47,9 +47,9 @@ function ReactionHelp() {
     <aside className="panel rx-help" aria-label="Como funcionam as reações">
       <p>
         <span className="rx-item"><span className="rx-help-icon" aria-hidden="true"><HeartIcon filled /></span>
-          <span><b>Curtir</b> reforça a afinidade das próximas sugestões.</span></span>
+          <span><b>Curtir</b> reforça a afinidade das próximas sugestões e, com três reações ou mais, sobe jogos parecidos.</span></span>
         <span className="rx-item"><span className="rx-help-icon" aria-hidden="true"><HeartIcon broken filled /></span>
-          <span><b>Não curtir</b> tira o jogo da lista de vez. Clique de novo para desfazer.</span></span>
+          <span><b>Não curtir</b> tira o jogo da lista de vez e, com três reações ou mais, desce jogos parecidos. Clique de novo para desfazer.</span></span>
       </p>
       <button type="button" className="btn small ghost" onClick={() => {
         setHidden(true)

@@ -136,6 +136,8 @@ export type GameMatch = {
   game: Game
   reaction?: Reaction | null
   affinity: number
+  /** rules_v2: quanto as reações mudaram a afinidade (base é o rules_v1) e por causa de quais gêneros ou temáticas. */
+  learning?: { base: number; shift: number; facets: string[] }
   reasons: string[]
   anchorMatches?: { id: string; title: string; similarity: number; genres: string[]; themes: string[] }[]
   preferredGenres?: string[]

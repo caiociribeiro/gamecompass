@@ -4,7 +4,8 @@ Módulo separado do motor rules_v1: não muda afinidade, corte nem grupos. Usa a
 de affinity.py para decompor a nota nas cinco dimensões e mostrar o que faltou.
 """
 
-from .affinity import anchor_aggregate, content_affinity, facet_similarity, key, ordered_sum, preference_coverage, shared, title_key
+from .affinity import anchor_aggregate, facet_similarity, key, ordered_sum, preference_coverage, shared, title_key
+from .reaction_learning import learned_affinity
 from .recommendation_engine import MIN_AFFINITY, anchors_of, liked_extras, profile_ready
 
 
@@ -65,7 +66,7 @@ def below_cut(user, games, hardware, *, limit=12):
         if game["id"] in anchor_ids or game["id"] in hidden:
             continue
         affinity_anchors = anchors + liked_extras(user, games, anchors, game)
-        result = content_affinity(user, game, affinity_anchors)
+        result = learned_affinity(user, game, affinity_anchors)
         if result["affinity"] < MIN_AFFINITY:
             below.append((game, affinity_anchors, result))
     below.sort(key=lambda item: (-item[2]["affinity"], title_key(item[0]["title"]), item[0]["id"]))

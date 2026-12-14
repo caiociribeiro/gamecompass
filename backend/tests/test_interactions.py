@@ -279,6 +279,28 @@ class InteractionApiTests(unittest.TestCase):
         self.assertNotIn('104', [a['id'] for a in liked['anchorMatches']])
         self.assertEqual(self.client.post('/api/games/105/comparison', json=self.payload).json()['match'], match)
 
+    def test_three_reactions_turn_on_rules_v2_and_list_and_detail_agree(self):
+        before = self.client.post('/api/recommendations', json=self.payload).json()
+        self.assertEqual(before['calculation']['engine_version'], 'rules_v1')
+        # Duas curtidas (em âncoras) e uma não curtida: três reações, o mínimo para aprender.
+        self.client.put('/api/me/games/101/reaction', json={'reaction': 'liked'})
+        self.client.put('/api/me/games/102/reaction', json={'reaction': 'liked'})
+        partial = self.client.post('/api/recommendations', json=self.payload).json()
+        self.assertEqual(partial['calculation']['engine_version'], 'rules_v1', 'duas reações ainda não bastam')
+        self.client.put('/api/me/games/104/reaction', json={'reaction': 'disliked'})
+        after = self.client.post('/api/recommendations', json=self.payload).json()
+        self.assertEqual(after['calculation']['engine_version'], 'rules_v2')
+        self.assertEqual(after['interactions']['learning'], {'reactions': 3})
+        self.assertEqual(self.ids(after), ['105'])
+        match = next(m for m in after['items'] if m['game']['id'] == '105')
+        self.assertIn('learning', match)
+        self.assertTrue(any(reason.startswith(('Subiu', 'Desceu')) for reason in match['reasons']))
+        detail = self.client.post('/api/games/105/comparison', json=self.payload).json()
+        self.assertEqual(detail['calculation']['engine_version'], 'rules_v2')
+        self.assertEqual(detail['match'], match, 'a ficha e a lista mostram a mesma afinidade')
+        history = self.client.get('/api/me/suggestions').json()['items']
+        self.assertEqual(history[0]['engineVersion'], 'rules_v2')
+
     def test_without_session_the_result_is_the_pure_rules_v1(self):
         anonymous = self.new_client()
         self.client.put('/api/me/games/104/reaction', json={'reaction': 'disliked'})

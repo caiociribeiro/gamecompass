@@ -3,7 +3,8 @@
 import math
 import re
 
-from .affinity import content_affinity, title_key
+from .affinity import title_key
+from .reaction_learning import learned_affinity
 
 MIN_AFFINITY = 28
 ENGINE_VERSION = 'rules_v1'
@@ -184,7 +185,8 @@ def describe_match(user, game, games, hardware):
     minimum, recommended = assessments['minimum']['compatibility'], assessments['recommended']['compatibility']
     compatibility = 'compatible' if minimum == 'needs_review' and recommended == 'compatible' else minimum
     meets = ('recommended' if recommended == 'compatible' else 'minimum') if compatibility == 'compatible' else None
-    return {'game': game, **content_affinity(user, game, affinity_anchors), 'checks': assessments['minimum']['checks'],
+    # Com `learning` (rules_v2) a afinidade recebe o ajuste aprendido com as reações; sem ele, rules_v1 puro.
+    return {'game': game, **learned_affinity(user, game, affinity_anchors), 'checks': assessments['minimum']['checks'],
         'compatibility': compatibility, 'meets': meets,
         'estimated': any(c.get('estimated', False) for c in assessments[meets or 'minimum']['checks']),
         'assessments': assessments, 'compatible': compatibility == 'compatible', 'anchor': any(a['id'] == game['id'] for a in anchors)}
