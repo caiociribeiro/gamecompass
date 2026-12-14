@@ -17,7 +17,7 @@ const SPARKS = [
 ]
 
 export function Preferences() {
-  const { user, updateUser, saving, saveError } = useSession()
+  const { user, guest, updateUser, saving, saveError } = useSession()
   const { play } = useSound()
   const [popped, setPopped] = useState<string | null>(null)
   const [flash, setFlash] = useState(0)
@@ -81,10 +81,10 @@ export function Preferences() {
       <PageHeader
         eyebrow="FASE 1 · PERFIL"
         title="O que você procura em um jogo"
-        lede="Escolha pelo menos um gênero e uma temática. Cada clique é salvo na sua conta na hora, sem precisar de botão de salvar."
+        lede={`Escolha pelo menos um gênero e uma temática. Cada clique é salvo ${guest ? "neste navegador" : "na sua conta"} na hora, sem precisar de botão de salvar.`}
       />
       <div className={flash > 0 && !saving && saveError ? "save-flash error" : "save-flash"} key={flash} role="status" aria-live="polite">
-        {flash > 0 ? (saving ? "SALVANDO…" : saveError ? "NÃO FOI SALVO" : "SALVO NA CONTA") : ""}
+        {flash > 0 ? (saving ? "SALVANDO…" : saveError ? "NÃO FOI SALVO" : guest ? "SALVO NO NAVEGADOR" : "SALVO NA CONTA") : ""}
       </div>
       <section>
         {group("genres", "Gêneros", GENRES)}

@@ -10,7 +10,7 @@ import "../styles/results.css"
 import type { Interaction } from "../types"
 
 export function Account() {
-  const { user, updateUser, changePassword, logout, deleteAccount } = useSession()
+  const { user, guest, updateUser, changePassword, logout, deleteAccount } = useSession()
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteNote, setDeleteNote] = useState<string | null>(null)
@@ -27,14 +27,15 @@ export function Account() {
   const [emailNote, setEmailNote] = useState<string | null>(null)
   const userId = user?.id
   useEffect(() => {
-    if (!userId) return
+    if (!userId || guest) return
     const controller = new AbortController()
     apiGet<{ items: Interaction[] }>("/me/interactions", controller.signal)
       .then((data) => { if (!controller.signal.aborted) setHistory(data.items) })
       .catch((error) => { if (!controller.signal.aborted) setHistoryNote(apiError(error)) })
     return () => controller.abort()
-  }, [userId])
+  }, [userId, guest])
   if (!user) return null
+  if (guest) return <GuestAccount onLeave={() => { void logout().then(() => navigate("/", { replace: true })) }} />
   // A lista quero jogar é guardada na mesma relação, mas não é histórico: fica fora das contagens e da limpeza.
   const wishlist = (history ?? []).filter((item) => item.wishlistedAt)
     .sort((a, b) => (b.wishlistedAt ?? 0) - (a.wishlistedAt ?? 0))
@@ -316,6 +317,44 @@ export function Account() {
           <button type="button" className="btn ghost" onClick={() => setConfirmDelete(true)}>
             Excluir minha conta
           </button>
+        )}
+      </section>
+    </div>
+  )
+}
+
+/** Conta no modo visitante: explica o que fica onde e leva ao cadastro, que leva junto o que já foi escolhido. */
+function GuestAccount({ onLeave }: { onLeave: () => void }) {
+  const [confirm, setConfirm] = useState(false)
+  return (
+    <div className="page narrow">
+      <PageHeader
+        eyebrow="Modo visitante"
+        title="Você está sem conta"
+        lede="Gêneros, temáticas, jogos âncora e computador ficam só neste navegador. Nada foi enviado para o servidor."
+      />
+      <section className="panel account-panel">
+        <h2>Criar uma conta</h2>
+        <p>
+          Com uma conta, o perfil acompanha você em qualquer navegador, e dá para curtir jogos, montar a lista quero
+          jogar e ver o histórico. O que você já escolheu aqui vai junto para a conta nova.
+        </p>
+        <div className="row">
+          <Link className="btn" to="/cadastro">Criar conta</Link>
+          <Link className="btn ghost" to="/entrar">Já tenho conta</Link>
+        </div>
+        <p className="hint">Ao entrar numa conta que já tem perfil, o perfil dela é mantido e as escolhas daqui são descartadas.</p>
+      </section>
+      <section className="panel account-panel">
+        <h2>Sair do modo visitante</h2>
+        <p>Apaga deste navegador as escolhas feitas sem conta.</p>
+        {confirm ? (
+          <div className="row confirm-box">
+            <button type="button" className="btn danger" onClick={onLeave}>Apagar e sair</button>
+            <button type="button" className="btn ghost" onClick={() => setConfirm(false)}>Cancelar</button>
+          </div>
+        ) : (
+          <button type="button" className="btn ghost" onClick={() => setConfirm(true)}>Sair do modo visitante</button>
         )}
       </section>
     </div>

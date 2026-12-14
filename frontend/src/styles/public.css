@@ -78,3 +78,4 @@
 @keyframes lp-run { from { transform: translateX(-40px); } to { transform: translateX(calc(100vw + 40px)); } }
 @keyframes lp-hop { 50% { translate: 0 -8px; } }
 @media (max-width: 640px) { .lp-float { opacity: 0.4; } }
+.guest-hint { text-align: center; margin-top: 12px; }

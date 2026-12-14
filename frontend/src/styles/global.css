@@ -361,3 +361,8 @@ details ul { list-style: none; }
   50% { transform: translateY(0) rotate(0deg); opacity: 1; }
   100% { transform: translateY(120px) rotate(8deg); opacity: 0; }
 }
+
+/* modo visitante */
+.guest-banner { margin: 0; padding: 10px 20px; background: var(--panel2); border-bottom: 4px solid var(--ink); color: #fff; }
+.guest-banner b { color: var(--yellow); font-weight: 400; }
+.guest-banner a { color: var(--yellow); }

@@ -11,8 +11,53 @@ type RegisterInput = {
 
 type ProfilePatch = Partial<Omit<UserProfile, "id" | "catalogVersion">>
 
+/** Perfil do modo visitante: fica só neste navegador, sem conta e sem nada no servidor. */
+export const GUEST_KEY = "gamecompass.visitante.v1"
+const GUEST_ID = "visitante"
+const emptyGuest = (): UserProfile => ({ id: GUEST_ID, name: "Visitante", genres: [], themes: [], anchorIds: [], hardware: null })
+
+function readGuest(): UserProfile | null {
+  try {
+    const raw = localStorage.getItem(GUEST_KEY)
+    if (!raw) return null
+    const saved = JSON.parse(raw) as Partial<UserProfile>
+    const list = (value: unknown) => Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []
+    return { ...emptyGuest(), genres: list(saved.genres), themes: list(saved.themes), anchorIds: list(saved.anchorIds),
+      hardware: saved.hardware && typeof saved.hardware === "object" ? saved.hardware : null }
+  } catch {
+    return null
+  }
+}
+
+function writeGuest(profile: UserProfile | null) {
+  try {
+    if (profile) localStorage.setItem(GUEST_KEY, JSON.stringify({ genres: profile.genres, themes: profile.themes,
+      anchorIds: profile.anchorIds, hardware: profile.hardware }))
+    else localStorage.removeItem(GUEST_KEY)
+  } catch {
+    // Navegador sem armazenamento: o modo visitante dura só até fechar a página.
+  }
+}
+
+/** O que o visitante já escolheu, para levar à conta nova. Vazio quando ainda não escolheu nada. */
+function guestPatch(profile: UserProfile): ProfilePatch | null {
+  const patch: ProfilePatch = {}
+  if (profile.genres.length) patch.genres = profile.genres
+  if (profile.themes.length) patch.themes = profile.themes
+  if (profile.anchorIds.length) patch.anchorIds = profile.anchorIds
+  if (profile.hardware) patch.hardware = profile.hardware
+  return Object.keys(patch).length ? patch : null
+}
+
+const blankAccount = (account: UserProfile) =>
+  !account.genres.length && !account.themes.length && !account.anchorIds.length && !account.hardware
+
 type SessionContextValue = {
   user: UserProfile | null
+  /** Verdadeiro no modo visitante: o perfil fica só neste navegador e nada precisa de conta. */
+  guest: boolean
+  /** Entra no modo visitante (retoma o perfil guardado neste navegador, se houver). */
+  startGuest: () => void
   /** "loading" enquanto a API confirma se já existe uma sessão válida. */
   status: "loading" | "ready"
   /** Verdadeiro depois que a pessoa clicou em sair (a Landing é o destino, não o login). */
@@ -40,6 +85,9 @@ const SessionContext = createContext<SessionContextValue | null>(null)
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null)
+  const [guest, setGuest] = useState(false)
+  const guestRef = useRef(false)
+  guestRef.current = guest
   const [status, setStatus] = useState<"loading" | "ready">("loading")
   const [signedOut, setSignedOut] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -72,7 +120,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       })
       .catch((failure) => {
         if (controller.signal.aborted || epoch.current !== started) return
-        if (!(failure instanceof ApiError && failure.status === 401)) setError(apiError(failure))
+        if (!(failure instanceof ApiError && failure.status === 401)) { setError(apiError(failure)); return }
+        // Sem sessão: quem já estava no modo visitante neste navegador continua de onde parou.
+        const saved = readGuest()
+        if (saved) { setUser(saved); setGuest(true) }
       })
       .finally(() => {
         if (!controller.signal.aborted) setStatus("ready")
@@ -83,14 +134,29 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const value = useMemo<SessionContextValue>(() => {
     function enter(path: string, body: unknown) {
       flushRef.current()
+      const visitor = guestRef.current ? user : null
       return enqueue(async () => {
         try {
-          const account = await apiPost<UserProfile>(path, body)
+          let account = await apiPost<UserProfile>(path, body)
+          // O que o visitante já escolheu vai para a conta, mas nunca por cima de um perfil que a conta já tem.
+          const patch = visitor && blankAccount(account) ? guestPatch(visitor) : null
+          let carried: string | null = null
+          if (patch) {
+            try {
+              await apiPatch("/me/profile", patch)
+              account = { ...account, ...patch }
+            } catch {
+              carried = "A conta foi criada, mas não foi possível levar as escolhas do modo visitante. Refaça as fases que faltarem."
+            }
+          }
+          // Com conta aberta, um perfil de visitante antigo não pode reaparecer depois de sair.
+          writeGuest(null)
+          setGuest(false)
           epoch.current += 1
           setUser(account)
           setSignedOut(false)
           setError(null)
-          setSaveError(null)
+          setSaveError(carried)
           return null
         } catch (failure) {
           return apiError(failure)
@@ -139,6 +205,17 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
     return {
       user,
+      guest,
+      startGuest() {
+        epoch.current += 1
+        // Grava já o perfil vazio: recarregar a página antes da primeira escolha continua no modo visitante.
+        const profile = readGuest() ?? emptyGuest()
+        writeGuest(profile)
+        setUser(profile)
+        setGuest(true)
+        setSignedOut(false)
+        setError(null)
+      },
       status,
       error,
       saveError,
@@ -149,6 +226,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       register: (input) =>
         enter("/auth/register", { name: input.name.trim(), email: input.email.trim().toLowerCase(), password: input.password }),
       logout() {
+        if (guest) {
+          // Sair do modo visitante apaga o perfil deste navegador; não há sessão no servidor.
+          writeGuest(null)
+          epoch.current += 1
+          setGuest(false)
+          setUser(null)
+          setSignedOut(true)
+          return Promise.resolve()
+        }
         // A interface sai na hora; o servidor encerra a sessão logo depois, na ordem da fila.
         // Edições ainda não enviadas saem antes, com a sessão antiga.
         flushRef.current()
@@ -165,6 +251,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         })
       },
       updateUser(patch) {
+        if (guest) {
+          // Visitante: grava só neste navegador.
+          setUser((current) => {
+            if (!current) return current
+            const next = { ...current, ...patch }
+            writeGuest(next)
+            return next
+          })
+          return
+        }
         // Atualização otimista; o envio espera uma pausa nos cliques e junta tudo em um PATCH.
         setUser((current) => (current ? { ...current, ...patch } : current))
         draft.current = { ...draft.current, ...patch }
@@ -211,7 +307,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         })
       },
     }
-  }, [user, status, error, saveError, saving, signedOut, enqueue])
+  }, [user, guest, status, error, saveError, saving, signedOut, enqueue])
 
   // Fechar ou esconder a aba envia o que ainda estiver esperando.
   useEffect(() => {

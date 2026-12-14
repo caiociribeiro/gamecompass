@@ -60,7 +60,7 @@ function ReactionHelp() {
 }
 
 export function Recommendations() {
-  const { user } = useSession()
+  const { user, guest } = useSession()
   const location = useLocation()
   const [params, setParams] = useSearchParams()
   const { games, hardware, discovered, discoverGames, gamesLoading, gamesError, candidateSource, gameIssues, recommendations,
@@ -86,7 +86,7 @@ export function Recommendations() {
       reason={match.reasons.find((reason) => reason.startsWith("Em comum com "))}
       leaving={leaving.has(match.game.id)}
       chips={explanationChips(match)}
-      actions={
+      actions={guest ? undefined :
         <ReactionButtons compact reaction={reactionOf(match)} onReact={(next: Reaction | null) => {
           setReactionError(null)
           reactToGame(match.game.id, next).catch((error) => setReactionError(apiError(error)))
@@ -240,7 +240,7 @@ export function Recommendations() {
             </div>
           </div>
           {gamesLoading && <LoadingBar />}
-          <ReactionHelp />
+          {!guest && <ReactionHelp />}
           <p className="count" role="status" ref={width.ref}>Exibindo {visible} de {total} resultados.</p>
           {reactionError && <p className="hint" role="alert">{reactionError}</p>}
           {reactionsStale && (
