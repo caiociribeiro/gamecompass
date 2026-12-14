@@ -1,4 +1,5 @@
 import "../styles/results.css"
+import { diskSpace } from "../lib/diskSpace"
 import type { Check, GameMatch, HardwareCatalog, HardwareProfile, RequirementLevel } from "../types"
 
 const LEVELS = [
@@ -19,7 +20,11 @@ function CheckResult({ check, level, available }: {
     <>
       <span className={`pill ${check.ok === true ? "ok" : check.ok === false ? "no" : ""}`.trim()}>{label}</span>
       <p className="comparison-detail">{check.detail}</p>
-      {check.estimated && <p className="hint">Comparação por referência manual.</p>}
+      {check.estimated && (
+        <p className="hint">
+          {check.detail.includes("Peça de notebook") ? "Comparação estimada: peça de notebook." : "Comparação por referência manual."}
+        </p>
+      )}
     </>
   )
 }
@@ -36,6 +41,8 @@ export function RequirementsComparison({ match, profile, catalog }: {
     profile.os === "Windows" && profile.windowsVersion
       ? `Windows ${profile.windowsVersion} (64 bits)` : profile.os,
   ]
+  const platform = match.game.platforms[profile.os]
+  const disk = LEVELS.map(({ key }) => diskSpace(platform?.[key]?.text))
   return (
     <div className="comparison-wrap">
       <table className="hardware-comparison">
@@ -106,6 +113,12 @@ export function RequirementsComparison({ match, profile, catalog }: {
           })}
         </tbody>
       </table>
+      {disk.some(Boolean) && (
+        <p className="hint disk-space">
+          Espaço em disco pedido pela Steam: {LEVELS.map(({ label }, index) => `${label.toLowerCase()} ${disk[index] ?? "não informado"}`).join(" · ")}.
+          {" "}O GameCompass não compara o espaço livre; confira no seu computador.
+        </p>
+      )}
     </div>
   )
 }

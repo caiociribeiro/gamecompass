@@ -68,3 +68,20 @@ test("sistema e versão do Windows", () => {
   assert.equal(windowsVersionFrom("0.3.0"), null)  // Windows 7 ou 8
   assert.equal(windowsVersionFrom(undefined), null)
 })
+
+test("placas de notebook e integrados do catálogo são reconhecidos; fora dele, o aviso de notebook continua", () => {
+  const withLaptops = [...gpus, ...["NVIDIA GeForce RTX 4060 Laptop GPU 8GB", "NVIDIA GeForce RTX 3050 Laptop GPU 4GB",
+    "NVIDIA GeForce RTX 3050 Laptop GPU 6GB", "Intel Iris Xe Graphics 96EU", "Intel Iris Xe Graphics 80EU", "AMD Radeon 780M"].map(part)]
+  assert.deepEqual(names(matchGpu("ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)", withLaptops)),
+    ["NVIDIA GeForce RTX 4060 Laptop GPU 8GB"])
+  // A de notebook não vira a de desktop com o mesmo número, nem o contrário.
+  assert.deepEqual(names(matchGpu("NVIDIA GeForce RTX 3060", withLaptops)), ["NVIDIA GeForce RTX 3060 12GB", "NVIDIA GeForce RTX 3060 8GB"])
+  // O driver não diz a memória nem o número de unidades: a pessoa escolhe a versão.
+  assert.deepEqual(names(matchGpu("NVIDIA GeForce RTX 3050 Laptop GPU", withLaptops)),
+    ["NVIDIA GeForce RTX 3050 Laptop GPU 4GB", "NVIDIA GeForce RTX 3050 Laptop GPU 6GB"])
+  assert.deepEqual(names(matchGpu("ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-U), OpenGL 4.6)", withLaptops)),
+    ["Intel Iris Xe Graphics 96EU", "Intel Iris Xe Graphics 80EU"])
+  assert.deepEqual(names(matchGpu("AMD Radeon 780M Graphics", withLaptops)), ["AMD Radeon 780M"])
+  assert.equal(names(matchGpu("NVIDIA GeForce RTX 4090 Laptop GPU", withLaptops)), "notebook")
+})
+

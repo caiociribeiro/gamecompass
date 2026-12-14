@@ -9,7 +9,8 @@ const NOTEBOOK = new Set(["laptop", "mobile", "max-q", "maxq"])
 const VENDORS = new Set(["amd", "ati", "nvidia", "intel", "corporation", "inc"])
 /** Renderizadores por software: não dizem nada sobre a placa. */
 const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|microsoft basic render/i
-const VARIANT = /^(\d+(\.\d+)?(gb|mb)|g?ddr\d)$/
+// Variantes do mesmo modelo: memória, tipo de memória e, nos integrados Intel, o número de unidades (EU).
+const VARIANT = /^(\d+(\.\d+)?(gb|mb)|g?ddr\d|\d+eus?)$/
 
 export type GpuDetection =
   | { status: "none" }
@@ -47,7 +48,7 @@ export function matchGpu(renderer: string | null, gpus: Part[]): GpuDetection {
   if (!renderer || SOFTWARE.test(renderer)) return { status: "none" }
   const device = rendererDevice(renderer)
   const seen = new Set(tokens(device).filter((token) => !VENDORS.has(token)))
-  if ([...seen].some((token) => NOTEBOOK.has(token))) return { status: "notebook", renderer: device }
+  const notebook = [...seen].some((token) => NOTEBOOK.has(token))
   const modifiers = [...seen].filter((token) => MODIFIERS.has(token))
   let best: Part[] = []
   let bestSize = 0
@@ -60,7 +61,8 @@ export function matchGpu(renderer: string | null, gpus: Part[]): GpuDetection {
   }
   // Modelos diferentes empatados (nome genérico demais): melhor não chutar.
   const models = new Set(best.map((gpu) => modelTokens(gpu.name).join(" ")))
-  if (!best.length || models.size > 1) return { status: "unknown", renderer: device }
+  // Placa de notebook que o catálogo ainda não tem: o aviso explica por que nada foi preenchido.
+  if (!best.length || models.size > 1) return { status: notebook ? "notebook" : "unknown", renderer: device }
   // Se o navegador disse a memória da placa (ex.: "GTX 1060 6GB"), ela escolhe a versão.
   const memory = [...seen].filter((token) => /^\d+(\.\d+)?(gb|mb)$/.test(token))
   const exact = best.filter((gpu) => memory.some((token) => tokens(gpu.name).includes(token)))

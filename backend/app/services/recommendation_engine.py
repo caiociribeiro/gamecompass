@@ -121,8 +121,11 @@ def hardware_checks(game, profile, catalog, level='minimum'):
         detail = f"{part['name']} {'atende ao' if ok else 'fica abaixo do'} requisito {target}."
         if manual:
             detail += f" Referência estimada: {' ou '.join(manual['reference_models'])}."
+        portable = portable_part(kind, part['name'])
+        if portable:
+            detail += ' Peça de notebook: o desempenho varia com a potência e a refrigeração do aparelho.'
         result = {'label': label, 'ok': ok, 'detail': detail}
-        if manual:
+        if manual or portable:
             result['estimated'] = True
         def option(candidate):
             return {'name': candidate['name'], 'partId': candidate['id'], 'detail':
@@ -157,6 +160,16 @@ def hardware_checks(game, profile, catalog, level='minimum'):
 
 def checks_compatibility(checks):
     return 'incompatible' if any(c['ok'] is False for c in checks) else 'needs_review' if not checks or any(c['ok'] is None for c in checks) else 'compatible'
+
+
+# Peças de notebook e vídeo integrado (HARDWARE_REVIEW_2026_12.md): o mesmo nome rende de forma diferente conforme o
+# limite de potência e a refrigeração de cada aparelho, então a comparação com elas é sempre estimada.
+PORTABLE_GPU = re.compile(r'Laptop GPU|\bMobile\b|\bMX\d{3}\b|Iris Xe|UHD Graphics \d+EU|Radeon \d{3}M\b|Vega \d \(Ryzen|RX Vega 7$')
+PORTABLE_CPU = re.compile(r'\b(?:i[3579]-\d{4,5}(?:H|HS|HX|HK|U|G\d)|Ryzen [3579] \d{4}(?:H|HS|HX|U)|Core Ultra [579] \d{3}H)\b')
+
+
+def portable_part(kind, name):
+    return bool((PORTABLE_GPU if kind == 'GPU' else PORTABLE_CPU).search(name or ''))
 
 
 def assess_hardware(game, profile, catalog, level):
