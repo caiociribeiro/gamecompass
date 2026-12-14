@@ -28,6 +28,8 @@ class UserStoreNeo4jTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         with cls.driver.session(database=settings.neo4j_database) as session:
+            session.run("MATCH (u:User) WHERE u.email ENDS WITH $suffix OPTIONAL MATCH (u)-[:SUGGESTED]->(r:SuggestionRun)"
+                        " DETACH DELETE r", suffix=f'-{cls.tag}@example.invalid').consume()
             session.run("MATCH (u:User) WHERE u.email ENDS WITH $suffix OPTIONAL MATCH (u)-[:HAS_SESSION]->(s:Session)"
                         " DETACH DELETE s, u", suffix=f'-{cls.tag}@example.invalid').consume()
         cls.driver.close()
@@ -160,6 +162,45 @@ class UserStoreNeo4jTests(unittest.TestCase):
         self.assertEqual((orphans, still), (0, 1))
         if game is not None:
             self.assertEqual([i['reaction'] for i in self.store.list_interactions(bia['id'])], ['liked'])
+
+    def test_suggestion_history_dedupes_lists_with_titles_and_goes_away_with_the_account(self):
+        from app.services.suggestion_history import snapshot
+        now = int(time.time())
+        ana = self.store.create_user(name='Ana', email=self.email('hist'), password_hash='hash', now=now)
+        with self.driver.session(database=settings.neo4j_database) as session:
+            rows = session.run("MATCH (g:Game) RETURN g.id AS id, g.title AS title ORDER BY g.id LIMIT 4").data()
+        if len(rows) < 4:
+            self.skipTest('Catálogo de jogos não carregado no Neo4j.')
+        ids = [row['id'] for row in rows]
+        profile = {'genres': ['RPG'], 'themes': ['Fantasia'], 'anchorIds': ids[:3],
+                   'hardware': {'cpuId': 'CPU', 'gpuId': 'GPU', 'ramGb': 16, 'os': 'Linux', 'windowsVersion': None}}
+        result = {'items': [{'game': {'id': ids[3]}, 'affinity': 70}], 'pending': [], 'excluded': []}
+        run = snapshot(profile, result, 'rules_v1', now)
+        self.assertEqual(self.store.record_suggestions(user_id=ana['id'], run=run, now=now), 'created')
+        self.assertEqual(self.store.record_suggestions(user_id=ana['id'], run=snapshot(profile, result, 'rules_v1', now + 5), now=now + 5), 'seen')
+        changed = {'items': [{'game': {'id': ids[3]}, 'affinity': 71}], 'pending': [], 'excluded': []}
+        self.assertEqual(self.store.record_suggestions(user_id=ana['id'], run=snapshot(profile, changed, 'rules_v1', now + 9), now=now + 9), 'created')
+        history = self.store.list_suggestions(ana['id'])
+        self.assertEqual([run['items'][0]['affinity'] for run in history], [71, 70])
+        self.assertEqual(history[1]['lastSeenAt'], now + 5)
+        self.assertEqual(history[0]['items'][0]['title'], rows[3]['title'])
+        self.assertEqual([a['title'] for a in history[0]['anchors']], [row['title'] for row in rows[:3]])
+        self.assertEqual(history[0]['hardware'], {'cpuId': 'CPU', 'gpuId': 'GPU', 'ramGb': 16, 'os': 'Linux'})
+        self.assertTrue(self.store.delete_user(ana['id']))
+        with self.driver.session(database=settings.neo4j_database) as session:
+            left = session.run("MATCH (r:SuggestionRun) WHERE NOT (r)<-[:SUGGESTED]-() RETURN count(r) AS n").single()['n']
+        self.assertEqual(left, 0, 'excluir a conta não pode deixar retratos soltos')
+
+    def test_clearing_suggestion_history(self):
+        from app.services.suggestion_history import snapshot
+        now = int(time.time())
+        bia = self.store.create_user(name='Bia', email=self.email('hist2'), password_hash='hash', now=now)
+        profile = {'genres': ['RPG'], 'themes': [], 'anchorIds': [], 'hardware': None}
+        for index in range(3):
+            result = {'items': [{'game': {'id': '1'}, 'affinity': index}], 'pending': [], 'excluded': []}
+            self.store.record_suggestions(user_id=bia['id'], run=snapshot(profile, result, 'rules_v1', now + index), now=now + index)
+        self.assertEqual(self.store.clear_suggestions(bia['id']), 3)
+        self.assertEqual(self.store.list_suggestions(bia['id']), [])
 
 
 if __name__ == '__main__':

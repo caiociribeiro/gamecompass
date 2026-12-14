@@ -1,5 +1,7 @@
 """Cálculo autoritativo de recomendações e comparação de um jogo."""
 
+import time
+
 from fastapi import APIRouter, HTTPException, Request
 from neo4j.exceptions import DriverError, Neo4jError
 
@@ -10,6 +12,7 @@ from .schemas.recommendations import ComparisonInput, RecommendationInput, Steam
 from .services.hardware import read_hardware, matching_context, MANUAL_SCORE_VERSION
 from .services.recommendation_engine import ENGINE_VERSION, MIN_AFFINITY, build_recommendations, describe_match
 from .services.below_cut import below_cut
+from .services.suggestion_history import snapshot
 from .services.upgrade_advisor import upgrade_options
 
 router = APIRouter(prefix='/api', tags=['Recomendações'])
@@ -71,7 +74,7 @@ def interaction_context(request, profile, context):
             issues = [{'appid': '', 'message': 'Não foi possível carregar os jogos curtidos; a afinidade usou só as âncoras.'}]
     liked = [game['id'] for game in games]
     return {'user': {**profile.model_dump(), 'likedIds': liked, 'dislikedIds': disliked}, 'games': games,
-            'issues': issues, 'reacted': reacted,
+            'issues': issues, 'reacted': reacted, 'account': user,
             'summary': {'authenticated': user is not None, 'likedAnchors': liked, 'hidden': disliked}}
 
 
@@ -95,9 +98,24 @@ def recommendations(profile: RecommendationInput, request: Request):
     # Também fora do rules_v1: os candidatos que não chegaram ao corte de afinidade, com o motivo.
     below = below_cut(reactions['user'], list(by_id.values()), hardware)
     result = {group: with_reactions(matches, reactions['reacted']) for group, matches in result.items()}
-    return {**result, 'upgrades': upgrades, 'below': below, 'anchors': anchors, 'issues': [*issues, *candidates['issues'], *reactions['issues']],
+    history_issues = record_history(request, reactions['account'], profile, result)
+    return {**result, 'upgrades': upgrades, 'below': below, 'anchors': anchors,
+        'issues': [*issues, *candidates['issues'], *reactions['issues'], *history_issues],
         'source': candidates.get('source', 'steam'), 'calculation': calculation_metadata(context),
         'interactions': reactions['summary']}
+
+
+def record_history(request, account, profile, result):
+    """Com conta, guarda um retrato do resultado no histórico. Uma falha aqui não derruba as sugestões."""
+    if not account:
+        return []
+    now = int(time.time())
+    try:
+        store_of(request).record_suggestions(
+            user_id=account['id'], run=snapshot(profile.model_dump(), result, ENGINE_VERSION, now), now=now)
+    except (DriverError, Neo4jError, OSError):
+        return [{'appid': '', 'message': 'As sugestões não foram guardadas no histórico desta vez.'}]
+    return []
 
 
 @router.post('/games/{appid}/comparison')

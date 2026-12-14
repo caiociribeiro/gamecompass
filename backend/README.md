@@ -81,19 +81,29 @@ As contas ficam no Neo4j como `(:User)-[:HAS_SESSION]->(:Session)`. O perfil fic
 
 ## Interações com jogos
 
-Cada par conta-jogo tem uma relação `(:User)-[:INTERACTED {reaction, views, reacted_at, first_viewed_at, last_viewed_at}]->(:Game)`. Só jogos do catálogo aceitam interação. A recarga do catálogo troca só `HAS_GENRE`/`HAS_TAG`, então as interações sobrevivem.
+Cada par conta-jogo tem uma relação `(:User)-[:INTERACTED {reaction, views, reacted_at, first_viewed_at, last_viewed_at, wishlisted_at}]->(:Game)`. Só jogos do catálogo aceitam interação. A recarga do catálogo troca só `HAS_GENRE`/`HAS_TAG`, então as interações sobrevivem.
 
 | Rota | Função |
 |---|---|
 | `POST /api/me/games/{appid}/view` | Soma uma visualização |
 | `PUT /api/me/games/{appid}/reaction` | `liked`, `disliked` ou `null` (remove a reação) |
+| `PUT /api/me/games/{appid}/wishlist` | `{"saved": true/false}`: marca ou desmarca na lista quero jogar (não entra no cálculo) |
 | `GET /api/me/interactions` | Histórico, do mais recente ao mais antigo |
-| `DELETE /api/me/interactions` | Apaga o histórico e diz quantos registros removeu |
+| `DELETE /api/me/interactions` | Apaga visualizações e reações e diz quantos registros removeu; a lista quero jogar fica |
 
 Efeito nas recomendações:
 - **Não curtidos:** saem de todas as listas.
 - **Curtidos:** até 10 viram âncoras extras de afinidade, sem substituir as 3 do perfil.
 - **Sem reações:** o resultado é idêntico ao `rules_v1` puro.
+
+## Histórico de sugestões
+
+Cada `POST /api/recommendations` feito com sessão guarda um retrato em `(:User)-[:SUGGESTED]->(:SuggestionRun)`: o perfil usado (gêneros, temáticas, âncoras e computador) e os jogos sugeridos com a afinidade (até 30 por grupo). Um resultado igual ao último só atualiza `last_seen_at`, porque a página de sugestões busca sozinha a cada visita. Ficam os 20 retratos mais recentes; excluir a conta apaga todos. O histórico fica fora do `rules_v1` e uma falha ao gravá-lo não derruba as sugestões (vira um aviso em `issues`). O backup das contas (`scripts/backup_accounts.py`) não leva o histórico.
+
+| Rota | Função |
+|---|---|
+| `GET /api/me/suggestions` | Retratos, do mais recente ao mais antigo, com os nomes dos jogos que ainda estão no catálogo |
+| `DELETE /api/me/suggestions` | Apaga o histórico de sugestões e diz quantos retratos removeu |
 
 ## Leitura do catálogo
 

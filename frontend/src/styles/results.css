@@ -258,3 +258,12 @@ details.below-cut > p.hint { margin-top: 0; }
   .flt > .chips { flex-wrap: nowrap; overflow-x: auto; padding: 0 4px 8px 0; scrollbar-width: thin; }
   .flt > .chips .chip { flex: none; white-space: nowrap; font-size: 11px; padding: 8px 10px; }
 }
+
+/* histórico de sugestões (Conta) */
+.plain-list.suggestion-runs > li { display: block; }
+.suggestion-runs .run-when { margin: 0; }
+.suggestion-runs p { margin: 4px 0; }
+.run-diff .run-in { color: var(--green); }
+.run-diff .run-out { color: var(--muted); }
+.run-games { list-style: none; padding: 0; margin: 6px 0 0; }
+.run-games li { padding: 2px 0; }

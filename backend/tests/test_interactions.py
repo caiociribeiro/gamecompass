@@ -198,6 +198,57 @@ class InteractionApiTests(unittest.TestCase):
         self.assertEqual(self.client.put('/api/me/games/104/wishlist', json={'saved': True, 'x': 1}).status_code, 422)
         self.assertEqual(self.client.put('/api/me/games/999999/wishlist', json={'saved': True}).status_code, 404)
 
+    def test_each_different_result_becomes_a_history_entry_and_repeats_only_refresh_the_date(self):
+        self.client.post('/api/recommendations', json=self.payload)
+        self.client.post('/api/recommendations', json=self.payload)  # mesmo resultado: não duplica
+        history = self.client.get('/api/me/suggestions').json()['items']
+        self.assertEqual(len(history), 1)
+        first = history[0]
+        self.assertEqual((first['genres'], first['themes']), (['RPG'], ['Fantasia']))
+        self.assertEqual([a['id'] for a in first['anchors']], ['101', '102', '103'])
+        self.assertEqual(first['anchors'][0]['title'], 'Jogo fixture 101')
+        self.assertEqual(first['hardware'], {'cpuId': 'AMD Ryzen 5 3600', 'gpuId': 'NVIDIA GeForce RTX 5070 12GB',
+                                             'ramGb': 16, 'os': 'Windows', 'windowsVersion': '11'})
+        self.assertEqual({game['id'] for game in first['items']}, {'104', '105'})
+        self.assertTrue(all(isinstance(game['affinity'], int) for game in first['items']))
+        # Não curtir muda o resultado: entra um retrato novo, mais recente primeiro.
+        self.client.put('/api/me/games/104/reaction', json={'reaction': 'disliked'})
+        self.client.post('/api/recommendations', json=self.payload)
+        history = self.client.get('/api/me/suggestions').json()['items']
+        self.assertEqual([[g['id'] for g in run['items']] for run in history], [['105'], [g['id'] for g in first['items']]])
+        self.assertEqual(self.client.delete('/api/me/suggestions').json(), {'removed': 2})
+        self.assertEqual(self.client.get('/api/me/suggestions').json()['items'], [])
+
+    def test_history_needs_a_session_and_anonymous_calculations_are_not_recorded(self):
+        anonymous = self.new_client()
+        self.assertEqual(anonymous.get('/api/me/suggestions').status_code, 401)
+        self.assertEqual(anonymous.delete('/api/me/suggestions').status_code, 401)
+        self.assertEqual(anonymous.post('/api/recommendations', json=self.payload).status_code, 200)
+        self.assertEqual(self.store.runs, {})
+
+    def test_failure_to_record_history_does_not_break_the_suggestions(self):
+        def broken(**kwargs):
+            raise ServiceUnavailable('Fixture sem banco para o histórico')
+        self.store.record_suggestions = broken
+        response = self.client.post('/api/recommendations', json=self.payload)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('As sugestões não foram guardadas no histórico desta vez.', [i['message'] for i in response.json()['issues']])
+
+    def test_history_keeps_only_the_most_recent_runs(self):
+        from app.services.suggestion_history import KEEP_RUNS
+        user_id = next(iter(self.store.users))
+        for index in range(KEEP_RUNS + 3):
+            self.store.record_suggestions(user_id=user_id, run={'signature': str(index), 'created_at': index}, now=index)
+        self.assertEqual(len(self.store.runs[user_id]), KEEP_RUNS)
+        self.assertEqual(self.store.runs[user_id][0]['signature'], '3')
+
+    def test_deleting_the_account_removes_its_history(self):
+        self.client.post('/api/recommendations', json=self.payload)
+        user_id = next(iter(self.store.users))
+        self.assertEqual(len(self.store.runs[user_id]), 1)
+        self.store.delete_user(user_id)
+        self.assertNotIn(user_id, self.store.runs)
+
     def test_database_failure_is_a_503(self):
         self.store.error = ServiceUnavailable('Fixture sem banco')
         self.assertEqual(self.client.get('/api/me/interactions').status_code, 503)

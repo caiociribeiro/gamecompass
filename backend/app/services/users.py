@@ -11,6 +11,8 @@ recarga do catálogo não afete contas.
 import threading
 import uuid
 
+from .suggestion_history import KEEP_RUNS, game_ids, run_from
+
 from neo4j.exceptions import ConstraintError
 
 SCHEMA = (
@@ -125,10 +127,12 @@ class UserStore:
                   uid=user_id, keep=keep_token_hash)
 
     def delete_user(self, user_id: str) -> bool:
-        """Apaga a conta, as sessões e as interações (reações, visualizações, quero jogar). Os jogos ficam."""
+        """Apaga a conta, as sessões, as interações (reações, visualizações, quero jogar) e o histórico de sugestões."""
         rows = self._run(
             "MATCH (u:User {id: $uid}) OPTIONAL MATCH (u)-[:HAS_SESSION]->(s:Session)"
             " WITH u, collect(s) AS sessions FOREACH (s IN sessions | DETACH DELETE s)"
+            " WITH u OPTIONAL MATCH (u)-[:SUGGESTED]->(r:SuggestionRun)"
+            " WITH u, collect(r) AS runs FOREACH (r IN runs | DETACH DELETE r)"
             " DETACH DELETE u RETURN count(*) AS removed", uid=user_id)
         return bool(rows and rows[0]["removed"])
 
@@ -193,6 +197,36 @@ class UserStore:
             self._run("MATCH (:User {id: $uid})-[r:INTERACTED]->(:Game {id: $gid}) DELETE r",
                       uid=params["uid"], gid=params["gid"])
         return found
+
+    # Histórico de sugestões: (:User)-[:SUGGESTED]->(:SuggestionRun), um retrato por resultado diferente.
+
+    def record_suggestions(self, *, user_id: str, run: dict, now: int) -> str:
+        """Grava o retrato, ou só renova a data se o resultado for igual ao último. Devolve "created" ou "seen"."""
+        last = self._run(
+            "MATCH (:User {id: $uid})-[:SUGGESTED]->(r:SuggestionRun) RETURN r.id AS id, r.signature AS signature"
+            " ORDER BY r.created_at DESC, r.id DESC LIMIT 1", uid=user_id)
+        if last and last[0]["signature"] == run["signature"]:
+            self._run("MATCH (r:SuggestionRun {id: $id}) SET r.last_seen_at = $now", id=last[0]["id"], now=now)
+            return "seen"
+        self._run("MATCH (u:User {id: $uid}) CREATE (u)-[:SUGGESTED]->(r:SuggestionRun) SET r = $props",
+                  uid=user_id, props={**run, "id": str(uuid.uuid4())})
+        self._run("MATCH (:User {id: $uid})-[:SUGGESTED]->(r:SuggestionRun)"
+                  " WITH r ORDER BY r.created_at DESC, r.id DESC SKIP $keep DETACH DELETE r", uid=user_id, keep=KEEP_RUNS)
+        return "created"
+
+    def list_suggestions(self, user_id: str) -> list[dict]:
+        runs = [row["run"] for row in self._run(
+            "MATCH (:User {id: $uid})-[:SUGGESTED]->(r:SuggestionRun) RETURN r {.*} AS run"
+            " ORDER BY r.created_at DESC, r.id DESC", uid=user_id)]
+        ids = sorted(set().union(*(game_ids(run) for run in runs))) if runs else []
+        titles = {row["id"]: row["title"] for row in self._run(
+            "MATCH (g:Game) WHERE g.id IN $ids RETURN g.id AS id, g.title AS title", ids=ids)} if ids else {}
+        return [run_from(run, titles) for run in runs]
+
+    def clear_suggestions(self, user_id: str) -> int:
+        rows = self._run("MATCH (:User {id: $uid})-[:SUGGESTED]->(r:SuggestionRun) DETACH DELETE r RETURN count(r) AS removed",
+                         uid=user_id)
+        return int(rows[0]["removed"]) if rows else 0
 
     def list_interactions(self, user_id: str) -> list[dict]:
         rows = self._run(
