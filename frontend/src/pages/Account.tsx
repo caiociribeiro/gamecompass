@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { PageHeader } from "../components/PageHeader"
+import { SuggestionHistory } from "../components/SuggestionHistory"
 import { useCatalog } from "../context/CatalogContext"
 import { useSession } from "../context/SessionContext"
 import { apiError, apiGet } from "../lib/api"
@@ -267,6 +268,8 @@ export function Account() {
           </button>
         )}
       </section>
+
+      <SuggestionHistory />
 
       <button
         type="button"

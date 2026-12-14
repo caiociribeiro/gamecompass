@@ -16,6 +16,7 @@ from app import auth_routes
 from app.main import app
 from app.services.auth import AttemptLimiter
 from app.services.users import EmailTaken, account_from, profile_properties
+from app.services.suggestion_history import KEEP_RUNS, run_from
 from test_catalog import FakeDriver
 from test_recommendations import FakeSteam
 
@@ -25,6 +26,7 @@ class MemoryStore:
 
     def __init__(self):
         self.users, self.sessions, self.error = {}, {}, None
+        self.runs: dict[str, list[dict]] = {}  # histórico de sugestões por conta, do mais antigo ao mais recente
         self.failures: dict[str, list[float]] = {}
 
     def _check(self):
@@ -66,7 +68,27 @@ class MemoryStore:
     def delete_user(self, user_id):
         self._check()
         self.sessions = {key: value for key, value in self.sessions.items() if value[0] != user_id}
+        self.runs.pop(user_id, None)
         return self.users.pop(user_id, None) is not None
+
+    def record_suggestions(self, *, user_id, run, now):
+        self._check()
+        runs = self.runs.setdefault(user_id, [])
+        if runs and runs[-1]['signature'] == run['signature']:
+            runs[-1]['last_seen_at'] = now
+            return 'seen'
+        runs.append({**run, 'id': f'r{sum(len(items) for items in self.runs.values()) + 1}'})
+        del runs[:-KEEP_RUNS]
+        return 'created'
+
+    def list_suggestions(self, user_id):
+        self._check()
+        titles = getattr(self, 'known', {})
+        return [run_from(run, titles) for run in reversed(self.runs.get(user_id, []))]
+
+    def clear_suggestions(self, user_id):
+        self._check()
+        return len(self.runs.pop(user_id, []))
 
     def recent_failures(self, *, key, since):
         self._check()

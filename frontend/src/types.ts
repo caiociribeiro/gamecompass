@@ -117,6 +117,20 @@ export type Interaction = {
   /** Quando entrou na lista quero jogar; null quando não está nela. */
   wishlistedAt?: number | null
 }
+/** Um retrato do histórico de sugestões: o perfil usado e os jogos sugeridos naquele cálculo. */
+export type SuggestionRun = {
+  id: string
+  createdAt: number
+  lastSeenAt: number
+  engineVersion: string | null
+  genres: string[]
+  themes: string[]
+  anchors: { id: string; title: string | null }[]
+  hardware: HardwareProfile | null
+  items: { id: string; title: string | null; affinity: number }[]
+  pending: { id: string; title: string | null; affinity: number }[]
+  excludedCount: number
+}
 export type InteractionSummary = { authenticated: boolean; likedAnchors: string[]; hidden: string[] }
 export type GameMatch = {
   game: Game

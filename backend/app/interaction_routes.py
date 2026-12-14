@@ -47,6 +47,19 @@ def wishlist(appid: SteamID, payload: WishlistInput, request: Request):
     return found
 
 
+@router.get('/suggestions')
+def suggestions(request: Request):
+    """Histórico de sugestões da conta, do cálculo mais recente ao mais antigo."""
+    user, _ = authenticated(request)
+    return {'items': database(lambda: store_of(request).list_suggestions(user['id']))}
+
+
+@router.delete('/suggestions')
+def clear_suggestions(request: Request):
+    user, _ = authenticated(request)
+    return {'removed': database(lambda: store_of(request).clear_suggestions(user['id']))}
+
+
 @router.delete('/interactions')
 def clear(request: Request):
     user, _ = authenticated(request)
