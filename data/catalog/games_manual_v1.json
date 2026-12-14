@@ -2,7 +2,7 @@
   "schema_version": "steam_games_v1",
   "score_version": "manual_v1",
   "currency": "BRL",
-  "processed_at": "2026-12-13T17:23:33.984468+00:00",
+  "processed_at": "2026-12-14T16:24:49.703668+00:00",
   "catalog_sha256": "c8656660a4812f55acb5d7e53edcb20e8903e3610e63a8a6083feb017cc68c5c",
   "aliases_sha256": "9b2b27d8cad3ed1c8018598a56dd601dabc5290cf6b98d6e8b44e19387244a8a",
   "selection_sha256": "f08414fff213bbb3c9c11b602dda40cc61b74a3f9e8c3d99c74ad4c842f2afa8",
@@ -15907,7 +15907,6 @@
       "developer": "The Indie Stone",
       "year": 2013,
       "genres": [
-        "Acesso Antecipado",
         "Indie",
         "RPG",
         "Simulação"
@@ -15920,7 +15919,6 @@
       "themes_status": "classified",
       "genre_source": {
         "steam": [
-          "Acesso Antecipado",
           "Indie",
           "RPG",
           "Simulação"
@@ -25617,7 +25615,6 @@
       "year": 2012,
       "genres": [
         "Ação",
-        "Grátis para Jogar",
         "Tiro"
       ],
       "themes": [
@@ -25626,8 +25623,7 @@
       "themes_status": "classified",
       "genre_source": {
         "steam": [
-          "Ação",
-          "Grátis para Jogar"
+          "Ação"
         ],
         "editorial": [
           "Tiro"
@@ -25918,7 +25914,6 @@
       "year": 2015,
       "genres": [
         "Ação",
-        "Grátis para Jogar",
         "Tiro"
       ],
       "themes": [
@@ -25927,8 +25922,7 @@
       "themes_status": "classified",
       "genre_source": {
         "steam": [
-          "Ação",
-          "Grátis para Jogar"
+          "Ação"
         ],
         "editorial": [
           "Tiro"
@@ -26142,8 +26136,7 @@
       "year": 2013,
       "genres": [
         "Ação",
-        "Estratégia",
-        "Grátis para Jogar"
+        "Estratégia"
       ],
       "themes": [
         "Competitivo",
@@ -26153,8 +26146,7 @@
       "genre_source": {
         "steam": [
           "Ação",
-          "Estratégia",
-          "Grátis para Jogar"
+          "Estratégia"
         ],
         "editorial": [],
         "method": "gamecompass_genres_v1",
@@ -34471,7 +34463,6 @@
       "genres": [
         "Aventura",
         "Ação",
-        "Grátis para Jogar",
         "Multijogador Massivo Online (MMO)",
         "Tiro"
       ],
@@ -34484,7 +34475,6 @@
         "steam": [
           "Aventura",
           "Ação",
-          "Grátis para Jogar",
           "Multijogador Massivo Online (MMO)"
         ],
         "editorial": [
@@ -34690,7 +34680,6 @@
       "genres": [
         "Aventura",
         "Ação",
-        "Grátis para Jogar",
         "Tiro"
       ],
       "themes": [
@@ -34702,8 +34691,7 @@
       "genre_source": {
         "steam": [
           "Aventura",
-          "Ação",
-          "Grátis para Jogar"
+          "Ação"
         ],
         "editorial": [
           "Tiro"
@@ -35883,7 +35871,6 @@
       "genres": [
         "Aventura",
         "Ação",
-        "Grátis para Jogar",
         "Tiro"
       ],
       "themes": [
@@ -35895,8 +35882,7 @@
       "genre_source": {
         "steam": [
           "Aventura",
-          "Ação",
-          "Grátis para Jogar"
+          "Ação"
         ],
         "editorial": [
           "Tiro"
@@ -36150,7 +36136,6 @@
         "Casual",
         "Corridas",
         "Estratégia",
-        "Grátis para Jogar",
         "Multijogador Massivo Online (MMO)",
         "RPG",
         "Tiro"
@@ -36167,7 +36152,6 @@
           "Casual",
           "Corridas",
           "Estratégia",
-          "Grátis para Jogar",
           "Multijogador Massivo Online (MMO)",
           "RPG"
         ],
@@ -37371,7 +37355,6 @@
       "developer": "Kinetic Games",
       "year": 2020,
       "genres": [
-        "Acesso Antecipado",
         "Ação",
         "Indie"
       ],
@@ -37382,7 +37365,6 @@
       "themes_status": "classified",
       "genre_source": {
         "steam": [
-          "Acesso Antecipado",
           "Ação",
           "Indie"
         ],
@@ -37589,7 +37571,6 @@
       "developer": "semiwork",
       "year": 2025,
       "genres": [
-        "Acesso Antecipado",
         "Ação"
       ],
       "themes": [
@@ -37599,7 +37580,6 @@
       "themes_status": "classified",
       "genre_source": {
         "steam": [
-          "Acesso Antecipado",
           "Ação"
         ],
         "editorial": [],
@@ -40373,7 +40353,6 @@
       "developer": "Grinding Gear Games",
       "year": 2024,
       "genres": [
-        "Acesso Antecipado",
         "Aventura",
         "Ação",
         "Multijogador Massivo Online (MMO)",
@@ -40386,7 +40365,6 @@
       "themes_status": "classified",
       "genre_source": {
         "steam": [
-          "Acesso Antecipado",
           "Aventura",
           "Ação",
           "Multijogador Massivo Online (MMO)",

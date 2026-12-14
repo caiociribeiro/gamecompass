@@ -31,15 +31,25 @@ GAMES = ROOT / "data/catalog/games_manual_v1.json"
 HASHES = ("catalog_sha256", "aliases_sha256", "selection_sha256", "curation_sha256", "hardware_sha256")
 
 
+def same_game(stored: str | None, game: dict) -> bool:
+    try:
+        return isinstance(stored, str) and json.loads(stored) == game
+    except ValueError:
+        return False
+
+
 def database_state(session, data: dict) -> dict:
     """Compara o que está no banco com o arquivo. Só lê."""
     stored = session.run(
         "MATCH (g:Game) WHERE g.catalog_format IS NOT NULL"
-        " RETURN g.id AS id, [k IN $hashes | g[k]] AS hashes", hashes=list(HASHES)).data()
+        " RETURN g.id AS id, [k IN $hashes | g[k]] AS hashes, g.catalog_json AS game_json", hashes=list(HASHES)).data()
     expected_hashes = [data.get(key) for key in HASHES]
-    expected_ids = {game["id"] for game in data["games"]}
-    games_ok = ({row["id"] for row in stored} >= expected_ids
-                and all(row["hashes"] == expected_hashes for row in stored if row["id"] in expected_ids))
+    expected = {game["id"]: game for game in data["games"]}
+    # Os hashes cobrem as entradas (seleção, curadoria, hardware); o JSON de cada jogo cobre o processamento.
+    # Sem ele, uma mudança só no código que gera o catálogo nunca chegaria a um banco já carregado.
+    games_ok = ({row["id"] for row in stored} >= set(expected)
+                and all(row["hashes"] == expected_hashes and same_game(row.get("game_json"), expected[row["id"]])
+                        for row in stored if row["id"] in expected))
     parts = session.run(
         "MATCH (h) WHERE (h:CPU OR h:GPU) AND h.score_version = $version"
         " RETURN labels(h)[0] AS kind, h.name AS name, h.performance_score AS score",
@@ -47,7 +57,7 @@ def database_state(session, data: dict) -> dict:
     found = {(row["kind"], row["name"]): row["score"] for row in parts}
     hardware_ok = all(found.get((row["component_type"], row["name"]), "ausente") == row["performance_score"]
                       for row in data["hardware"])
-    stale = session.run("MATCH (g:Game) WHERE NOT g.id IN $ids RETURN count(g) AS n", ids=list(expected_ids)).single()["n"]
+    stale = session.run("MATCH (g:Game) WHERE NOT g.id IN $ids RETURN count(g) AS n", ids=list(expected)).single()["n"]
     return {"games_ok": games_ok, "hardware_ok": hardware_ok, "stale_games": stale}
 
 

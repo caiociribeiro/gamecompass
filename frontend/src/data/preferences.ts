@@ -12,6 +12,7 @@ export const GENRES = [
   "Casual",
   "Corridas",
   "Desporto",
+  "Multijogador Massivo Online (MMO)",
 ] as const
 
 export const THEMES = [

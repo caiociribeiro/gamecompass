@@ -20,6 +20,9 @@ OWNER = "gamecompass_catalog_v1"
 FIELDS = ("min_ram_gb", "min_cpu_score", "min_gpu_score", "rec_ram_gb", "rec_cpu_score", "rec_gpu_score")
 PLATFORMS = {"windows": "Windows", "macos": "macOS", "linux": "Linux"}
 EDITORIAL_GENRES = {"Plataforma", "Roguelike", "Tiro", "Puzzle"}
+# Rótulos que a Steam lista como gênero, mas são modelo de preço ou estado de desenvolvimento, não um jeito de jogar.
+# Ficam fora dos gêneros para não pesar na afinidade; o preço tem filtro próprio nas sugestões.
+NOT_GENRES = {"Grátis para Jogar", "Acesso Antecipado", "Free to Play", "Early Access"}
 
 
 def sha256(path: Path) -> str:
@@ -115,7 +118,8 @@ def build_catalog(snapshot_dir: Path, selection_path: Path, catalog_path: Path, 
             issues.append("Preço em BRL não disponível nesta coleta.")
         descriptions = data.get("genres")
         genres = sorted({x["description"].strip() for x in descriptions
-            if isinstance(x, dict) and isinstance(x.get("description"), str) and x["description"].strip()}) if isinstance(descriptions, list) else []
+            if isinstance(x, dict) and isinstance(x.get("description"), str) and x["description"].strip()
+            and x["description"].strip() not in NOT_GENRES}) if isinstance(descriptions, list) else []
         if not genres:
             issues.append("Gêneros não informados pela Steam.")
         steam_genres = genres
@@ -205,6 +209,8 @@ def validate_catalog(data: dict) -> None:
             if (not isinstance(names, list) or any(not isinstance(x, str) or not x.strip() or len(x) > 100 for x in names)
                 or len(names) != len(set(names))):
                 raise ValueError(f"Classificação inválida: {field}.")
+        if any(name in NOT_GENRES for name in game.get("genres", [])):
+            raise ValueError("Preço ou estado de desenvolvimento listado como gênero.")
         genre_source = game.get("genre_source")
         if genre_source is not None:
             if (not isinstance(genre_source, dict) or genre_source.get("method") != "gamecompass_genres_v1"
