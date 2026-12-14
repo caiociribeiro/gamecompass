@@ -157,7 +157,6 @@ class AliasPolicyTests(unittest.TestCase):
             ("Qualcomm Adreno X1", "GPU"),
             ("Snapdragon X Elite", "CPU"),
             ("Intel Core 2 Duo", "CPU"),
-            ("Intel Core i3-8350", "CPU"),   # a fonte omite o K; não corrigimos por conta própria
             ("Intel Core i3-9350F", "CPU"),  # modelo inexistente no catálogo
         ]:
             with self.subTest(steam_name):

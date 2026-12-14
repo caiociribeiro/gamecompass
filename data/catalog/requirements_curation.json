@@ -809,21 +809,6 @@
       "notes": "Referência revisada do GameCompass para as identidades publicadas. As variantes de memória escolhidas são referências manuais do protótipo quando a fonte omite a configuração; não são uma configuração oficial certificada nem garantia de FPS."
     },
     {
-      "id": "1551360",
-      "platform": "Windows",
-      "level": "recommended",
-      "component_type": "GPU",
-      "expected_query": "NVidia GTX 1070, AMD RX 590, OR Intel Arc A750",
-      "reference_models": [
-        "NVIDIA GeForce GTX 1070 8GB",
-        "AMD Radeon RX 590 8GB",
-        "Intel Arc A750 8GB"
-      ],
-      "source_url": "https://store.steampowered.com/app/1551360/",
-      "reviewed_at": "2026-10-31T12:31:21.762767+00:00",
-      "notes": "Referência revisada do GameCompass para as identidades publicadas. As variantes de memória escolhidas são referências manuais do protótipo quando a fonte omite a configuração; não são uma configuração oficial certificada nem garantia de FPS."
-    },
-    {
       "id": "400",
       "platform": "Windows",
       "level": "minimum",
@@ -1208,19 +1193,6 @@
       "expected_query": "AMD Ryzen 3 | Intel i5 Skylake",
       "reference_models": [
         "Intel Core i5-6400"
-      ],
-      "source_url": "https://store.steampowered.com/app/1057090/",
-      "reviewed_at": "2026-10-31T17:00:27.644863+00:00",
-      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente."
-    },
-    {
-      "id": "1057090",
-      "platform": "Windows",
-      "level": "recommended",
-      "component_type": "GPU",
-      "expected_query": "Nvidia GTX 970 | AMD RX 570",
-      "reference_models": [
-        "NVIDIA GeForce GTX 970"
       ],
       "source_url": "https://store.steampowered.com/app/1057090/",
       "reviewed_at": "2026-10-31T17:00:27.644863+00:00",
@@ -2648,6 +2620,733 @@
       "source_url": "https://store.steampowered.com/app/1145350/",
       "reviewed_at": "2026-11-12T18:00:00+00:00",
       "notes": "Referência aproximada definida pelo GameCompass para TCC1. O texto fixa só clock e número de núcleos (dual-core de 2,4 GHz). Usei o dual-core de geração mais antiga já classificado (classe 5), mesmo critério do Coffee Talk (2.4 GHz or faster processor). A descrição original é preservada. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+    },
+    {
+      "id": "582010",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i7-3770 / Intel Core i3-8350 / Intel Core i3-9350F / AMD Ryzen 5 1500X / AMD Ryzen 5 3400G",
+      "reference_models": [
+        "Intel Core i7-3770",
+        "Intel Core i3-8350K",
+        "AMD Ryzen 5 1500X",
+        "AMD Ryzen 5 3400G"
+      ],
+      "source_url": "https://store.steampowered.com/app/582010/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"Intel Core i3-9350F\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "412020",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 1070 / GeForce RTX 2060 / AMD RX VEGA 56",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1070 8GB",
+        "NVIDIA GeForce RTX 2060 6GB",
+        "AMD Radeon RX Vega 56 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/412020/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"GeForce RTX 2060\" → NVIDIA GeForce RTX 2060 6GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "244210",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "AMD Six-Core CPU, Intel Quad-Core CPU",
+      "reference_models": [
+        "Intel Core 2 Quad Q6600",
+        "AMD FX-6100"
+      ],
+      "source_url": "https://store.steampowered.com/app/244210/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"AMD Six-Core / Intel Quad-Core\"; usamos o processador mais fraco de cada descrição no catálogo (Core 2 Quad Q6600 e FX-6100). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "252950",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 1060, AMD Radeon RX 470, or better",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 470 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/252950/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA GeForce GTX 1060\" → NVIDIA GeForce GTX 1060 6GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1142710",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel i3/Ryzen 3 series",
+      "reference_models": [
+        "Intel Core i3-530",
+        "AMD Ryzen 3 1200"
+      ],
+      "source_url": "https://store.steampowered.com/app/1142710/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"Intel i3 / Ryzen 3 series\" sem geração; usamos o mais fraco de cada série no catálogo (Core i3-530 e Ryzen 3 1200). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1142710",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "Nvidia GTX 900/AMD RX 400 series | Intel Iris Xe Graphics",
+      "reference_models": [
+        "NVIDIA GeForce GTX 950 2GB",
+        "AMD Radeon RX 460",
+        "Intel Iris Xe Graphics 80EU"
+      ],
+      "source_url": "https://store.steampowered.com/app/1142710/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"GTX 900 / RX 400 series / Iris Xe\"; usamos a mais fraca de cada série no catálogo (GTX 950, RX 460 e Iris Xe 80EU). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1142710",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel i5/Ryzen 5 series",
+      "reference_models": [
+        "Intel Core i5-650",
+        "AMD Ryzen 5 1400"
+      ],
+      "source_url": "https://store.steampowered.com/app/1142710/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"Intel i5 / Ryzen 5 series\" sem geração; usamos o mais fraco de cada série no catálogo (Core i5-650 e Ryzen 5 1400). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "220200",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Core i5",
+      "reference_models": [
+        "Intel Core i5-650"
+      ],
+      "source_url": "https://store.steampowered.com/app/220200/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"Core i5\" sem geração; usamos o Core i5 mais fraco do catálogo. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "883710",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® GTX 1060 or AMD Radeon™ RX 480 with 3GB VRAM",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/883710/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA® GeForce® GTX 1060\" → NVIDIA GeForce GTX 1060 6GB); alternativas fora do catálogo (\"AMD Radeon™ RX 480 with 3GB VRAM\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "2215430",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce RTX 2060 or AMD Radeon RX 5600 XT",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2060 6GB",
+        "AMD Radeon RX 5600 XT 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2215430/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA GeForce RTX 2060\" → NVIDIA GeForce RTX 2060 6GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "379430",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia GPU GeForce GTX 1060, AMD GPU Radeon RX 580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/379430/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"Nvidia GPU GeForce GTX 1060\" → NVIDIA GeForce GTX 1060 6GB; \"AMD GPU Radeon RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "553850",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce RTX 2060 or AMD Radeon RX 6600XT",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2060 6GB",
+        "AMD Radeon RX 6600 XT 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/553850/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA GeForce RTX 2060\" → NVIDIA GeForce RTX 2060 6GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "728880",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia GeForce GTX 650 / Radeon HD 7510",
+      "reference_models": [
+        "NVIDIA GeForce GTX 650"
+      ],
+      "source_url": "https://store.steampowered.com/app/728880/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"Radeon HD 7510\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "648800",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5 2.6GHz or similar",
+      "reference_models": [
+        "Intel Core i5-750"
+      ],
+      "source_url": "https://store.steampowered.com/app/648800/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"Intel Core i5 2.6GHz\"; o Core i5-750 (2,66 GHz) é o Core i5 mais fraco do catálogo com essa frequência. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "648800",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 700 series or similar",
+      "reference_models": [
+        "NVIDIA GeForce GTX 750 1GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/648800/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"GeForce GTX 700 series\"; usamos a mais fraca da série no catálogo. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "648800",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 1050 series or similar",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1050 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/648800/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"GeForce GTX 1050 series\"; usamos a mais fraca da série no catálogo. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "383870",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3 2.00 GHz or AMD equivalent",
+      "reference_models": [
+        "Intel Core i3-380M"
+      ],
+      "source_url": "https://store.steampowered.com/app/383870/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"Intel Core i3 2.00 GHz or AMD equivalent\"; um Core i3 de 2 GHz é de notebook, e o Core i3-380M é o mais fraco do catálogo. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1172470",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Ryzen 5 CPU or Equivalent",
+      "reference_models": [
+        "AMD Ryzen 5 1400"
+      ],
+      "source_url": "https://store.steampowered.com/app/1172470/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"Ryzen 5 CPU\" sem geração; usamos o Ryzen 5 mais fraco do catálogo. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1172470",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon™ R9 290, NVIDIA GeForce® GTX 970",
+      "reference_models": [
+        "AMD Radeon R9 290 4GB",
+        "NVIDIA GeForce GTX 970"
+      ],
+      "source_url": "https://store.steampowered.com/app/1172470/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"AMD Radeon™ R9 290\" → AMD Radeon R9 290 4GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1938090",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon™ RX 470, NVIDIA® GeForce® GTX 970 / 1060 ou Intel® Arc™ A580",
+      "reference_models": [
+        "AMD Radeon RX 470 4GB",
+        "NVIDIA GeForce GTX 970",
+        "Intel Arc A580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1938090/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"1060\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1938090",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon™ RX 6600XT ou NVIDIA® GeForce® RTX 3060 ou Intel® Arc™ B580",
+      "reference_models": [
+        "AMD Radeon RX 6600 XT 8GB",
+        "NVIDIA GeForce RTX 3060 12GB",
+        "Intel Arc B580 12GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1938090/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA® GeForce® RTX 3060\" → NVIDIA GeForce RTX 3060 12GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "2807960",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "Nvidia RTX 2060, AMD Radeon RX 5600 XT 6GB, Intel Arc A380",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2060 6GB",
+        "AMD Radeon RX 5600 XT 6GB",
+        "Intel Arc A380 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2807960/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"Nvidia RTX 2060\" → NVIDIA GeForce RTX 2060 6GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "594650",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel CPU 8th Gen 8700 / AMD Ryzen 5 2700",
+      "reference_models": [
+        "Intel Core i7-8700"
+      ],
+      "source_url": "https://store.steampowered.com/app/594650/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"Intel CPU 8th Gen 8700 / AMD Ryzen 5 2700\"; o 8700 é o Core i7-8700, e o \"Ryzen 5 2700\" não existe (há o Ryzen 5 2600 e o Ryzen 7 2700), então usamos só o reconhecível. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "381210",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "DX11 Compatible GeForce 760 or AMD HD 8800 or higher with 4GB of RAM",
+      "reference_models": [
+        "NVIDIA GeForce GTX 760 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/381210/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"AMD HD 8800 or higher with 4GB of RAM\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1085660",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Processor Intel® Core™ i5 2400 3.4 GHz or i5 7400 3.5 GHz / AMD Ryzen R5 1600X 3.6 GHz",
+      "reference_models": [
+        "Intel Core i5-2400",
+        "AMD Ryzen 5 1600X"
+      ],
+      "source_url": "https://store.steampowered.com/app/1085660/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"i5 7400 3.5 GHz\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1085660",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® GTX 970 4GB or GTX 1060 6GB / AMD R9 390 8GB Memory 8 GB RAM",
+      "reference_models": [
+        "NVIDIA GeForce GTX 970",
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon R9 390 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1085660/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA® GeForce® GTX 970 4GB\" → NVIDIA GeForce GTX 970). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "2767030",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 1060 / AMD RX 580 / Intel Arc A380",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 580 8GB",
+        "Intel Arc A380 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2767030/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA GeForce GTX 1060\" → NVIDIA GeForce GTX 1060 6GB; \"AMD RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "2767030",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce RTX 2060 (Super) / AMD RX 5700-XT / Intel Arc A750",
+      "reference_models": [
+        "AMD Radeon RX 5700 XT",
+        "Intel Arc A750 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2767030/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"NVIDIA GeForce RTX 2060 (Super)\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "252490",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon RX 470, NVIDIA GeForce GTX 1060, Intel® Arc™ A580",
+      "reference_models": [
+        "AMD Radeon RX 470 4GB",
+        "NVIDIA GeForce GTX 1060 6GB",
+        "Intel Arc A580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/252490/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA GeForce GTX 1060\" → NVIDIA GeForce GTX 1060 6GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "252490",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon RX 6600XT, NVIDIA GeForce RTX 3060, Intel Arc B580",
+      "reference_models": [
+        "AMD Radeon RX 6600 XT 8GB",
+        "NVIDIA GeForce RTX 3060 12GB",
+        "Intel Arc B580 12GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/252490/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA GeForce RTX 3060\" → NVIDIA GeForce RTX 3060 12GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1623730",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GeForce RTX 3060 Ti / Radeon RX 6700 XT",
+      "reference_models": [
+        "NVIDIA GeForce RTX 3060 Ti 8GB",
+        "AMD Radeon RX 6700 XT 12GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1623730/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"GeForce RTX 3060 Ti\" → NVIDIA GeForce RTX 3060 Ti 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "739630",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA RTX 2060 / AMD Radeon RX 5700",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2060 6GB",
+        "AMD Radeon RX 5700 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/739630/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA RTX 2060\" → NVIDIA GeForce RTX 2060 6GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "221100",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 1060 or AMD RX 580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/221100/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA GeForce GTX 1060\" → NVIDIA GeForce GTX 1060 6GB; \"AMD RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1808500",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce RTX 2070 or AMD Radeon RX 5700 XT or Intel Arc B570",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2070 8GB",
+        "AMD Radeon RX 5700 XT"
+      ],
+      "source_url": "https://store.steampowered.com/app/1808500/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA GeForce RTX 2070\" → NVIDIA GeForce RTX 2070 8GB); alternativas fora do catálogo (\"Intel Arc B570\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1172620",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel i7 4790 @4Ghz - AMD Ryzen 5 1600 @3.6Ghz",
+      "reference_models": [
+        "Intel Core i7-4790",
+        "AMD Ryzen 5 1600"
+      ],
+      "source_url": "https://store.steampowered.com/app/1172620/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam separa as alternativas com hífen (\"i7 4790 - Ryzen 5 1600\"), que o leitor não divide; as duas estão no catálogo. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1172620",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia Geforce GTX 1080ti - AMD Radeon Rx Vega 64 - Intel A750",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1080 Ti",
+        "AMD Radeon RX Vega 64 8GB",
+        "Intel Arc A750 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1172620/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam separa as alternativas com hífen (\"GTX 1080ti - Vega 64 - A750\"), que o leitor não divide; as três estão no catálogo. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "2358720",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i7-9700 / AMD Ryzen 5 5500",
+      "reference_models": [
+        "AMD Ryzen 5 5500"
+      ],
+      "source_url": "https://store.steampowered.com/app/2358720/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"Intel Core i7-9700\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "2358720",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce RTX 2060 / AMD Radeon RX 5700 XT / INTEL Arc A750",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2060 6GB",
+        "AMD Radeon RX 5700 XT",
+        "Intel Arc A750 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2358720/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA GeForce RTX 2060\" → NVIDIA GeForce RTX 2060 6GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "2246340",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel® Core™ i5-10400 or Intel® Core™ i3-12100 or AMD Ryzen™ 5 3600",
+      "reference_models": [
+        "Intel Core i5-10400",
+        "AMD Ryzen 5 3600"
+      ],
+      "source_url": "https://store.steampowered.com/app/2246340/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"Intel® Core™ i3-12100\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "2246340",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® RTX 2060 Super(VRAM 8GB) or AMD Radeon™ RX 6600(VRAM 8GB)",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2060 SUPER",
+        "AMD Radeon RX 6600 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2246340/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA® GeForce® RTX 2060 Super(VRAM 8GB)\" → NVIDIA GeForce RTX 2060 SUPER). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "2622380",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5-11500 / AMD RYZEN 5 5600",
+      "reference_models": [
+        "AMD Ryzen 5 5600"
+      ],
+      "source_url": "https://store.steampowered.com/app/2622380/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"Intel Core i5-11500\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "394360",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel® Core™ i5 2500K | AMD® Ryzen 3 2200G",
+      "reference_models": [
+        "Intel Core i5-2500K"
+      ],
+      "source_url": "https://store.steampowered.com/app/394360/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"AMD® Ryzen 3 2200G\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "394360",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia® GeForce™ GTX 570 (1.28GB) | AMD® Radeon™ HD 7970 (3GB) | Intel Iris Xe G7 (Tiger Lake)",
+      "reference_models": [
+        "AMD Radeon HD 7970"
+      ],
+      "source_url": "https://store.steampowered.com/app/394360/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: placa citada sem a memória; usamos a versão mais forte do catálogo (\"AMD® Radeon™ HD 7970 (3GB)\" → AMD Radeon HD 7970); alternativas fora do catálogo (\"Nvidia® GeForce™ GTX 570 (1.28GB)\"; \"Intel Iris Xe G7 (Tiger Lake)\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "261550",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® GTX 1060 3GB / AMD Radeon™ RX 580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 3GB",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/261550/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"AMD Radeon™ RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "4115450",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5-10600K / AMD Ryzen 5 5600X",
+      "reference_models": [
+        "AMD Ryzen 5 5600X"
+      ],
+      "source_url": "https://store.steampowered.com/app/4115450/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"Intel Core i5-10600K\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "2694490",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® RTX 2060, Intel® Arc™ A770, or ATI Radeon™ RX 5600XT",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2060 6GB",
+        "Intel Arc A770 8GB",
+        "AMD Radeon RX 5600 XT 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2694490/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"NVIDIA® GeForce® RTX 2060\" → NVIDIA GeForce RTX 2060 6GB; \"Intel® Arc™ A770\" → Intel Arc A770 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1716740",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "AMD Ryzen 5 3600X, Intel i5-10600K",
+      "reference_models": [
+        "AMD Ryzen 5 3600X"
+      ],
+      "source_url": "https://store.steampowered.com/app/1716740/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"Intel i5-10600K\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1716740",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon RX 6800 XT, NVIDIA GeForce RTX 2080",
+      "reference_models": [
+        "AMD Radeon RX 6800 XT 16GB",
+        "NVIDIA GeForce RTX 2080 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1716740/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"AMD Radeon RX 6800 XT\" → AMD Radeon RX 6800 XT 16GB; \"NVIDIA GeForce RTX 2080\" → NVIDIA GeForce RTX 2080 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "3405690",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "AMD RX 5600 XT or Nvidia GTX 1660",
+      "reference_models": [
+        "AMD Radeon RX 5600 XT 6GB",
+        "NVIDIA GeForce GTX 1660 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/3405690/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"Nvidia GTX 1660\" → NVIDIA GeForce GTX 1660 6GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1145350",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Quad Core 2.4ghz",
+      "reference_models": [
+        "Intel Core 2 Quad Q6600"
+      ],
+      "source_url": "https://store.steampowered.com/app/1145350/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 4: a Steam pede \"Quad Core 2.4ghz\"; o Core 2 Quad Q6600 (2,4 GHz) é o quad-core mais fraco do catálogo com essa frequência. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1145350",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GeForce RTX 2060, Radeon RX 5600 XT, or Intel Arc A580",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2060 6GB",
+        "AMD Radeon RX 5600 XT 6GB",
+        "Intel Arc A580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1145350/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"GeForce RTX 2060\" → NVIDIA GeForce RTX 2060 6GB; \"Radeon RX 5600 XT\" → AMD Radeon RX 5600 XT 6GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "1203620",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA RTX 2070 Super (req. 6GB VRAM) / AMD Radeon RX 6700 XT (req. 6GB VRAM) / Intel ARC A770",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2070 SUPER 8GB",
+        "AMD Radeon RX 6700 XT 12GB",
+        "Intel Arc A770 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1203620/",
+      "reviewed_at": "2026-12-14T15:00:00+00:00",
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"Intel ARC A770\" → Intel Arc A770 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
     }
   ]
 }
