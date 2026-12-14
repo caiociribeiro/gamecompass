@@ -53,7 +53,7 @@ function SideMenu({ pathname, onClose }: { pathname: string; onClose: () => void
 
 /** Cabeçalho fixo do app: botão de início, nome da fase, som, sobre e a conta (avatar e nome). */
 export function AppShell() {
-  const { user, saveError, dismissSaveError } = useSession()
+  const { user, guest, saveError, dismissSaveError } = useSession()
   const { enabled, toggle } = useSound()
   const { pathname } = useLocation()
   const label = PHASE.find(([pattern]) => pattern.test(pathname))?.[1] ?? "INÍCIO"
@@ -86,7 +86,7 @@ export function AppShell() {
           ♪<span className="lbl"> SOM: {enabled ? "LIGADO" : "DESLIGADO"}</span>
         </button>
         <Link className="top-btn ghost" to="/app/sobre">SOBRE</Link>
-        <Link className="me" to="/app/conta" aria-label="Sua conta">
+        <Link className="me" to="/app/conta" aria-label={guest ? "Modo visitante" : "Sua conta"}>
           <Avatar name={user?.name} avatar={user?.avatar} />
           <span className="lbl">{user?.name}</span>
         </Link>
@@ -94,6 +94,12 @@ export function AppShell() {
       </header>
       {open && <SideMenu pathname={pathname} onClose={close} />}
       <main className="workspace-main">
+        {guest && (
+          <p className="guest-banner" role="note">
+            <b>MODO VISITANTE.</b> Suas escolhas ficam só neste navegador.{" "}
+            <Link to="/cadastro">Crie uma conta</Link> para guardar tudo, curtir jogos e montar a lista quero jogar.
+          </p>
+        )}
         {saveError && (
           <p className="form-error" role="alert" style={{ padding: "10px 20px" }}>
             {saveError}{" "}

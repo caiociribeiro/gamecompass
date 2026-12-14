@@ -24,7 +24,7 @@ export function GameDetail() {
       navigate(-1)
     }
   }
-  const { user } = useSession()
+  const { user, guest } = useSession()
   const { hardware, compareGame, recommendations, calculationKey, reactions, reactionsStale, reactToGame, recordView, setWishlist } = useCatalog()
   const cached = recommendations && [...recommendations.items, ...recommendations.pending, ...recommendations.excluded].find((item) => item.game.id === id)
   const [computed, setComputed] = useState<{ key: string; match: GameMatch } | null>(null)
@@ -46,10 +46,11 @@ export function GameDetail() {
   const viewed = useRef<string | null>(null)
   useEffect(() => {
     // Uma visualização por abertura da página, mesmo com a renderização dupla do modo de desenvolvimento.
-    if (!id || !user || viewed.current === id) return
+    // Visitante não tem histórico: nada é registrado, e os botões que pedem conta ficam escondidos.
+    if (!id || !user || guest || viewed.current === id) return
     viewed.current = id
     recordView(id).then((found) => { if (found) setWish({ id, saved: Boolean(found.wishlistedAt) }) })
-  }, [id, user?.id, recordView])
+  }, [id, user?.id, guest, recordView])
   const reaction = id && reactions[id] !== undefined ? reactions[id] : match?.reaction
   useEffect(() => {
     if (cached || !id || !user) return
@@ -135,7 +136,10 @@ export function GameDetail() {
             <small>de afinidade com o perfil informado</small>
           </div>
           {match.anchor && <p className="banner ok">Este é um dos seus jogos âncora.</p>}
-          {!match.anchor && (
+          {!match.anchor && guest && (
+            <p className="hint"><Link to="/cadastro">Crie uma conta</Link> para curtir este jogo ou guardá-lo na lista quero jogar.</p>
+          )}
+          {!match.anchor && !guest && (
             <>
               <ReactionButtons reaction={reaction} onReact={(next) => {
                 setReactionError(null)

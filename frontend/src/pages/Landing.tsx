@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { Logo } from "../components/Logo"
 import { useTitle } from "../components/PageHeader"
 import { useSession } from "../context/SessionContext"
@@ -76,7 +76,9 @@ const PHASES = ["PERFIL", "ÂNCORAS", "COMPUTADOR", "SUGESTÕES"]
 
 export function Landing() {
   useTitle("GameCompass")
-  const { user } = useSession()
+  const { user, guest, startGuest } = useSession()
+  const navigate = useNavigate()
+  const tryAsGuest = () => { startGuest(); navigate("/app") }
 
   return (
     <div className="public">
@@ -87,7 +89,7 @@ export function Landing() {
           <a href="#como">Como funciona</a>
           {user ? (
             <Link className="btn" to="/app">
-              Abrir o painel
+              {guest ? "Continuar como visitante" : "Abrir o painel"}
             </Link>
           ) : (
             <>
@@ -118,7 +120,17 @@ export function Landing() {
           <Link className="btn" to={user ? "/app" : "/cadastro"}>
             {user ? "Continuar" : "Começar o cadastro"}
           </Link>
+          {!user && (
+            <button type="button" className="btn ghost" onClick={tryAsGuest}>
+              Experimentar sem conta
+            </button>
+          )}
         </div>
+        {!user && (
+          <p className="hint guest-hint">
+            Sem conta, suas escolhas ficam só neste navegador. Curtir e a lista quero jogar pedem uma conta.
+          </p>
+        )}
       </section>
 
       <div className="lp-trail" aria-hidden="true">

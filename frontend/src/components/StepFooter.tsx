@@ -21,7 +21,7 @@ const LOADING: Record<StepId, string> = {
  * botão de avançar, que acende só quando a fase está completa. `pending` bloqueia o avanço com um aviso.
  */
 export function StepFooter({ id, pending }: { id: StepId; pending?: string }) {
-  const { user, saving, saveError } = useSession()
+  const { user, guest, saving, saveError } = useSession()
   const { games, hardware } = useCatalog()
   const navigate = useNavigate()
   const [clearing, setClearing] = useState(false)
@@ -51,7 +51,7 @@ export function StepFooter({ id, pending }: { id: StepId; pending?: string }) {
           ) : saving ? (
             <small className="save-state">Salvando…</small>
           ) : ready ? (
-            <small className="save-state">Salvo na sua conta.</small>
+            <small className="save-state">{guest ? "Salvo neste navegador." : "Salvo na sua conta."}</small>
           ) : null}
         </div>
         {ready ? (

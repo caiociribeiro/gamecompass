@@ -23,9 +23,10 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 }
 
 export function GuestOnly({ children }: { children: ReactNode }) {
-  const { user, status } = useSession()
+  const { user, guest, status } = useSession()
   const [params] = useSearchParams()
   if (status === "loading") return <Checking />
-  if (user) return <Navigate to={safeNext(params.get("next"))} replace />
+  // No modo visitante a pessoa ainda pode criar conta ou entrar.
+  if (user && !guest) return <Navigate to={safeNext(params.get("next"))} replace />
   return children
 }
