@@ -166,7 +166,7 @@ export function Hardware() {
                   </span>
                 </>
               )}
-              {gpu.status === "notebook" && <>“{gpu.renderer}” é de notebook, e o catálogo ainda não trata notebooks à parte. Escolha a mais próxima abaixo.</>}
+              {gpu.status === "notebook" && <>“{gpu.renderer}” é de notebook, e esse modelo ainda não está no catálogo. Escolha a mais próxima abaixo.</>}
               {gpu.status === "unknown" && <>o navegador informou “{gpu.renderer}”, mas esse modelo não está no catálogo. Escolha abaixo.</>}
               {gpu.status === "none" && <>o navegador não informou. Escolha abaixo.</>}
             </li>
