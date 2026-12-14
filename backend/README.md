@@ -94,7 +94,9 @@ Cada par conta-jogo tem uma relação `(:User)-[:INTERACTED {reaction, views, re
 Efeito nas recomendações:
 - **Não curtidos:** saem de todas as listas.
 - **Curtidos:** até 10 viram âncoras extras de afinidade, sem substituir as 3 do perfil.
-- **Sem reações:** o resultado é idêntico ao `rules_v1` puro.
+- **Aprendizado (`rules_v2`, `app/services/reaction_learning.py`):** com 3 reações ou mais, as 30 mais recentes dão a cada gênero e temática uma nota de -1 a +1: curtidas menos não curtidas com a faceta, descontado o que se esperaria por acaso pela frequência dela no catálogo, divididas pelo total de reações + 2. Sem o desconto, as facetas mais comuns (Ação está em dois terços dos jogos) subiam quase o catálogo inteiro. A afinidade de um jogo muda pela soma das notas das facetas dele vezes 15, com teto de ±15 pontos, antes do corte de 28%. Jogos já avaliados não são ajustados. O ajuste aparece em `learning` (base, deslocamento e facetas) e como motivo ("Subiu 9 pontos porque você curtiu jogos com Terror."); `calculation.engine_version` diz `rules_v2` quando ele foi aplicado.
+- **Sem reações (ou menos de 3):** o resultado é idêntico ao `rules_v1` puro.
+- **Casos de ouro da afinidade:** `data/evaluation/affinity_cases.json`, escritos antes do aprendizado; teste em `tests/test_affinity_cases.py`.
 
 ## Histórico de sugestões
 

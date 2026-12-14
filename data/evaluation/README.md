@@ -6,3 +6,4 @@
 - Teste: `backend/tests/test_gold_cases.py` (roda no CI, sem Neo4j nem Steam). Relatório: `python -m app.evaluate_gold` na pasta `backend`.
 
 **Como acrescentar um caso.** Escreva o veredito esperado e o motivo antes de rodar o motor, a partir do texto da Steam e de relações de desempenho que você consiga justificar. Só use pares de peças com diferença grande e documentada. Para um jogo novo, copie `pc_requirements` do snapshot (`appdetails.json`) para `games`. Se o motor divergir, descubra se o erro é do gabarito, da curadoria ou do motor antes de mexer em qualquer um.
+- `affinity_cases.json`: casos de ouro da afinidade com reações (`rules_v2`), com jogos fictícios. O esperado foi escrito antes de implementar o aprendizado; dois pares foram reescritos antes do código para caber no teto de 15 pontos decidido para o ajuste. Teste: `backend/tests/test_affinity_cases.py`.

@@ -1,0 +1,420 @@
+{
+  "description": "Casos de ouro da afinidade com reações (rules_v2). O esperado de cada caso foi escrito antes de implementar o aprendizado. Os jogos são fictícios e só têm o que a afinidade usa: gêneros, temáticas e estúdio. \"before\" é o cálculo sem nenhuma reação; \"after\" e \"shift\" são da rules_v2. \"shift\" é só o ajuste do aprendizado (sem contar as curtidas que já viram âncoras extras). Um par [a, b] quer dizer que a aparece antes de b na lista (afinidade maior; no empate, ordem do título). Os pares foram escolhidos dentro do teto de 15 pontos.",
+  "anchors": [
+    "ancora_rpg",
+    "ancora_estrategia",
+    "ancora_aventura"
+  ],
+  "games": {
+    "ancora_rpg": {
+      "genres": [
+        "RPG"
+      ],
+      "themes": [
+        "Fantasia"
+      ]
+    },
+    "ancora_estrategia": {
+      "genres": [
+        "Estratégia"
+      ],
+      "themes": [
+        "Gestão"
+      ]
+    },
+    "ancora_aventura": {
+      "genres": [
+        "Aventura"
+      ],
+      "themes": [
+        "Exploração"
+      ]
+    },
+    "terror_1": {
+      "genres": [
+        "Ação"
+      ],
+      "themes": [
+        "Terror"
+      ]
+    },
+    "terror_2": {
+      "genres": [
+        "Aventura"
+      ],
+      "themes": [
+        "Terror",
+        "Narrativa"
+      ]
+    },
+    "terror_3": {
+      "genres": [
+        "Indie"
+      ],
+      "themes": [
+        "Terror"
+      ]
+    },
+    "terror_4": {
+      "genres": [
+        "Ação"
+      ],
+      "themes": [
+        "Terror",
+        "Cooperativo"
+      ]
+    },
+    "terror_novo": {
+      "genres": [
+        "RPG"
+      ],
+      "themes": [
+        "Terror"
+      ]
+    },
+    "fantasia_novo": {
+      "genres": [
+        "RPG"
+      ],
+      "themes": [
+        "Fantasia"
+      ]
+    },
+    "corrida_1": {
+      "genres": [
+        "Corridas"
+      ],
+      "themes": [
+        "Competitivo"
+      ]
+    },
+    "corrida_2": {
+      "genres": [
+        "Corridas",
+        "Desporto"
+      ],
+      "themes": [
+        "Competitivo"
+      ]
+    },
+    "corrida_3": {
+      "genres": [
+        "Corridas"
+      ],
+      "themes": [
+        "Mundo aberto"
+      ]
+    },
+    "corrida_rpg": {
+      "genres": [
+        "Corridas",
+        "RPG"
+      ],
+      "themes": [
+        "Competitivo"
+      ]
+    },
+    "estrategia_novo": {
+      "genres": [
+        "Estratégia",
+        "RPG"
+      ],
+      "themes": [
+        "Gestão"
+      ]
+    },
+    "puzzle_1": {
+      "genres": [
+        "Puzzle"
+      ],
+      "themes": [
+        "Relaxante"
+      ]
+    },
+    "puzzle_2": {
+      "genres": [
+        "Puzzle",
+        "Casual"
+      ],
+      "themes": [
+        "Relaxante"
+      ]
+    },
+    "puzzle_3": {
+      "genres": [
+        "Puzzle"
+      ],
+      "themes": [
+        "Narrativa"
+      ]
+    },
+    "puzzle_novo": {
+      "genres": [
+        "Puzzle"
+      ],
+      "themes": [
+        "Relaxante",
+        "Exploração"
+      ]
+    },
+    "neutro": {
+      "genres": [
+        "Simulação"
+      ],
+      "themes": [
+        "Gestão"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "sem_reacoes",
+      "why": "Quem nunca reagiu vê exatamente o cálculo original.",
+      "profile": {
+        "genres": [
+          "RPG"
+        ],
+        "themes": [
+          "Fantasia"
+        ]
+      },
+      "liked": [],
+      "disliked": [],
+      "expect": {
+        "shift": {
+          "terror_novo": [
+            0,
+            0
+          ],
+          "corrida_rpg": [
+            0,
+            0
+          ],
+          "fantasia_novo": [
+            0,
+            0
+          ]
+        },
+        "engine": "rules_v1"
+      }
+    },
+    {
+      "id": "poucas_reacoes",
+      "why": "Duas reações ainda são pouco para concluir um gosto: nada muda.",
+      "profile": {
+        "genres": [
+          "RPG"
+        ],
+        "themes": [
+          "Fantasia"
+        ]
+      },
+      "liked": [
+        "terror_1",
+        "terror_2"
+      ],
+      "disliked": [],
+      "expect": {
+        "shift": {
+          "terror_novo": [
+            0,
+            0
+          ]
+        },
+        "engine": "rules_v1"
+      }
+    },
+    {
+      "id": "curtiu_terror",
+      "why": "Quem marcou RPG e Fantasia mas curtiu três jogos de Terror deve ver um RPG de Terror passar um jogo de Estratégia que antes estava na frente. O RPG de Fantasia, que bate exatamente com o perfil marcado, continua em primeiro.",
+      "profile": {
+        "genres": [
+          "RPG"
+        ],
+        "themes": [
+          "Fantasia"
+        ]
+      },
+      "liked": [
+        "terror_1",
+        "terror_2",
+        "terror_3"
+      ],
+      "disliked": [],
+      "expect": {
+        "before": [
+          [
+            "estrategia_novo",
+            "terror_novo"
+          ]
+        ],
+        "after": [
+          [
+            "terror_novo",
+            "estrategia_novo"
+          ],
+          [
+            "fantasia_novo",
+            "terror_novo"
+          ]
+        ],
+        "shift": {
+          "terror_novo": [
+            1,
+            15
+          ],
+          "neutro": [
+            0,
+            0
+          ]
+        },
+        "reason_mentions": {
+          "terror_novo": "Terror"
+        },
+        "engine": "rules_v2"
+      }
+    },
+    {
+      "id": "nao_curtiu_corrida",
+      "why": "Quem marcou RPG, Estratégia, Competitivo e Gestão, mas não curtiu três jogos de Corrida, deve ver o RPG de Corrida cair para trás de um RPG de Terror com a mesma afinidade e sair da lista (abaixo de 28%).",
+      "profile": {
+        "genres": [
+          "RPG",
+          "Estratégia"
+        ],
+        "themes": [
+          "Competitivo",
+          "Gestão"
+        ]
+      },
+      "liked": [],
+      "disliked": [
+        "corrida_1",
+        "corrida_2",
+        "corrida_3"
+      ],
+      "expect": {
+        "before": [
+          [
+            "corrida_rpg",
+            "terror_novo"
+          ]
+        ],
+        "after": [
+          [
+            "terror_novo",
+            "corrida_rpg"
+          ]
+        ],
+        "below_cut_after": [
+          "corrida_rpg"
+        ],
+        "shift": {
+          "corrida_rpg": [
+            -15,
+            -1
+          ],
+          "estrategia_novo": [
+            0,
+            0
+          ]
+        },
+        "reason_mentions": {
+          "corrida_rpg": "Corridas"
+        },
+        "engine": "rules_v2"
+      }
+    },
+    {
+      "id": "sinais_opostos",
+      "why": "Curtir dois e não curtir dois jogos de Terror não diz nada sobre Terror: o RPG de Terror quase não se mexe.",
+      "profile": {
+        "genres": [
+          "RPG"
+        ],
+        "themes": [
+          "Fantasia"
+        ]
+      },
+      "liked": [
+        "terror_1",
+        "terror_2"
+      ],
+      "disliked": [
+        "terror_3",
+        "terror_4"
+      ],
+      "expect": {
+        "shift": {
+          "terror_novo": [
+            -3,
+            3
+          ]
+        },
+        "engine": "rules_v2"
+      }
+    },
+    {
+      "id": "teto",
+      "why": "Mesmo com muitas curtidas iguais, o ajuste não passa de 15 pontos.",
+      "profile": {
+        "genres": [
+          "RPG"
+        ],
+        "themes": [
+          "Fantasia"
+        ]
+      },
+      "liked": [
+        "puzzle_1",
+        "puzzle_2",
+        "puzzle_3",
+        "terror_1",
+        "terror_2",
+        "terror_3",
+        "terror_4"
+      ],
+      "disliked": [],
+      "expect": {
+        "shift": {
+          "puzzle_novo": [
+            1,
+            15
+          ],
+          "terror_novo": [
+            1,
+            15
+          ]
+        },
+        "engine": "rules_v2"
+      }
+    },
+    {
+      "id": "jogo_ja_avaliado",
+      "why": "Um jogo em que a pessoa já reagiu não é ajustado pelo próprio gosto aprendido com ele.",
+      "profile": {
+        "genres": [
+          "RPG"
+        ],
+        "themes": [
+          "Fantasia"
+        ]
+      },
+      "liked": [
+        "terror_1",
+        "terror_2",
+        "terror_3"
+      ],
+      "disliked": [],
+      "expect": {
+        "shift": {
+          "terror_1": [
+            0,
+            0
+          ]
+        },
+        "engine": "rules_v2"
+      }
+    }
+  ]
+}

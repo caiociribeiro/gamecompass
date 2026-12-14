@@ -13,6 +13,7 @@ from .services.hardware import read_hardware, matching_context, MANUAL_SCORE_VER
 from .services.recommendation_engine import ENGINE_VERSION, MIN_AFFINITY, build_recommendations, describe_match
 from .services.below_cut import below_cut
 from .services.suggestion_history import snapshot
+from .services.reaction_learning import ENGINE_VERSION as LEARNING_ENGINE, MAX_REACTIONS, learn
 from .services.upgrade_advisor import upgrade_options
 
 router = APIRouter(prefix='/api', tags=['Recomendações'])
@@ -44,8 +45,8 @@ def selected_anchors(request, profile, context):
     return result['items'], result['issues']
 
 
-def calculation_metadata(context):
-    return {'engine_version': ENGINE_VERSION, 'minimum_affinity': MIN_AFFINITY,
+def calculation_metadata(context, engine=ENGINE_VERSION):
+    return {'engine_version': engine, 'minimum_affinity': MIN_AFFINITY,
         'score_version': MANUAL_SCORE_VERSION,
         'hardware_sha256': context['hardware_sha256'] if context else None,
         'curation_sha256': context['curation_sha256'] if context else None}
@@ -55,27 +56,40 @@ MAX_LIKED_ANCHORS = 10
 
 
 def interaction_context(request, profile, context):
-    """Aplica as reações da conta da sessão (se houver): curtidas reforçam a afinidade e não curtidas saem da lista.
+    """Aplica as reações da conta da sessão (se houver).
 
+    rules_v1: curtidas (até MAX_LIKED_ANCHORS) viram âncoras extras e não curtidos saem da lista.
+    rules_v2: com reações suficientes, as MAX_REACTIONS mais recentes ensinam quais gêneros e temáticas sobem ou descem.
     Sem sessão o resultado é o do rules_v1 puro. As reações nunca vêm do corpo da requisição.
     """
     user = optional_user(request)
     reactions = database(lambda: store_of(request).list_interactions(user['id'])) if user else []
     reacted = {item['gameId']: item['reaction'] for item in reactions if item['reaction']}
-    liked = [item['gameId'] for item in reactions if item['reaction'] == 'liked'][:MAX_LIKED_ANCHORS]
     disliked = [item['gameId'] for item in reactions if item['reaction'] == 'disliked']
-    liked = [appid for appid in liked if appid not in profile.anchorIds]
+    recent = [item for item in reactions if item['reaction']][:MAX_REACTIONS]
+    # As âncoras extras seguem a regra do rules_v1 (as curtidas mais recentes), mesmo além das MAX_REACTIONS.
+    liked_ids = [item['gameId'] for item in reactions if item['reaction'] == 'liked'
+                 and item['gameId'] not in profile.anchorIds][:MAX_LIKED_ANCHORS]
+    wanted = list(dict.fromkeys([*liked_ids, *(item['gameId'] for item in recent)]))
     games, issues = [], []
-    if liked:
+    if wanted:
         try:
-            found = game_collection(request, liked, context=context)
+            found = game_collection(request, wanted, context=context)
             games, issues = found['items'], found['issues']
         except HTTPException:
-            issues = [{'appid': '', 'message': 'Não foi possível carregar os jogos curtidos; a afinidade usou só as âncoras.'}]
-    liked = [game['id'] for game in games]
-    return {'user': {**profile.model_dump(), 'likedIds': liked, 'dislikedIds': disliked}, 'games': games,
+            issues = [{'appid': '', 'message': 'Não foi possível carregar os jogos avaliados; a afinidade usou só as âncoras.'}]
+    by_id = {game['id']: game for game in games}
+    liked_games = [by_id[item['gameId']] for item in recent if item['reaction'] == 'liked' and item['gameId'] in by_id]
+    disliked_games = [by_id[item['gameId']] for item in recent if item['reaction'] == 'disliked' and item['gameId'] in by_id]
+    liked = [appid for appid in liked_ids if appid in by_id]
+    learning = learn(liked_games, disliked_games)
+    extras = [by_id[appid] for appid in liked]
+    return {'user': {**profile.model_dump(), 'likedIds': liked, 'dislikedIds': disliked,
+                     **({'learning': learning} if learning else {})},
+            'games': extras, 'engine': LEARNING_ENGINE if learning else ENGINE_VERSION,
             'issues': issues, 'reacted': reacted, 'account': user,
-            'summary': {'authenticated': user is not None, 'likedAnchors': liked, 'hidden': disliked}}
+            'summary': {'authenticated': user is not None, 'likedAnchors': liked, 'hidden': disliked,
+                        **({'learning': {'reactions': learning['reactions']}} if learning else {})}}
 
 
 def with_reactions(matches, reacted):
@@ -98,21 +112,21 @@ def recommendations(profile: RecommendationInput, request: Request):
     # Também fora do rules_v1: os candidatos que não chegaram ao corte de afinidade, com o motivo.
     below = below_cut(reactions['user'], list(by_id.values()), hardware)
     result = {group: with_reactions(matches, reactions['reacted']) for group, matches in result.items()}
-    history_issues = record_history(request, reactions['account'], profile, result)
+    history_issues = record_history(request, reactions['account'], profile, result, reactions['engine'])
     return {**result, 'upgrades': upgrades, 'below': below, 'anchors': anchors,
         'issues': [*issues, *candidates['issues'], *reactions['issues'], *history_issues],
-        'source': candidates.get('source', 'steam'), 'calculation': calculation_metadata(context),
+        'source': candidates.get('source', 'steam'), 'calculation': calculation_metadata(context, reactions['engine']),
         'interactions': reactions['summary']}
 
 
-def record_history(request, account, profile, result):
+def record_history(request, account, profile, result, engine):
     """Com conta, guarda um retrato do resultado no histórico. Uma falha aqui não derruba as sugestões."""
     if not account:
         return []
     now = int(time.time())
     try:
         store_of(request).record_suggestions(
-            user_id=account['id'], run=snapshot(profile.model_dump(), result, ENGINE_VERSION, now), now=now)
+            user_id=account['id'], run=snapshot(profile.model_dump(), result, engine, now), now=now)
     except (DriverError, Neo4jError, OSError):
         return [{'appid': '', 'message': 'As sugestões não foram guardadas no histórico desta vez.'}]
     return []
@@ -127,5 +141,5 @@ def comparison(appid: SteamID, profile: ComparisonInput, request: Request):
     games = list({item['id']: item for item in [*reactions['games'], *anchors, game]}.values())
     match = describe_match(reactions['user'], game, games, hardware)
     return {'match': with_reactions([match], reactions['reacted'])[0],
-            'issues': [*issues, *reactions['issues']], 'calculation': calculation_metadata(context),
+            'issues': [*issues, *reactions['issues']], 'calculation': calculation_metadata(context, reactions['engine']),
             'interactions': reactions['summary']}

@@ -201,7 +201,8 @@ export function Account() {
         <h2>Histórico de jogos</h2>
         <p>
           Guardamos só o código do jogo, se você curtiu ou não, quantas vezes abriu a página dele e as datas. Jogos que
-          você não curtiu deixam de ser recomendados; os curtidos reforçam a afinidade das próximas sugestões.
+          você não curtiu deixam de ser recomendados; os curtidos reforçam a afinidade das próximas sugestões. A partir de três
+          reações, os gêneros e as temáticas dos jogos avaliados também sobem ou descem a afinidade de jogos parecidos.
         </p>
         {history === null && !historyNote && <p className="hint" role="status">Carregando o histórico…</p>}
         {history !== null && (
