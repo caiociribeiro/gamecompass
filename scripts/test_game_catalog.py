@@ -3,6 +3,7 @@
 from copy import deepcopy
 import hashlib
 import json
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -34,6 +35,30 @@ class GameCatalogTests(unittest.TestCase):
             selected["games"][0].update(editorial_genres=genres, genre_curation_notes=note)
             self.selection.write_text(json.dumps(selected), encoding="utf-8")
             with self.assertRaises(ValueError): read_selection(self.selection)
+
+    def test_price_and_development_labels_from_steam_are_not_genres(self):
+        self.raw_data["genres"] = [{"description": "RPG"}, {"description": "Grátis para Jogar"},
+                                   {"description": "Acesso Antecipado"}, {"description": "Multijogador Massivo Online (MMO)"}]
+        self.save()
+        game = self.build()["games"][0]
+        self.assertEqual(game["genres"], ["Multijogador Massivo Online (MMO)", "RPG"])
+        self.assertEqual(game["genre_source"]["steam"], game["genres"])
+        tampered = deepcopy(self.build())
+        tampered["games"][0]["genres"].append("Grátis para Jogar")
+        tampered["games"][0]["genre_source"]["steam"].append("Grátis para Jogar")
+        with self.assertRaisesRegex(ValueError, "gênero"):
+            prepare_payload(tampered)
+
+    def test_versioned_catalog_only_has_genres_the_interface_offers(self):
+        catalog = json.loads((ROOT / "data/catalog/games_manual_v1.json").read_text(encoding="utf-8-sig"))
+        genres = {name for game in catalog["games"] for name in game["genres"]}
+        self.assertFalse(genres & {"Grátis para Jogar", "Acesso Antecipado"})
+        interface = ROOT / "frontend/src/data/preferences.ts"
+        if not interface.exists():
+            self.skipTest("Sem frontend/ aqui (ex.: contêiner com só scripts/ e data/ montados).")
+        text = interface.read_text(encoding="utf-8")
+        offered = set(re.findall(r'"([^"]+)"', text.split("export const THEMES")[0]))
+        self.assertEqual(genres, offered, "todo gênero do catálogo precisa ser uma opção da Fase 1, e vice-versa")
 
     def test_processed_genres_cannot_disagree_with_their_sources(self):
         data = self.build()

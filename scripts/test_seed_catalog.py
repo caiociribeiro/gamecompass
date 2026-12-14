@@ -7,6 +7,17 @@ import seed_catalog
 
 DATA = json.loads(seed_catalog.GAMES.read_text(encoding="utf-8-sig"))
 IDS = [game["id"] for game in DATA["games"]]
+GAME_JSON = {game["id"]: json.dumps(game, ensure_ascii=False) for game in DATA["games"]}
+
+
+def stored(hashes=None, change=None):
+    """Linhas como o Neo4j devolveria; `change` altera o JSON guardado de um jogo."""
+    rows = [{"id": game_id, "hashes": hashes or HASHES, "game_json": GAME_JSON[game_id]} for game_id in IDS]
+    if change:
+        game = json.loads(rows[0]["game_json"])
+        change(game)
+        rows[0]["game_json"] = json.dumps(game, ensure_ascii=False)
+    return rows
 HASHES = [DATA.get(key) for key in seed_catalog.HASHES]
 
 
@@ -92,7 +103,7 @@ class SeedCatalogTests(unittest.TestCase):
         self.assertIn("data/evaluation/** -text", rules)
 
     def test_up_to_date_database_is_left_alone(self):
-        database = FakeDatabase([{"id": game_id, "hashes": HASHES} for game_id in IDS], complete_parts())
+        database = FakeDatabase(stored(), complete_parts())
         code, report, hardware, games = run(database)
         self.assertEqual(code, 0)
         self.assertEqual(report["action"], "catálogo já estava em dia")
@@ -109,16 +120,25 @@ class SeedCatalogTests(unittest.TestCase):
         games.assert_called_once_with(["--input", str(seed_catalog.GAMES)])
 
     def test_changed_hash_or_score_reloads(self):
-        old = [{"id": game_id, "hashes": ["antigo", *HASHES[1:]]} for game_id in IDS]
+        old = stored(hashes=["antigo", *HASHES[1:]])
         self.assertEqual(run(FakeDatabase(old, complete_parts()))[1]["action"], "catálogo carregado")
         parts = complete_parts()
         parts[0] = {**parts[0], "score": -1}
-        current = [{"id": game_id, "hashes": HASHES} for game_id in IDS]
-        self.assertEqual(run(FakeDatabase(current, parts))[1]["action"], "catálogo carregado")
+        self.assertEqual(run(FakeDatabase(stored(), parts))[1]["action"], "catálogo carregado")
+
+    def test_change_only_in_processing_reloads_even_with_the_same_input_hashes(self):
+        # Ex.: o código passou a tirar "Grátis para Jogar" dos gêneros; seleção e curadoria não mudaram.
+        changed = stored(change=lambda game: game["genres"].append("Grátis para Jogar"))
+        self.assertEqual(run(FakeDatabase(changed, complete_parts()))[1]["action"], "catálogo carregado")
+        broken = stored()
+        broken[0]["game_json"] = "{não é json"
+        self.assertEqual(run(FakeDatabase(broken, complete_parts()))[1]["action"], "catálogo carregado")
+        missing = stored()
+        del missing[0]["game_json"]
+        self.assertEqual(run(FakeDatabase(missing, complete_parts()))[1]["action"], "catálogo carregado")
 
     def test_games_out_of_the_selection_leave_unless_someone_interacted(self):
-        database = FakeDatabase([{"id": game_id, "hashes": HASHES} for game_id in IDS], complete_parts(),
-                                stale=4, interacted_stale=1)
+        database = FakeDatabase(stored(), complete_parts(), stale=4, interacted_stale=1)
         code, report, _, _ = run(database)
         self.assertEqual(code, 0)
         self.assertEqual((report["removed_stale_games"], report["kept_stale_games_with_interactions"]), (3, 1))

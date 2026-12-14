@@ -17,6 +17,10 @@ from .hardware import requirements_block, clean_html
 from extract_steam_requirements import separate_legacy_levels
 
 
+# Os mesmos rótulos que o catálogo tira dos gêneros (scripts/game_catalog.py): preço e estado de desenvolvimento.
+NOT_GENRES = {"Grátis para Jogar", "Acesso Antecipado", "Free to Play", "Early Access"}
+
+
 class SteamError(Exception):
     def __init__(self, message: str, status_code: int = 502):
         super().__init__(message)
@@ -231,7 +235,8 @@ def normalize_game(snapshot: Snapshot, context: dict | None) -> dict:
     def descriptions(field):
         rows = data.get(field)
         return sorted({r["description"].strip() for r in rows
-            if isinstance(r, dict) and isinstance(r.get("description"), str) and r["description"].strip()}) if isinstance(rows, list) else []
+            if isinstance(r, dict) and isinstance(r.get("description"), str) and r["description"].strip()
+            and r["description"].strip() not in NOT_GENRES}) if isinstance(rows, list) else []
 
     date = data.get("release_date") or {}
     year = re.search(r"\b(?:19|20)[0-9]{2}\b", str(date.get("date", ""))) if isinstance(date, dict) else None

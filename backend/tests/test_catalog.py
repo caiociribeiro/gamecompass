@@ -671,6 +671,13 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNone(block["requirements"]["cpu_score"])
         self.assertTrue(any("texto mudou" in issue for issue in block["issues"]))
 
+    def test_steam_price_and_development_labels_are_not_genres_outside_the_catalog_either(self):
+        data = fixture_data("10")
+        data["genres"] = [{"description": "RPG"}, {"description": "Grátis para Jogar"}, {"description": "Early Access"}]
+        game = normalize_game(Snapshot(data, {"source_url": "https://example.org/fixture"}), None)
+        self.assertEqual(game["genres"], ["RPG"])
+        self.assertEqual(game["genre_source"]["steam"], ["RPG"])
+
     def test_graph_refresh_reapplies_curation_from_original_text_with_current_scores(self):
         data = self.manual_reference_fixture()
         game = normalize_game(Snapshot(data, {"source_url": "https://example.org/fixture"}),
