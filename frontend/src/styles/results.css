@@ -267,3 +267,8 @@ details.below-cut > p.hint { margin-top: 0; }
 .run-diff .run-out { color: var(--muted); }
 .run-games { list-style: none; padding: 0; margin: 6px 0 0; }
 .run-games li { padding: 2px 0; }
+
+/* sugestões de menor afinidade, recolhidas */
+.tier-hint { margin-top: 0; }
+.weak-tier > .hint { margin: 10px 0 14px; }
+.weak-tier > summary { cursor: pointer; }
