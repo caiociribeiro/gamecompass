@@ -108,6 +108,14 @@ docker compose down
 
 O `down` encerra os serviços e preserva os volumes. **Não use `docker compose down -v`**: o `-v` apaga o volume do Neo4j, com contas, catálogo e interações.
 
+### Preços de várias lojas
+
+O serviço `prices` consulta Steam, Epic Games, GOG, Nuuvem e Battle.net a cada 12 horas, pela API do [IsThereAnyDeal](https://isthereanydeal.com/). É opcional: crie uma chave em https://isthereanydeal.com/apps/my/, coloque em `ITAD_API_KEY` no `.env` e rode `docker compose up -d`. Sem a chave, o site mostra só o preço da Steam que veio no catálogo. Para atualizar na hora:
+
+```bash
+docker compose run --rm data python scripts/update_prices.py --force
+```
+
 ### Backup das contas
 
 O catálogo volta sozinho a partir dos arquivos versionados; as contas não. Para guardar contas, perfis, reações e a lista quero jogar:

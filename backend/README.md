@@ -107,6 +107,15 @@ Cada `POST /api/recommendations` feito com sessão guarda um retrato em `(:User)
 | `GET /api/me/suggestions` | Retratos, do mais recente ao mais antigo, com os nomes dos jogos que ainda estão no catálogo |
 | `DELETE /api/me/suggestions` | Apaga o histórico de sugestões e diz quantos retratos removeu |
 
+## Preços em várias lojas
+
+`scripts/update_prices.py` grava `(:Game)-[:SOLD_AT {price, regular, cut, url, expires_at, checked_at}]->(:Store)` com dados do IsThereAnyDeal. O jogo é achado pelo código da Steam, nunca pelo nome. Oferta vencida ou consultada há mais de 3 dias não é devolvida. O preço é só informação: não entra na afinidade nem no corte.
+
+| Rota | Função |
+|---|---|
+| `GET /api/prices` | Menor preço atual de cada jogo, para os cards e os filtros |
+| `GET /api/games/{appid}/prices` | Todas as lojas de um jogo, da mais barata à mais cara, com o menor preço já visto |
+
 ## Leitura do catálogo
 
 | Rota | Resposta |

@@ -2,6 +2,7 @@
 
 import json
 import re
+import time
 from fastapi import APIRouter, HTTPException, Query, Request
 from neo4j.exceptions import DriverError, Neo4jError
 
@@ -10,6 +11,7 @@ from .core.config import settings
 from .services.hardware import ROOT, read_hardware, matching_context
 from .services.steam import SteamError, game_preview, normalize_game, steam_image
 from .services.game_graph import read_graph_games, refresh_requirements, search_graph_titles, similar_games
+from .services.prices import SOURCE as PRICE_SOURCE, best_offers, read_prices
 
 router = APIRouter(prefix="/api", tags=["Catálogo"])
 _UNSET = object()
@@ -164,6 +166,28 @@ def discover_collection(request, anchors, genre_names, tag_names, *, context=_UN
         return result
     except SteamError as exc:
         raise HTTPException(exc.status_code, str(exc)) from exc
+
+
+def prices_from_graph(request, ids=()):
+    try:
+        return read_prices(request.app.state.neo4j_driver, settings.neo4j_database, int(time.time()), ids)
+    except (DriverError, Neo4jError, OSError) as exc:
+        raise HTTPException(503, "Não foi possível consultar os preços.") from exc
+
+
+@router.get("/prices")
+def prices(request: Request):
+    """Menor preço atual de cada jogo do catálogo, entre as lojas consultadas. Vazio quando não há consulta recente."""
+    return {"items": best_offers(prices_from_graph(request)), "source": PRICE_SOURCE}
+
+
+@router.get("/games/{appid}/prices")
+def game_prices(appid: str, request: Request):
+    """Todas as ofertas válidas de um jogo, da mais barata à mais cara."""
+    if not re.fullmatch(r"[1-9][0-9]{0,9}", appid):
+        raise HTTPException(422, "Identificador de jogo inválido.")
+    found = prices_from_graph(request, [appid]).get(appid)
+    return {**(found or {"offers": [], "lowest_ever": None, "checked_at": None}), "source": PRICE_SOURCE}
 
 
 @router.get("/games/{appid}/similar")

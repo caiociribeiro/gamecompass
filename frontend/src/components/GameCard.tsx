@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react"
 import { Link, useLocation } from "react-router-dom"
+import { formatPrice, type BestOffer } from "../lib/prices"
 import type { Game } from "../types"
 
 function hue(id: string) {
@@ -47,6 +48,7 @@ export function GameCard({
   chips,
   actions,
   badge,
+  offer,
   leaving = false,
 }: {
   game: Game
@@ -57,6 +59,8 @@ export function GameCard({
   chips?: string[]
   actions?: ReactNode
   badge?: { label: string; tone?: "ok" | "min" | "pending" }
+  /** Menor preço atual entre as lojas consultadas. */
+  offer?: BestOffer
   /** O jogo foi marcado como não curtido e está caindo da lista. */
   leaving?: boolean
 }) {
@@ -75,6 +79,12 @@ export function GameCard({
           </div>
         )}
         {note && <p className={badge?.tone ? `note ${badge.tone}` : "note"}>{note}</p>}
+        {offer && (
+          <p className="card-price">
+            <strong>{formatPrice(offer.price)}</strong> {offer.price > 0 ? "na" : "·"} {offer.store}
+            {offer.cut > 0 && <b className="cut">−{offer.cut}%</b>}
+          </p>
+        )}
         {chips && chips.length > 0 && (
           <ul className="why-chips" aria-label="Por que combina com você">
             {chips.map((chip) => <li key={chip}>{chip}</li>)}

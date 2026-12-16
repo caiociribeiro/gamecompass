@@ -95,11 +95,13 @@ jobs:
         run: |
           python scripts/seed_catalog.py | tee seed.json
           grep -q '"action": "catálogo já estava em dia"' seed.json
-      - name: Contas, sessões e limitador no Neo4j real
+      - name: Contas, sessões, limitador e preços no Neo4j real
         working-directory: backend
         env:
           GAMECOMPASS_TEST_NEO4J: "1"
-        run: python -m unittest discover -s tests -p "test_users_neo4j.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_users_neo4j.py" -v
+          python -m unittest discover -s tests -p "test_prices.py" -v
       - name: Subir a API
         working-directory: backend
         run: |
