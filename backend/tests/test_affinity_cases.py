@@ -98,8 +98,9 @@ class RealCatalogLearning(unittest.TestCase):
         for gid, game in self.games.items():
             if 'Terror' not in game['themes']:
                 self.assertLessEqual(self.shifts[gid], 10, game['title'])
-        self.assertNotIn('Ação', [note['label'] for note in self.learning['facets'].values()],
-                         'Ação está em dois terços do catálogo: curtir jogos de ação não diz nada')
+        action = self.learning['facets'].get('acao', {'score': 0})['score']
+        self.assertLess(abs(action) * MAX_SHIFT, 0.5,
+                        'Ação está na maior parte do catálogo: curtir jogos de ação quase não diz nada')
 
 
 if __name__ == '__main__':

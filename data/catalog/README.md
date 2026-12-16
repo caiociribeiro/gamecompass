@@ -37,7 +37,7 @@ condições de notebooks podem alterar bastante o resultado. Apple Silicon e
 outras CPUs ARM continuam exigindo critérios próprios. Os textos dessas
 plataformas permanecem nos snapshots da Steam.
 
-As 327 peças têm faixas aproximadas do TCC1. Os grupos iniciais foram preservados:
+As peças têm faixas aproximadas do TCC1. Os grupos iniciais foram preservados:
 
 | Tipo | Classe | Modelos |
 | --- | ---: | --- |

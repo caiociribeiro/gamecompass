@@ -7458,5 +7458,705 @@
     "component_type": "GPU",
     "alias": "AMD R9 390 8GB Memory 8 GB RAM",
     "canonical_name": "AMD Radeon R9 390 8GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "INTEL i3-4330",
+    "canonical_name": "Intel Core i3-4330"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Athlon 64 X2 Dual Core 6000+ (2 * 3000)",
+    "canonical_name": "AMD Athlon 64 X2 6000+"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "GeForce GTX 460 (1024 MB)",
+    "canonical_name": "NVIDIA GeForce GTX 460"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon HD 7770 (1024 MB)",
+    "canonical_name": "AMD Radeon HD 7770 1GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce RTX 2070",
+    "canonical_name": "NVIDIA GeForce RTX 2070 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon 6870",
+    "canonical_name": "AMD Radeon HD 6870 1GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "GTX 960 4GB VRAM",
+    "canonical_name": "NVIDIA GeForce GTX 960 4GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD R9 280 3GB VRAM",
+    "canonical_name": "AMD Radeon R9 280 3GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia 8800 GT 512MB",
+    "canonical_name": "NVIDIA GeForce 8800 GT 512MB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GTS 450 1GB",
+    "canonical_name": "NVIDIA GeForce GTS 450"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GeForce GTX760",
+    "canonical_name": "NVIDIA GeForce GTX 760 2GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon 7950",
+    "canonical_name": "AMD Radeon HD 7950 3GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce 9600 GT, 512 MB",
+    "canonical_name": "NVIDIA GeForce 9600 GT 512MB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon HD 6570, 1 GB",
+    "canonical_name": "AMD Radeon HD 6570 1GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GeForce GTX 660 2GB",
+    "canonical_name": "NVIDIA GeForce GTX 660"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Geforce GTX 750",
+    "canonical_name": "NVIDIA GeForce GTX 750 1GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Geforce GTX 780",
+    "canonical_name": "NVIDIA GeForce GTX 780 3GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GeForce GTX 570, 1 GB",
+    "canonical_name": "NVIDIA GeForce GTX 570 1.25GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon HD 7850, 2 GB",
+    "canonical_name": "AMD Radeon HD 7850 2GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GeForce GTX 760, 2 GB",
+    "canonical_name": "NVIDIA GeForce GTX 760 2GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i5 4690K",
+    "canonical_name": "Intel Core i5-4690K"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVidia GeForce 1080 GTX",
+    "canonical_name": "NVIDIA GeForce GTX 1080 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GTX 1060 6GB or equivalent, integrated graphics not supported",
+    "canonical_name": "NVIDIA GeForce GTX 1060 6GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GTX 1660TI or equivalent, integrated graphics not supported",
+    "canonical_name": "NVIDIA GeForce GTX 1660 Ti 6GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 960, 4 GB",
+    "canonical_name": "NVIDIA GeForce GTX 960 4GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 590, 8 GB",
+    "canonical_name": "AMD Radeon RX 590 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "GeForce GTX 260",
+    "canonical_name": "NVIDIA GeForce GTX 260 896MB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon HD 4850",
+    "canonical_name": "ATI Radeon HD 4850 512MB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon HD 5770",
+    "canonical_name": "AMD Radeon HD 5770 1GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 1070, 8 GB",
+    "canonical_name": "NVIDIA GeForce GTX 1070 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD R7 370",
+    "canonical_name": "AMD Radeon R7 370 2GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel® Core™ i3-530 (dual-core)",
+    "canonical_name": "Intel Core i3-530"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD® Phenom™ II X4 965 (quad-core)",
+    "canonical_name": "AMD Phenom II X4 965"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel® Core™ i5-2500K (quad-core)",
+    "canonical_name": "Intel Core i5-2500K"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD® FX-Series™ FX-8320 (quad-core)",
+    "canonical_name": "AMD FX-8320"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA® GeForce® GTX 970 (4 GB)",
+    "canonical_name": "NVIDIA GeForce GTX 970"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD R9 280X",
+    "canonical_name": "AMD Radeon R9 280X 3GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD RX 6500 XT",
+    "canonical_name": "AMD Radeon RX 6500 XT 4GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA RTX 3060 Ti",
+    "canonical_name": "NVIDIA GeForce RTX 3060 Ti 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD RX 6700 XT",
+    "canonical_name": "AMD Radeon RX 6700 XT 12GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Core i5-8600",
+    "canonical_name": "Intel Core i5-8600"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "GTX 1050 Ti",
+    "canonical_name": "NVIDIA GeForce GTX 1050 Ti 4GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon RX5700 (8GB)",
+    "canonical_name": "AMD Radeon RX 5700 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon™ HD 7770",
+    "canonical_name": "AMD Radeon HD 7770 1GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon™ R9 380X",
+    "canonical_name": "AMD Radeon R9 380X 4GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen5 1400",
+    "canonical_name": "AMD Ryzen 5 1400"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen7 2700X",
+    "canonical_name": "AMD Ryzen 7 2700X"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 5700XT 8GB",
+    "canonical_name": "AMD Radeon RX 5700 XT"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 1660 Ti, 6 GB",
+    "canonical_name": "NVIDIA GeForce GTX 1660 Ti 6GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 5600 XT, 6 GB",
+    "canonical_name": "AMD Radeon RX 5600 XT 6GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel i3 2120 @ 3.3GHz",
+    "canonical_name": "Intel Core i3-2120"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Phenom II X4 965 @ 3.40GHz",
+    "canonical_name": "AMD Phenom II X4 965"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel i5 3570K",
+    "canonical_name": "Intel Core i5-3570K"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GTX 750 Ti",
+    "canonical_name": "NVIDIA GeForce GTX 750 Ti 2GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon R7 265",
+    "canonical_name": "AMD Radeon R7 265 2GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GeForce GTX 970 (4GB)",
+    "canonical_name": "NVIDIA GeForce GTX 970"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel i7-9700K (3.70GHz)",
+    "canonical_name": "Intel Core i7-9700K"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen 5 3600 (4.2GHz)",
+    "canonical_name": "AMD Ryzen 5 3600"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce RTX 3070",
+    "canonical_name": "NVIDIA GeForce RTX 3070 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "RTX 2070",
+    "canonical_name": "NVIDIA GeForce RTX 2070 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 970, 4 GB",
+    "canonical_name": "NVIDIA GeForce GTX 970"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 480, 4 GB",
+    "canonical_name": "AMD Radeon RX 480 4GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD HD 7950",
+    "canonical_name": "AMD Radeon HD 7950 3GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon RX 5600 XT",
+    "canonical_name": "AMD Radeon RX 5600 XT 6GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Core i5 6600k",
+    "canonical_name": "Intel Core i5-6600K"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GTX 970 4GB",
+    "canonical_name": "NVIDIA GeForce GTX 970"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel® Core™i5-8400",
+    "canonical_name": "Intel Core i5-8400"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel® Core™i7-9700",
+    "canonical_name": "Intel Core i7-9700"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia Geforce GTX 1660 Super",
+    "canonical_name": "NVIDIA GeForce GTX 1660 SUPER 6GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 6600",
+    "canonical_name": "AMD Radeon RX 6600 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "GeForce GTX 1660 Super",
+    "canonical_name": "NVIDIA GeForce GTX 1660 SUPER 6GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA Geforce GTX1660",
+    "canonical_name": "NVIDIA GeForce GTX 1660 6GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA® GeForce® GTX 650 Ti",
+    "canonical_name": "NVIDIA GeForce GTX 650 Ti 2GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "ATI Radeon™ HD 7850",
+    "canonical_name": "AMD Radeon HD 7850 2GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce 8800GT",
+    "canonical_name": "NVIDIA GeForce 8800 GT 512MB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce 1080Ti",
+    "canonical_name": "NVIDIA GeForce GTX 1080 Ti"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel corei5-8500",
+    "canonical_name": "Intel Core i5-8500"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "GeForce RTX 2060 Super 8GB",
+    "canonical_name": "NVIDIA GeForce RTX 2060 SUPER"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel® Core™ i5-4460, 2.70GHz",
+    "canonical_name": "Intel Core i5-4460"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA® GeForce® GTX 1070 Ti",
+    "canonical_name": "NVIDIA GeForce GTX 1070 Ti 8GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD® FX 8120",
+    "canonical_name": "AMD FX-8120"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia® GeForce™ GTX 560 Ti",
+    "canonical_name": "NVIDIA GeForce GTX 560 Ti 1GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel® Core™ i5-4670 (quad-core)",
+    "canonical_name": "Intel Core i5-4670"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD® FX-Series™ FX-4350 (quad-core)",
+    "canonical_name": "AMD FX-4350"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD® Radeon™ RX-460 (4 GB)",
+    "canonical_name": "AMD Radeon RX 460"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "i3-530 2.93GHZ 2 Core",
+    "canonical_name": "Intel Core i3-530"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GeForce 970 GPU",
+    "canonical_name": "NVIDIA GeForce GTX 970"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 570 GPU with 4GB of VRAM",
+    "canonical_name": "AMD Radeon RX 570 4GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia® GeForce™ GTX 970 (4 GB)",
+    "canonical_name": "NVIDIA GeForce GTX 970"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel i7-4770",
+    "canonical_name": "Intel Core i7-4770"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon HD 5770, 1024 MB, Shader Model 3.0",
+    "canonical_name": "AMD Radeon HD 5770 1GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon HD 7950 or better, Shader Model 3.0",
+    "canonical_name": "AMD Radeon HD 7950 3GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GeForce GTX 780",
+    "canonical_name": "NVIDIA GeForce GTX 780 3GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD HD 7950 with 3GB VRAM minimum (Support of Vulkan 1.1 required)",
+    "canonical_name": "AMD Radeon HD 7950 3GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen 3 1300 X @ 3.4 GHz",
+    "canonical_name": "AMD Ryzen 3 1300X"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 970 - 4GB",
+    "canonical_name": "NVIDIA GeForce GTX 970"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon RX 470 - 4GB",
+    "canonical_name": "AMD Radeon RX 470 4GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce RTX 3070 - 8GB",
+    "canonical_name": "NVIDIA GeForce RTX 3070 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon 6700 XT - 12GB",
+    "canonical_name": "AMD Radeon RX 6700 XT 12GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 970 (4 GB)",
+    "canonical_name": "NVIDIA GeForce GTX 970"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 5700 XT (8 GB)",
+    "canonical_name": "AMD Radeon RX 5700 XT"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "GTX 770 with 2GB VRAM",
+    "canonical_name": "NVIDIA GeForce GTX 770 2GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i3-2120 (3.3 GHz)",
+    "canonical_name": "Intel Core i3-2120"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD FX-4100 X4 (3.6 GHz)",
+    "canonical_name": "AMD FX-4100"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i5-4690 (3.5 GHz)",
+    "canonical_name": "Intel Core i5-4690"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD FX-8300 (3.3 GHz)",
+    "canonical_name": "AMD FX-8300"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce RTX 4070",
+    "canonical_name": "NVIDIA GeForce RTX 4070 12GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 7800 XT",
+    "canonical_name": "AMD Radeon RX 7800 XT 16GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 770 VRAM 2GB",
+    "canonical_name": "NVIDIA GeForce GTX 770 2GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon R9 270X VRAM 2GB",
+    "canonical_name": "AMD Radeon R9 270X 2GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 980 VRAM 4GB",
+    "canonical_name": "NVIDIA GeForce GTX 980 4GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon R9 380X VRAM 4GB",
+    "canonical_name": "AMD Radeon R9 380X 4GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD FX-6300, 3.5 GHz",
+    "canonical_name": "AMD FX-6300"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "GeForce GTX 460, 1 GB",
+    "canonical_name": "NVIDIA GeForce GTX 460"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon HD 6870, 1 GB",
+    "canonical_name": "AMD Radeon HD 6870 1GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "GeForce GTX 660, 2 GB",
+    "canonical_name": "NVIDIA GeForce GTX 660"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Radeon HD 7870, 2 GB",
+    "canonical_name": "AMD Radeon HD 7870 2GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i7-4790, 3.4 GHz",
+    "canonical_name": "Intel Core i7-4790"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen 5 1500X, 3.5 GHz",
+    "canonical_name": "AMD Ryzen 5 1500X"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 6800XT",
+    "canonical_name": "AMD Radeon RX 6800 XT 16GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA RTX 2080",
+    "canonical_name": "NVIDIA GeForce RTX 2080 8GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Nvidia GeForce GTX 1060, 3 GB",
+    "canonical_name": "NVIDIA GeForce GTX 1060 3GB"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "AMD Radeon RX 580, 4 GB",
+    "canonical_name": "AMD Radeon RX 580 4GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen 5-1600",
+    "canonical_name": "AMD Ryzen 5 1600"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Ryzen 3 - 1200",
+    "canonical_name": "AMD Ryzen 3 1200"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i5 2400 @ 3.1 GHz (MORE DETAILS HERE)",
+    "canonical_name": "Intel Core i5-2400"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Ryzen 5 - 1400",
+    "canonical_name": "AMD Ryzen 5 1400"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i7-3770 @ 3.5 GHz or better (MORE DETAILS HERE)",
+    "canonical_name": "Intel Core i7-3770"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel i5-2500k (4 core 3.3 GHz)",
+    "canonical_name": "Intel Core i5-2500K"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen 3 1200 (4 core 3.1 GHz)",
+    "canonical_name": "AMD Ryzen 3 1200"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel i5-6600k (4 core 3.5 GHz)",
+    "canonical_name": "Intel Core i5-6600K"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen 5 2400 G (4 core 3.6 GHz)",
+    "canonical_name": "AMD Ryzen 5 2400G"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i5-750, 2.67 GHz",
+    "canonical_name": "Intel Core i5-750"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Phenom II X4 965, 3.4 GHz",
+    "canonical_name": "AMD Phenom II X4 965"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i7-3770, 3.4 GHz",
+    "canonical_name": "Intel Core i7-3770"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD FX-8350, 4.0 GHz",
+    "canonical_name": "AMD FX-8350"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i5-4670, 3.4 Ghz",
+    "canonical_name": "Intel Core i5-4670"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Ryzen5 1600, 3.2 Ghz",
+    "canonical_name": "AMD Ryzen 5 1600"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 650 (2GB) or better (DirectX 11 card Required)",
+    "canonical_name": "NVIDIA GeForce GTX 650"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "NVIDIA GeForce GTX 760 (DirectX 11 graphic card required)",
+    "canonical_name": "NVIDIA GeForce GTX 760 2GB"
   }
 ]

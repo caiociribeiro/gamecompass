@@ -3131,19 +3131,6 @@
       "id": "2358720",
       "platform": "Windows",
       "level": "recommended",
-      "component_type": "CPU",
-      "expected_query": "Intel Core i7-9700 / AMD Ryzen 5 5500",
-      "reference_models": [
-        "AMD Ryzen 5 5500"
-      ],
-      "source_url": "https://store.steampowered.com/app/2358720/",
-      "reviewed_at": "2026-12-14T15:00:00+00:00",
-      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"Intel Core i7-9700\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
-    },
-    {
-      "id": "2358720",
-      "platform": "Windows",
-      "level": "recommended",
       "component_type": "GPU",
       "expected_query": "NVIDIA GeForce RTX 2060 / AMD Radeon RX 5700 XT / INTEL Arc A750",
       "reference_models": [
@@ -3235,19 +3222,6 @@
       "source_url": "https://store.steampowered.com/app/261550/",
       "reviewed_at": "2026-12-14T15:00:00+00:00",
       "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"AMD Radeon™ RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
-    },
-    {
-      "id": "4115450",
-      "platform": "Windows",
-      "level": "recommended",
-      "component_type": "CPU",
-      "expected_query": "Intel Core i5-10600K / AMD Ryzen 5 5600X",
-      "reference_models": [
-        "AMD Ryzen 5 5600X"
-      ],
-      "source_url": "https://store.steampowered.com/app/4115450/",
-      "reviewed_at": "2026-12-14T15:00:00+00:00",
-      "notes": "Pendência 16, decisão 2: alternativas fora do catálogo (\"Intel Core i5-10600K\"); a nota usa só as reconhecidas, o que pode deixar o requisito mais exigente, nunca menos. Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
     },
     {
       "id": "2694490",
@@ -3347,6 +3321,2349 @@
       "source_url": "https://store.steampowered.com/app/1203620/",
       "reviewed_at": "2026-12-14T15:00:00+00:00",
       "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"Intel ARC A770\" → Intel Arc A770 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+    },
+    {
+      "id": "3164500",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "3GHz 4-Core or similar",
+      "reference_models": [
+        "Intel Core i5-2500"
+      ],
+      "source_url": "https://store.steampowered.com/app/3164500/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (4 núcleos a 3 GHz; mesmo critério de \"Quad core 3Ghz+\"). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "3164500",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 1060 6GB or Radeon RX 580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/3164500/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "3164500",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "3.5GHz 6-Core or similar",
+      "reference_models": [
+        "AMD Ryzen 5 1600X"
+      ],
+      "source_url": "https://store.steampowered.com/app/3164500/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (6 núcleos perto de 3,5 GHz (3,6 GHz); os FX de 6 núcleos ficariam abaixo do próprio mínimo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "3164500",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GeForce RTX 3060 or Radeon RX 6700",
+      "reference_models": [
+        "NVIDIA GeForce RTX 3060 12GB",
+        "AMD Radeon RX 6700 10GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/3164500/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RTX 3060\" → NVIDIA GeForce RTX 3060 12GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "477160",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce GT 740 (2048 MB) or equivalent | Radeon HD 5770 (1024 MB)",
+      "reference_models": [
+        "AMD Radeon HD 5770 1GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/477160/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: GT 740). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "477160",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core2 Quad Q9300 (4 * 2500) or equivalent | AMD A10-5800K APU (4*3800) or equivalent",
+      "reference_models": [
+        "AMD A10-5800K"
+      ],
+      "source_url": "https://store.steampowered.com/app/477160/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: Q9300). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1868140",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3 Dual Core",
+      "reference_models": [
+        "Intel Core i3-3240"
+      ],
+      "source_url": "https://store.steampowered.com/app/1868140/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i3 sem modelo; mesmo critério dos outros jogos). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1868140",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5 (Hexa Core) / i7 (Quad Core)",
+      "reference_models": [
+        "Intel Core i5-8400",
+        "Intel Core i7-4770K"
+      ],
+      "source_url": "https://store.steampowered.com/app/1868140/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i5 de 6 núcleos e i7 de 4 núcleos, sem modelo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1868140",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GTX 1060 3GB / AMD RX 480",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 3GB",
+        "AMD Radeon RX 480 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1868140/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 480\" → AMD Radeon RX 480 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "613100",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3 3,20GHz / AMD Phenom II X4 955 3,2 GHz",
+      "reference_models": [
+        "AMD Phenom II X4 955"
+      ],
+      "source_url": "https://store.steampowered.com/app/613100/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (o i3 de 3,2 GHz vem sem modelo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "613100",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 970 / AMD Radeon RX 580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 970",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/613100/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1562430",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5-2550K | AMD FX-8370",
+      "reference_models": [
+        "AMD FX-8370"
+      ],
+      "source_url": "https://store.steampowered.com/app/1562430/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: i5-2550K). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "599140",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel core i5, 1.5 GHz and up",
+      "reference_models": [
+        "Intel Core i5-2400"
+      ],
+      "source_url": "https://store.steampowered.com/app/599140/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i5 sem modelo; mesmo critério de \"2 GHz Intel i5 or better\"). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "599140",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "1 Gb dedicated video card, shader model 3.0+",
+      "reference_models": [
+        "NVIDIA GeForce GT 240 1GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/599140/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (placa dedicada com 1 GB e Shader Model 3.0 ou mais). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1084600",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia GeForce GTX1060 | AMD Radeon RX 580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1084600/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX1060\" → NVIDIA GeForce GTX 1060 6GB, \"RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2198150",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "AMD Ryzen / Intel Core i5 / Snapdragon X Plus",
+      "reference_models": [
+        "AMD Ryzen 3 1200",
+        "Intel Core i5-2400"
+      ],
+      "source_url": "https://store.steampowered.com/app/2198150/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (Ryzen e i5 sem modelo; Snapdragon fora do catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2198150",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "For 720p: A graphics card with Vulkan 1.2 support and 2+ GB of video memory: Radeon R9 270 (driver 21.3.1), GeForce GTX 670 (at least Kepler architecture, driver 472.12 or newer), Intel Iris Xe, or similar.",
+      "reference_models": [
+        "AMD Radeon R9 270 2GB",
+        "NVIDIA GeForce GTX 670 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2198150/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2198150",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "AMD Ryzen / Intel Core i5 / Snapdragon X Elite",
+      "reference_models": [
+        "AMD Ryzen 3 1200",
+        "Intel Core i5-2400"
+      ],
+      "source_url": "https://store.steampowered.com/app/2198150/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (Ryzen e i5 sem modelo; Snapdragon fora do catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2198150",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "For 1080p: A graphics card with Vulkan 1.2 support and 4+ GB of video memory: Radeon RX 580, GeForce GTX 1060, Intel Arc A380, or similar.",
+      "reference_models": [
+        "AMD Radeon RX 580 8GB",
+        "NVIDIA GeForce GTX 1060 6GB",
+        "Intel Arc A380 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2198150/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 580\" → AMD Radeon RX 580 8GB, \"GTX 1060\" → NVIDIA GeForce GTX 1060 6GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1401590",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3-540 or AMD Phenom II X4 940",
+      "reference_models": [
+        "AMD Phenom II X4 940"
+      ],
+      "source_url": "https://store.steampowered.com/app/1401590/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: i3-540). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1401590",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 960, 4 GB or AMD Radeon R9 380, 4 GB",
+      "reference_models": [
+        "NVIDIA GeForce GTX 960 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1401590/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: R9 380 (outra memória)). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1158160",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel i3 Processor",
+      "reference_models": [
+        "Intel Core i3-3240"
+      ],
+      "source_url": "https://store.steampowered.com/app/1158160/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i3 sem modelo; mesmo critério dos outros jogos). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1158160",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel i7 Processor/Ryzen 1700+",
+      "reference_models": [
+        "Intel Core i7-4770K"
+      ],
+      "source_url": "https://store.steampowered.com/app/1158160/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i7 sem modelo; mesmo critério dos outros jogos. O Ryzen 7 1700 não está no catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1158160",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia GeForce GTX960+",
+      "reference_models": [
+        "NVIDIA GeForce GTX 960 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1158160/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX960\" → NVIDIA GeForce GTX 960 4GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "384190",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "3.0GHz CPU Dual Core",
+      "reference_models": [
+        "Intel Core 2 Duo E8400"
+      ],
+      "source_url": "https://store.steampowered.com/app/384190/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 3 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "384190",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "2.4GHz CPU Quad Core",
+      "reference_models": [
+        "Intel Core 2 Quad Q6600"
+      ],
+      "source_url": "https://store.steampowered.com/app/384190/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (quatro núcleos a 2,4 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1931770",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "1GB VRAM, Intel HD Graphics 530",
+      "reference_models": [
+        "Intel HD Graphics 530"
+      ],
+      "source_url": "https://store.steampowered.com/app/1931770/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1931770",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "1GB VRAM, AMD Radeon HD 5850/Nvidia GeForce GTX 460",
+      "reference_models": [
+        "AMD Radeon HD 5850",
+        "NVIDIA GeForce GTX 460"
+      ],
+      "source_url": "https://store.steampowered.com/app/1931770/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "257510",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Dual-core 2.0 GHz",
+      "reference_models": [
+        "Intel Core 2 Duo E4400"
+      ],
+      "source_url": "https://store.steampowered.com/app/257510/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 2 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "257510",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "DirectX 11 class GPU with 1GB VRAM (nVidia GeForce 480 GTX, AMD Radeon HD 5870)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 480 1.5GB",
+        "AMD Radeon HD 5870"
+      ],
+      "source_url": "https://store.steampowered.com/app/257510/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "257510",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Quad-core 3.0 GHz",
+      "reference_models": [
+        "Intel Core 2 Quad Q9650"
+      ],
+      "source_url": "https://store.steampowered.com/app/257510/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (quatro núcleos a 3 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "257510",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "AMD RX 480 or NVIDIA GTX 970",
+      "reference_models": [
+        "AMD Radeon RX 480 8GB",
+        "NVIDIA GeForce GTX 970"
+      ],
+      "source_url": "https://store.steampowered.com/app/257510/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 480\" → AMD Radeon RX 480 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1569580",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 1060/AMD RX580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1569580/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX 1060\" → NVIDIA GeForce GTX 1060 6GB, \"RX580\" → AMD Radeon RX 580 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "865360",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5 4000 series or equivalent",
+      "reference_models": [
+        "Intel Core i5-4430"
+      ],
+      "source_url": "https://store.steampowered.com/app/865360/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (modelo mais fraco da série i5-4000 no catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "865360",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5 4000 series or equivalent",
+      "reference_models": [
+        "Intel Core i5-4430"
+      ],
+      "source_url": "https://store.steampowered.com/app/865360/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (modelo mais fraco da série i5-4000 no catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1497440",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 950, 2 GB or AMD Radeon R9 380, 4 GB",
+      "reference_models": [
+        "NVIDIA GeForce GTX 950 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1497440/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: R9 380 (outra memória)). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "204360",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core 2 Duo 2GHz+ or better",
+      "reference_models": [
+        "Intel Core 2 Duo E4400"
+      ],
+      "source_url": "https://store.steampowered.com/app/204360/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (Core 2 Duo a 2 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "204360",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "2GB RAM",
+      "reference_models": [
+        "NVIDIA GeForce GT 1030 DDR4 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/204360/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (o campo só diz \"2GB RAM\"; placa de 2 GB mais fraca do catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2231450",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel or AMD Dual Core CPU",
+      "reference_models": [
+        "Intel Core 2 Duo E4400"
+      ],
+      "source_url": "https://store.steampowered.com/app/2231450/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos sem frequência; mesmo critério de 2 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2231450",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce GT 1030 (2 GB) or equivalent",
+      "reference_models": [
+        "NVIDIA GeForce GT 1030 GDDR5 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2231450/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (o texto não diz se a memória é GDDR5 ou DDR4). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "774361",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core2 Duo E8400 or AMD Phenom II x2 550",
+      "reference_models": [
+        "Intel Core 2 Duo E8400"
+      ],
+      "source_url": "https://store.steampowered.com/app/774361/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (o Phenom II X2 550 não está no catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "996580",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 960 (2 GB) | AMD Radeon RX 480",
+      "reference_models": [
+        "NVIDIA GeForce GTX 960 2GB",
+        "AMD Radeon RX 480 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/996580/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 480\" → AMD Radeon RX 480 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "607080",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3-3225, AMD Phenom II X6 1100T",
+      "reference_models": [
+        "Intel Core i3-3240"
+      ],
+      "source_url": "https://store.steampowered.com/app/607080/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (nenhum dos dois está no catálogo; o i3-3240 é da mesma série do i3-3225). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "607080",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "Nvidia GeForce GTX 1050, AMD Radeon RX 560",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1050 4GB",
+        "AMD Radeon RX 560 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/607080/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX 1050\" → NVIDIA GeForce GTX 1050 4GB, \"RX 560\" → AMD Radeon RX 560 4GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "607080",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia GeForce GTX 1060, AMD Radeon RX 580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/607080/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX 1060\" → NVIDIA GeForce GTX 1060 6GB, \"RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2868840",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Dual-core 2.0 GHz",
+      "reference_models": [
+        "Intel Core 2 Duo E4400"
+      ],
+      "source_url": "https://store.steampowered.com/app/2868840/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 2 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2868840",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "DirectX 12 or Vulkan compatible, 1 GB VRAM",
+      "reference_models": [
+        "AMD Radeon HD 7750 1GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2868840/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (placa com DirectX 12 e 1 GB mais fraca do catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2868840",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Quad-core 3.0 GHz",
+      "reference_models": [
+        "Intel Core 2 Quad Q9650"
+      ],
+      "source_url": "https://store.steampowered.com/app/2868840/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (quatro núcleos a 3 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2868840",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "DirectX 12 or Vulkan compatible, 2 GB VRAM",
+      "reference_models": [
+        "NVIDIA GeForce GTX 750 Ti 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2868840/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (DirectX 12 e 2 GB; mesmo critério de \"2GB VRAM\"). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1940340",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "AMD Athlon X4 | Intel Core i5 4460",
+      "reference_models": [
+        "Intel Core i5-4460"
+      ],
+      "source_url": "https://store.steampowered.com/app/1940340/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (o Athlon X4 vem sem modelo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1092790",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5-760 (4 * 2800); AMD Athlon II X4 645 AM3 (4 * 3100)",
+      "reference_models": [
+        "Intel Core i5-760"
+      ],
+      "source_url": "https://store.steampowered.com/app/1092790/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: Athlon II X4 645). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1092790",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 550 Ti (3072 VRAM); Radeon HD 6850 (1024 VRAM)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 550 Ti 2GB",
+        "AMD Radeon HD 6850"
+      ],
+      "source_url": "https://store.steampowered.com/app/1092790/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1092790",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5-3470 (4 * 3200); AMD FX-4350 (4 * 4200)",
+      "reference_models": [
+        "Intel Core i5-3470",
+        "AMD FX-4350"
+      ],
+      "source_url": "https://store.steampowered.com/app/1092790/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1092790",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 1050 2048 VRAM; Radeon RX 460 4096 VRAM",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1050 2GB",
+        "AMD Radeon RX 460"
+      ],
+      "source_url": "https://store.steampowered.com/app/1092790/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (\"2048 VRAM\" lido como 2 GB). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1942280",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "2 Ghz",
+      "reference_models": [
+        "Intel Core 2 Duo E6600"
+      ],
+      "source_url": "https://store.steampowered.com/app/1942280/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (só a frequência; mesmo critério do Stardew Valley). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1942280",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "128MB, OpenGL 3+",
+      "reference_models": [
+        "Intel HD Graphics 3000"
+      ],
+      "source_url": "https://store.steampowered.com/app/1942280/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (OpenGL 3 e 128 MB; piso do catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1217060",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GTX 960 / R9 280",
+      "reference_models": [
+        "NVIDIA GeForce GTX 960 4GB",
+        "AMD Radeon R9 280 3GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1217060/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX 960\" → NVIDIA GeForce GTX 960 4GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1217060",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GTX 1060 / R9 390",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon R9 390 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1217060/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX 1060\" → NVIDIA GeForce GTX 1060 6GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "881100",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Dual Core CPU, Intel i5 or better",
+      "reference_models": [
+        "Intel Core i5-650"
+      ],
+      "source_url": "https://store.steampowered.com/app/881100/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i5 de dois núcleos). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "881100",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "512MB VRAM, OpenGL 3.0 support",
+      "reference_models": [
+        "NVIDIA GeForce 9600 GT 512MB"
+      ],
+      "source_url": "https://store.steampowered.com/app/881100/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (OpenGL 3.0 com 512 MB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "881100",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "1024MB VRAM, OpenGL 3.0 support",
+      "reference_models": [
+        "NVIDIA GeForce GT 240 1GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/881100/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (OpenGL 3.0 com 1 GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1147560",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Dual core from Intel or AMD at 2.8 GHz",
+      "reference_models": [
+        "AMD Athlon 64 X2 5600+"
+      ],
+      "source_url": "https://store.steampowered.com/app/1147560/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 2,8 GHz; mesmo critério de texto idêntico em outro jogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1147560",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Dual core from Intel or AMD at 2.8 GHz",
+      "reference_models": [
+        "AMD Athlon 64 X2 5600+"
+      ],
+      "source_url": "https://store.steampowered.com/app/1147560/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 2,8 GHz; mesmo critério de texto idêntico em outro jogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1147560",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia GTX 460 / Radeon HD 7800 or better",
+      "reference_models": [
+        "NVIDIA GeForce GTX 460"
+      ],
+      "source_url": "https://store.steampowered.com/app/1147560/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: HD 7800). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1282730",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core2 Duo E4500 (2 * 2200) or equivalent, AMD Athlon 64 X2 Dual Core 3600+ (2 * 1910) or equivalent",
+      "reference_models": [
+        "Intel Core 2 Duo E4500"
+      ],
+      "source_url": "https://store.steampowered.com/app/1282730/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: Athlon 64 X2 Dual Core 3600+). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1282730",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce 7300 GT (512 MB), Radeon X1300 Pro (256 MB)",
+      "reference_models": [
+        "NVIDIA GeForce 7600 256MB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1282730/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (nenhuma das duas está no catálogo; piso do catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1282730",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core2 Duo E6750 (2 * 2660) or equivalent, AMD Athlon 64 X2 Dual Core 5000+ (2 * 2600) or equivalent",
+      "reference_models": [
+        "Intel Core 2 Duo E6750"
+      ],
+      "source_url": "https://store.steampowered.com/app/1282730/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: Athlon 64 X2 Dual Core 5000+). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1282730",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GeForce 8600 GT (512 MB), Radeon HD 4650 (1024 MB)",
+      "reference_models": [
+        "NVIDIA GeForce 9600 GT 512MB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1282730/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (nenhuma das duas está no catálogo; mesmo critério de \"8600/9600GT\"). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1253920",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "2.0 Ghz",
+      "reference_models": [
+        "Intel Core 2 Duo E6600"
+      ],
+      "source_url": "https://store.steampowered.com/app/1253920/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (só a frequência; mesmo critério do Stardew Valley). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1253920",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "3.0 Ghz",
+      "reference_models": [
+        "Intel Core 2 Duo E8400"
+      ],
+      "source_url": "https://store.steampowered.com/app/1253920/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (só a frequência, 3 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1222680",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "FX-6350 or Equivalent; Core i5-3570 or Equivalent",
+      "reference_models": [
+        "AMD FX-6350",
+        "Intel Core i5-3570"
+      ],
+      "source_url": "https://store.steampowered.com/app/1222680/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1222680",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "AMD: Radeon 7970/Radeon R9 280x or Equivalent; NVIDIA: GeForce GTX 760 or Equivalent",
+      "reference_models": [
+        "AMD Radeon HD 7970",
+        "AMD Radeon R9 280X 3GB",
+        "NVIDIA GeForce GTX 760 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1222680/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1222680",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Ryzen 3 1300X or Equivalent; Core i7-4790 or Equivalent",
+      "reference_models": [
+        "AMD Ryzen 3 1300X",
+        "Intel Core i7-4790"
+      ],
+      "source_url": "https://store.steampowered.com/app/1222680/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1222680",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "AMD: Radeon RX 480 or Equivalent; NVIDIA: GeForce GTX 1060 or Equivalent",
+      "reference_models": [
+        "AMD Radeon RX 480 8GB",
+        "NVIDIA GeForce GTX 1060 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1222680/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 480\" → AMD Radeon RX 480 8GB, \"GTX 1060\" → NVIDIA GeForce GTX 1060 6GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1465360",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel i3-4130 3.4 GHz / AMD Ryzen 3 2200U 3.4 GHz",
+      "reference_models": [
+        "Intel Core i3-4130"
+      ],
+      "source_url": "https://store.steampowered.com/app/1465360/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: Ryzen 3 2200U). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1465360",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "2 GB, GeForce GTX 660 / Radeon R9 270",
+      "reference_models": [
+        "NVIDIA GeForce GTX 660",
+        "AMD Radeon R9 270 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1465360/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1465360",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "4 GB, GeForce GTX 970 / Radeon RX 580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 970",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1465360/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "805550",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 750 4GB, Radeon RX 460 4GB",
+      "reference_models": [
+        "AMD Radeon RX 460"
+      ],
+      "source_url": "https://store.steampowered.com/app/805550/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: GTX 750 (outra memória)). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "228380",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel® Core™ i3 with 2.8 GHz or AMD equivalent",
+      "reference_models": [
+        "Intel Core i3-3240"
+      ],
+      "source_url": "https://store.steampowered.com/app/228380/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i3 sem modelo; mesmo critério dos outros jogos). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "228380",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel® Core™ i5 with 3.0 GHz or AMD equivalent",
+      "reference_models": [
+        "Intel Core i5-4460"
+      ],
+      "source_url": "https://store.steampowered.com/app/228380/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i5 a 3 GHz; mesmo critério de \"i5 3GHz\"). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "3059520",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5-6400 | Core i5-9600k (VR) or AMD Ryzen 3 1200 | Ryzen 5 2600X (VR)",
+      "reference_models": [
+        "Intel Core i5-6400",
+        "AMD Ryzen 3 1200"
+      ],
+      "source_url": "https://store.steampowered.com/app/3059520/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (só a configuração sem VR). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "3059520",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GTX 1060 (6GB) | GTX 1660Ti (VR) | RTX 2060 (RT) // AMD RX 570 (8GB) | RX 590 (VR) | 6700XT (RT) // Intel Arc A380 (VR/RT)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/3059520/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (só a configuração sem VR nem ray tracing; a RX 570 de 8 GB não está no catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "3059520",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA RTX 2070 (+VR) | RTX 3070 (RT) // AMD RX 6600XT | RX 6700XT (VR) | RX 6800 (RT) // Intel Arc A580 (VR/RT)",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2070 8GB",
+        "AMD Radeon RX 6600 XT 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/3059520/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (só a configuração sem VR nem ray tracing). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2486820",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 1630, 4GB or AMD Radeon R9 380, 4GB or Intel Arc A380, 6GB",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1630 4GB",
+        "Intel Arc A380 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2486820/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: R9 380 (outra memória)). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1238080",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVidia GT 450 or ATI Radeon HD 5750",
+      "reference_models": [
+        "AMD Radeon HD 5750 1GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1238080/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: GT 450). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2138720",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon RX 5500 (4GB) / NVIDIA GeForce RTX 1060 (4GB), or better",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 5500 XT 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2138720/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (\"RTX 1060\" e \"RX 5500\" lidas como GTX 1060 e RX 5500 XT). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2138720",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "AMD Ryzen 3700x / Intel Core 11600k or better",
+      "reference_models": [
+        "AMD Ryzen 7 3700X",
+        "Intel Core i5-11600K"
+      ],
+      "source_url": "https://store.steampowered.com/app/2138720/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (nomes sem a linha do processador). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2138720",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon RX 6700 XT (8 GB) / NVIDIA GeForce RTX 3060 TI (8 GB), or better",
+      "reference_models": [
+        "NVIDIA GeForce RTX 3060 Ti 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2138720/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: RX 6700 XT (outra memória)). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2290180",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia GeForce GTX 1060 (6 GB) / AMD Radeon RX 570 (8 GB)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2290180/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: RX 570 (outra memória)). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "3472040",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® GTX 1060 5 GB or AMD Radeon™ RX 5500 XT 4 GB or Intel® Arc™ A580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 5500 XT 4GB",
+        "Intel Arc A580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/3472040/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX 1060\" → NVIDIA GeForce GTX 1060 6GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "3472040",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® RTX 2070 8 GB or AMD Radeon™ RX 5700 8 GB or Intel® Arc™ A770",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2070 8GB",
+        "AMD Radeon RX 5700 8GB",
+        "Intel Arc A770 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/3472040/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"Arc A770\" → Intel Arc A770 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "681280",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5",
+      "reference_models": [
+        "Intel Core i5-2400"
+      ],
+      "source_url": "https://store.steampowered.com/app/681280/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i5 sem modelo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "681280",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "Nvidia Geforce GTX 550/equivalent or higher*",
+      "reference_models": [
+        "NVIDIA GeForce GTX 550 Ti 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/681280/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (GTX 550 lida como GTX 550 Ti, como em outro jogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "681280",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "High-range Intel Core i5",
+      "reference_models": [
+        "Intel Core i5-2500K"
+      ],
+      "source_url": "https://store.steampowered.com/app/681280/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (\"i5 de linha alta\", sem modelo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "681280",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia Geforce GTX 760/equivalent or higher",
+      "reference_models": [
+        "NVIDIA GeForce GTX 760 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/681280/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1451190",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel i5 7500 (3.4GHz) OR AMD 5 1600(3.2GHz)",
+      "reference_models": [
+        "Intel Core i5-7500",
+        "AMD Ryzen 5 1600"
+      ],
+      "source_url": "https://store.steampowered.com/app/1451190/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (\"AMD 5 1600\" lido como Ryzen 5 1600). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2878960",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 1060 / Radeon RX 480",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 480 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2878960/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX 1060\" → NVIDIA GeForce GTX 1060 6GB, \"RX 480\" → AMD Radeon RX 480 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2385530",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 1050 Ti / Radeon RX 570 / 4GB RAM",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1050 Ti 4GB",
+        "AMD Radeon RX 570 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2385530/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2385530",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GeForce RTX 2060 Super / Radeon RX 5700 XT / 8GB RAM",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2060 SUPER",
+        "AMD Radeon RX 5700 XT"
+      ],
+      "source_url": "https://store.steampowered.com/app/2385530/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1665460",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 960 / AMD Radeon R9 380X",
+      "reference_models": [
+        "NVIDIA GeForce GTX 960 4GB",
+        "AMD Radeon R9 380X 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1665460/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX 960\" → NVIDIA GeForce GTX 960 4GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1665460",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i7-9800K / AMD Ryzen 5 3600",
+      "reference_models": [
+        "AMD Ryzen 5 3600"
+      ],
+      "source_url": "https://store.steampowered.com/app/1665460/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: i7-9800K). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1665460",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 1660 / AMD Radeon RX 580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1660 6GB",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1665460/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "306130",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "Direct X 11.0 compliant video card with 1GB RAM (NVIDIA® GeForce® 560 or AMD Radeon™ 6870)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 560 1GB",
+        "AMD Radeon HD 6870 1GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/306130/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "306130",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Direct X 11.0 compliant video card with 4GB of RAM (NVIDIA® GeForce® GTX 970 or AMD Radeon™ RX 570) or higher",
+      "reference_models": [
+        "NVIDIA GeForce GTX 970",
+        "AMD Radeon RX 570 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/306130/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "39210",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 970 or higher, AMD Radeon RX 480 or higher",
+      "reference_models": [
+        "NVIDIA GeForce GTX 970",
+        "AMD Radeon RX 480 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/39210/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 480\" → AMD Radeon RX 480 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "39210",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce RTX 2060 or higher, AMD Radeon RX 5600 XT or higher",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2060 6GB",
+        "AMD Radeon RX 5600 XT 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/39210/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RTX 2060\" → NVIDIA GeForce RTX 2060 6GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1599340",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3 – 10100 AMD Ryzen3 3100",
+      "reference_models": [
+        "Intel Core i3-10100",
+        "AMD Ryzen 3 3100"
+      ],
+      "source_url": "https://store.steampowered.com/app/1599340/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1599340",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "Nvidia Geforce GTX 1050 Ti / AMD Radeon RX 560",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1050 Ti 4GB",
+        "AMD Radeon RX 560 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1599340/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 560\" → AMD Radeon RX 560 4GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1599340",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5 – 9400 AMD Ryzen5 2600",
+      "reference_models": [
+        "Intel Core i5-9400",
+        "AMD Ryzen 5 2600"
+      ],
+      "source_url": "https://store.steampowered.com/app/1599340/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "582660",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3 (4th Generation)",
+      "reference_models": [
+        "Intel Core i3-4130"
+      ],
+      "source_url": "https://store.steampowered.com/app/582660/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i3 de 4ª geração mais fraco do catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "582660",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 970, Radeon RX 480",
+      "reference_models": [
+        "NVIDIA GeForce GTX 970",
+        "AMD Radeon RX 480 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/582660/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 480\" → AMD Radeon RX 480 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "582660",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5 (8th Generation), AMD Ryzen 5 2000 Series",
+      "reference_models": [
+        "Intel Core i5-8400",
+        "AMD Ryzen 5 2400G"
+      ],
+      "source_url": "https://store.steampowered.com/app/582660/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (modelos mais fracos das séries citadas). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2429640",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA Geforce GTX960",
+      "reference_models": [
+        "NVIDIA GeForce GTX 960 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2429640/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX960\" → NVIDIA GeForce GTX 960 4GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "236390",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Dual-Core 2.2 GHz",
+      "reference_models": [
+        "Intel Core 2 Duo E4500"
+      ],
+      "source_url": "https://store.steampowered.com/app/236390/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 2,2 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "236390",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "DirectX 11 level video card: AMD Radeon 77XX / NVIDIA GeForce GTX 660. The minimum supported resolution for the game is 720p.",
+      "reference_models": [
+        "AMD Radeon HD 7750 1GB",
+        "NVIDIA GeForce GTX 660"
+      ],
+      "source_url": "https://store.steampowered.com/app/236390/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (HD 77XX: modelo mais fraco da série). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "236390",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5 or Ryzen 5 3600 or better",
+      "reference_models": [
+        "AMD Ryzen 5 3600"
+      ],
+      "source_url": "https://store.steampowered.com/app/236390/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (o i5 vem sem modelo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "236390",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "DirectX 11 level video card or higher and drivers: Nvidia GeForce 1060 and higher, Radeon RX 570 and higher",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 570 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/236390/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GeForce 1060\" → NVIDIA GeForce GTX 1060 6GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "238960",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Quad core 2.6GHz x86-compatible",
+      "reference_models": [
+        "Intel Core i5-2500"
+      ],
+      "source_url": "https://store.steampowered.com/app/238960/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (mesmo critério de \"2.6 GHz Quad Core\"). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "238960",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Quad core 3.2GHz x64-compatible",
+      "reference_models": [
+        "Intel Core i5-4460"
+      ],
+      "source_url": "https://store.steampowered.com/app/238960/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (quatro núcleos a 3,2 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "238960",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® GTX 1050 Ti or ATI Radeon™ RX560",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1050 Ti 4GB",
+        "AMD Radeon RX 560 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/238960/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX560\" → AMD Radeon RX 560 4GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1284210",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel® i3 3.4 GHz / AMD Athlon x4 3.8 GHz or better",
+      "reference_models": [
+        "Intel Core i3-3240"
+      ],
+      "source_url": "https://store.steampowered.com/app/1284210/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i3 a 3,4 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "242760",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Dual-Core 2.4 GHz",
+      "reference_models": [
+        "Intel Core 2 Duo E6600"
+      ],
+      "source_url": "https://store.steampowered.com/app/242760/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 2,4 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "242760",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Quad Core Processor",
+      "reference_models": [
+        "Intel Core 2 Quad Q6600"
+      ],
+      "source_url": "https://store.steampowered.com/app/242760/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (quatro núcleos sem frequência). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "534380",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3-9100 / AMD Ryzen 3 2300X",
+      "reference_models": [
+        "Intel Core i3-9100"
+      ],
+      "source_url": "https://store.steampowered.com/app/534380/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: Ryzen 3 2300X). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "534380",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "AMD / Intel CPU running at 3.6 GHz or higher: AMD Ryzen 5 3600X or Intel i5-8600K or newer",
+      "reference_models": [
+        "AMD Ryzen 5 3600X",
+        "Intel Core i5-8600K"
+      ],
+      "source_url": "https://store.steampowered.com/app/534380/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "418370",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® GTX 960 or AMD Radeon™ RX 460",
+      "reference_models": [
+        "NVIDIA GeForce GTX 960 4GB",
+        "AMD Radeon RX 460"
+      ],
+      "source_url": "https://store.steampowered.com/app/418370/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX 960\" → NVIDIA GeForce GTX 960 4GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "418370",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel® Core™ i7 3770 3.4GHz or AMD equivalent or better",
+      "reference_models": [
+        "Intel Core i7-3770"
+      ],
+      "source_url": "https://store.steampowered.com/app/418370/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "418370",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® GTX 1060 with 3GB VRAM",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 3GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/418370/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto pede a versão de 3 GB). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2124490",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA® GeForce® 2080RTX or AMD Radeon™ 6800XT",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2080 8GB",
+        "AMD Radeon RX 6800 XT 16GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2124490/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (\"2080RTX\" e \"6800XT\"). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "236850",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel® Core™ i3-2105 / AMD® FX 4300",
+      "reference_models": [
+        "Intel Core i3-2100",
+        "AMD FX-4300"
+      ],
+      "source_url": "https://store.steampowered.com/app/236850/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (o i3-2105 não está no catálogo; é o i3-2100 com outro vídeo integrado). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1363080",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel® Core™ i5-7600 (quad-core) / AMD® Ryzen™ 3 2200G (quad-core)",
+      "reference_models": [
+        "Intel Core i5-7600"
+      ],
+      "source_url": "https://store.steampowered.com/app/1363080/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: Ryzen 3 2200G). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1366540",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "Dedicated graphics card, GTX 750 Ti 2GB",
+      "reference_models": [
+        "NVIDIA GeForce GTX 750 Ti 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1366540/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1366540",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "i9 11900KF8 Core",
+      "reference_models": [
+        "Intel Core i7-11700K"
+      ],
+      "source_url": "https://store.steampowered.com/app/1366540/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (o i9-11900KF não está no catálogo; o i7-11700K é o mais próximo, abaixo dele). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1366540",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Dedicated graphics card, GTX 2070",
+      "reference_models": [
+        "NVIDIA GeForce RTX 2070 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1366540/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (\"GTX 2070\" lida como RTX 2070). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1466860",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5-6300U or AMD Ryzen 5 2400G | CPU with AVX support required",
+      "reference_models": [
+        "AMD Ryzen 5 2400G"
+      ],
+      "source_url": "https://store.steampowered.com/app/1466860/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: i5-6300U). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1466860",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "3.6 GHz 6-core (Intel i5) or AMD Ryzen 5 1600 | CPU with AVX support required",
+      "reference_models": [
+        "AMD Ryzen 5 1600"
+      ],
+      "source_url": "https://store.steampowered.com/app/1466860/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (o i5 vem sem modelo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "493340",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "nVidia GTX 560 (2GB)/AMD Radeon 7850 (2GB)",
+      "reference_models": [
+        "AMD Radeon HD 7850 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/493340/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: GTX 560 (outra memória)). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "493340",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "nVidia GTX 980 (4GB)/AMD R9 380 (4GB)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 980 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/493340/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: R9 380 (outra memória)). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "282070",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "2.4 GHz Dual Core",
+      "reference_models": [
+        "Intel Core 2 Duo E6600"
+      ],
+      "source_url": "https://store.steampowered.com/app/282070/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 2,4 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "282070",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "2.5+ GHz Quad Core",
+      "reference_models": [
+        "AMD Phenom X4 9850"
+      ],
+      "source_url": "https://store.steampowered.com/app/282070/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (quatro núcleos a 2,5 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1222140",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "Nvidia GeForce GTX 1060 or AMD Radeon RX 580 with 4GB VRAM minimum (Support of Vulkan 1.1 required)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1222140/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"GTX 1060\" → NVIDIA GeForce GTX 1060 6GB, \"RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "319630",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Dual Core 2.0GHz or equivalent",
+      "reference_models": [
+        "Intel Core 2 Duo E4400"
+      ],
+      "source_url": "https://store.steampowered.com/app/319630/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 2 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "319630",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "ATI or NVidia card w/ 512 MB RAM (not recommended for Intel HD Graphics cards)",
+      "reference_models": [
+        "NVIDIA GeForce 9600 GT 512MB"
+      ],
+      "source_url": "https://store.steampowered.com/app/319630/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (placa dedicada com 512 MB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "319630",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Dual Core 3.0GHz or equivalent",
+      "reference_models": [
+        "Intel Core 2 Duo E8400"
+      ],
+      "source_url": "https://store.steampowered.com/app/319630/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 3 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "319630",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "ATI or NVidia card w/ 1024 MB RAM (NVIDIA GeForce GTX 260 or ATI HD 4890)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 260 896MB"
+      ],
+      "source_url": "https://store.steampowered.com/app/319630/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: HD 4890). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2531310",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 1650, AMD Radeon RX 5500XT",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1650 4GB",
+        "AMD Radeon RX 5500 XT 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2531310/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 5500XT\" → AMD Radeon RX 5500 XT 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2531310",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce RTX 3060, AMD Radeon RX 5700",
+      "reference_models": [
+        "NVIDIA GeForce RTX 3060 12GB",
+        "AMD Radeon RX 5700 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2531310/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RTX 3060\" → NVIDIA GeForce RTX 3060 12GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "752590",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "2 GB, GeForce GTX 660/Radeon HD 7870",
+      "reference_models": [
+        "NVIDIA GeForce GTX 660",
+        "AMD Radeon HD 7870 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/752590/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "752590",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "4 GB, GeForce GTX 970/Radeon RX 480",
+      "reference_models": [
+        "NVIDIA GeForce GTX 970",
+        "AMD Radeon RX 480 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/752590/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 480\" → AMD Radeon RX 480 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "501300",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel i3 2125 3.30 GHz or later",
+      "reference_models": [
+        "Intel Core i3-2125"
+      ],
+      "source_url": "https://store.steampowered.com/app/501300/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "501300",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GeForce GTX 750/AMD Radeon 7790 or later",
+      "reference_models": [
+        "NVIDIA GeForce GTX 750 1GB",
+        "AMD Radeon HD 7790 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/501300/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "22380",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Dual Core 2.0GHz",
+      "reference_models": [
+        "Intel Core 2 Duo E4400"
+      ],
+      "source_url": "https://store.steampowered.com/app/22380/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (dois núcleos a 2 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "22380",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce 6 series, ATI 1300XT series",
+      "reference_models": [
+        "NVIDIA GeForce 6800 GT"
+      ],
+      "source_url": "https://store.steampowered.com/app/22380/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (série GeForce 6; o modelo dela que está no catálogo). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1771300",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 1060 (6GB), AMD Radeon RX 580",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1060 6GB",
+        "AMD Radeon RX 580 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1771300/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "524220",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3 2100 or AMD A8-6500",
+      "reference_models": [
+        "Intel Core i3-2100"
+      ],
+      "source_url": "https://store.steampowered.com/app/524220/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: A8-6500). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "524220",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5 4670 or AMD A10-7850K",
+      "reference_models": [
+        "Intel Core i5-4670"
+      ],
+      "source_url": "https://store.steampowered.com/app/524220/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: A10-7850K). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1328670",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "GPU: NVIDIA GTX 760, AMD Radeon 7970 / R9280X GPU RAM: 2 GB Video Memory",
+      "reference_models": [
+        "NVIDIA GeForce GTX 760 2GB",
+        "AMD Radeon HD 7970",
+        "AMD Radeon R9 280X 3GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1328670/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1328670",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "GPU: NVIDIA GTX 1070 / RTX 200, Radeon Vega 56, GPU RAM: 4 GB Video Memory",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1070 8GB",
+        "AMD Radeon RX Vega 56 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1328670/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: RTX 200). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1462040",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "AMD FX-8350 / Intel® Core™ i5-3330",
+      "reference_models": [
+        "AMD FX-8350"
+      ],
+      "source_url": "https://store.steampowered.com/app/1462040/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: i5-3330). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1462040",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon™ RX 480 / NVIDIA® GeForce® GTX 780 / 3GB VRAM required",
+      "reference_models": [
+        "AMD Radeon RX 480 8GB",
+        "NVIDIA GeForce GTX 780 3GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1462040/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 480\" → AMD Radeon RX 480 8GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1462040",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon™ RX 5700 / NVIDIA® GeForce® GTX 1080 / 8GB VRAM required",
+      "reference_models": [
+        "AMD Radeon RX 5700 8GB",
+        "NVIDIA GeForce GTX 1080 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1462040/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1237970",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3-6300t or equivalent [4 or more hardware threads]",
+      "reference_models": [
+        "Intel Core i3-6100"
+      ],
+      "source_url": "https://store.steampowered.com/app/1237970/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (o i3-6300T não está no catálogo; o i3-6100 é da mesma geração, com frequência parecida). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2183900",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "6 GB VRAM, AMD Radeon RX 580 / Nvidia GeForce GTX 1060",
+      "reference_models": [
+        "AMD Radeon RX 580 8GB",
+        "NVIDIA GeForce GTX 1060 6GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2183900/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 580\" → AMD Radeon RX 580 8GB, \"GTX 1060\" → NVIDIA GeForce GTX 1060 6GB). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "2183900",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "8 GB VRAM, AMD Radeon RX 6800 XT / Nvidia GeForce RTX 3070",
+      "reference_models": [
+        "AMD Radeon RX 6800 XT 16GB",
+        "NVIDIA GeForce RTX 3070 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/2183900/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "552520",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 670 or AMD R9 270 (2GB VRAM with Shader Model 5.0 or better)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 670 2GB",
+        "AMD Radeon R9 270 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/552520/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "552520",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 970 or AMD R9 290X (4GB VRAM with Shader Model 5.0 or better)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 970",
+        "AMD Radeon R9 290X 4GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/552520/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "812140",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon R9 285, NVIDIA GeForce GTX 660 (2GB VRAM with Shader Model 5.0) (MORE DETAILS HERE)",
+      "reference_models": [
+        "AMD Radeon R9 285 2GB",
+        "NVIDIA GeForce GTX 660"
+      ],
+      "source_url": "https://store.steampowered.com/app/812140/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "812140",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "AMD Radeon R9 290, NVIDIA GeForce GTX 970 (4GB VRAM with Shader Model 5.0) or better (MORE DETAILS HERE)",
+      "reference_models": [
+        "AMD Radeon R9 290 4GB",
+        "NVIDIA GeForce GTX 970"
+      ],
+      "source_url": "https://store.steampowered.com/app/812140/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "397540",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "AMD Ryzen™ 5 2600 (Intel i7-4770)",
+      "reference_models": [
+        "AMD Ryzen 5 2600",
+        "Intel Core i7-4770"
+      ],
+      "source_url": "https://store.steampowered.com/app/397540/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "208650",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "GPU",
+      "expected_query": "Graphics: NVIDIA GeForce GTX 660 (2 GB Memory Minimum) | AMD Radeon HD 7870 (2 GB Memory Minimum)",
+      "reference_models": [
+        "NVIDIA GeForce GTX 660",
+        "AMD Radeon HD 7870 2GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/208650/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "208650",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 760 - 3 GB Memory Recommended | AMD Radeon HD 7950 - 3 GB Memory Recommended",
+      "reference_models": [
+        "AMD Radeon HD 7950 3GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/208650/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: decisão 2, alternativas fora do catálogo não entram na conta (fora do catálogo: GTX 760 - (outra memória)). Estimativa; ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "1817070",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i3-4160, 3.6 GHz or AMD equivalent",
+      "reference_models": [
+        "Intel Core i3-4160"
+      ],
+      "source_url": "https://store.steampowered.com/app/1817070/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "287700",
+      "platform": "Windows",
+      "level": "minimum",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i5-4460 (3.40 GHz) or better; Quad-core or better",
+      "reference_models": [
+        "Intel Core i5-4460"
+      ],
+      "source_url": "https://store.steampowered.com/app/287700/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+    },
+    {
+      "id": "287700",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "CPU",
+      "expected_query": "Intel Core i7-4790 (3.60GHz) or better; Quad-core or better",
+      "reference_models": [
+        "Intel Core i7-4790"
+      ],
+      "source_url": "https://store.steampowered.com/app/287700/",
+      "reviewed_at": "2026-12-16T12:00:00+00:00",
+      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
     }
   ]
 }
