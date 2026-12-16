@@ -197,7 +197,7 @@ class SteamClient:
             try:
                 snapshots.append(cached if cached is not None else self._finish(appid, future))
             except SteamError as exc:
-                issues.append({"appid": appid, "message": str(exc)})
+                issues.append({"appid": appid, "message": str(exc), "status": exc.status_code})
         return snapshots, issues
 
 

@@ -51,7 +51,7 @@ class FakeSteam:
             try:
                 items.append(self.get(appid))
             except SteamError as exc:
-                issues.append({'appid': appid, 'message': str(exc)})
+                issues.append({'appid': appid, 'message': str(exc), 'status': exc.status_code})
         return items, issues
 
     def featured(self):
@@ -92,10 +92,21 @@ class RecommendationApiTests(unittest.TestCase):
         self.assertEqual(data['source'], 'neo4j')
         self.assertEqual(data['calculation']['engine_version'], 'rules_v1')
         self.assertTrue(all(m['meets'] == 'minimum' for m in data['items']))
-        self.assertEqual(data['items'][0]['game']['platforms']['Windows']['minimum']['requirements']['gpu_score'], 555)
+        self.assertEqual(data['items'][0]['game']['min_gpu_score'], 555)
         self.assertEqual(sum('c.catalog_json' not in query for query, _ in self.driver.queries), 1)
         self.assertEqual(self.steam.calls, [])
         self.assertEqual(len(data['anchors']), 3)
+
+    def test_lists_leave_the_detail_fields_to_the_game_page(self):
+        data = self.client.post('/api/recommendations', json=self.payload).json()
+        full = self.client.get('/api/games/104').json()
+        listed = next(m['game'] for m in data['items'] if m['game']['id'] == '104')
+        heavy = {'platforms', 'source', 'genre_source', 'tag_source', 'hardware_source', 'issues'}
+        self.assertTrue({'platforms', 'source'} <= set(full))
+        for game in [*(m['game'] for m in data['items']), *data['anchors']]:
+            self.assertEqual(heavy & set(game), set())
+        self.assertEqual({k: v for k, v in full.items() if k not in heavy and k != 'shared_facets'},
+                         {k: v for k, v in listed.items() if k != 'shared_facets'})
 
     def test_upgrades_list_single_swaps_for_games_that_match_but_do_not_run(self):
         data = self.client.post('/api/recommendations', json=self.payload).json()
@@ -126,8 +137,10 @@ class RecommendationApiTests(unittest.TestCase):
         match = next(m for m in result['items'] if m['game']['id'] == '104')
         comparison = self.client.post('/api/games/104/comparison', json=self.payload)
         self.assertEqual(comparison.status_code, 200)
-        self.assertEqual(comparison.json()['match'], match)
+        detailed = comparison.json()['match']
+        self.assertEqual({**detailed, 'game': None}, {**match, 'game': None})
         self.assertEqual(match['game']['min_gpu_score'], 555)
+        self.assertEqual(detailed['game']['platforms']['Windows']['minimum']['requirements']['gpu_score'], 555)
 
     def test_scores_requirements_and_extra_account_fields_cannot_be_sent_by_client(self):
         for extra in ({'performance_score': 999999}, {'games': [{'id': '104', 'min_gpu_score': 0}]}, {'password': 'fixture'}):
@@ -175,11 +188,18 @@ class RecommendationApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertEqual(self.steam.calls, [])
 
-    def test_incomplete_anchor_collection_is_an_error_instead_of_a_different_profile(self):
+    def test_unknown_anchor_is_an_invalid_choice_instead_of_a_different_profile(self):
         del self.driver.games['102']
         response = self.client.post('/api/recommendations', json=self.payload)
+        self.assertEqual(response.status_code, 422)
+        self.assertIn('Escolha outro', response.json()['detail'])
+
+    def test_anchor_that_could_not_be_checked_asks_to_try_again(self):
+        del self.driver.games['102']
+        with patch.object(self.steam, 'get', side_effect=SteamError('Steam fora do ar', 502)):
+            response = self.client.post('/api/recommendations', json=self.payload)
         self.assertEqual(response.status_code, 503)
-        self.assertIn('todos os jogos âncora', response.json()['detail'])
+        self.assertIn('Tente novamente', response.json()['detail'])
 
     def test_comparison_before_hardware_setup_has_no_approval(self):
         response = self.client.post('/api/games/104/comparison', json={'genres': ['RPG'], 'themes': []})

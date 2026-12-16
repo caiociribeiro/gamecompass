@@ -46,7 +46,8 @@ export type Game = {
   /** Preço em reais na coleta da Steam (0 = gratuito); null quando a loja não informou. */
   price?: number | null
   price_text: string | null
-  platforms: Record<
+  /** Requisitos por sistema. As listas não trazem: a ficha busca em GET /games/{id}. */
+  platforms?: Record<
     OperatingSystem,
     {
       native_support: boolean | null
@@ -54,7 +55,8 @@ export type Game = {
       recommended: RequirementsBlock | null
     }
   >
-  source: { source_url: string; collected_at: string; response_sha256: string }
+  /** Origem da coleta na Steam; também só vem na ficha. */
+  source?: { source_url: string; collected_at: string; response_sha256: string }
 }
 export type Part = {
   id: string

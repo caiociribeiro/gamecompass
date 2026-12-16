@@ -1,7 +1,9 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse
 from neo4j import GraphDatabase
 from neo4j.exceptions import DriverError, Neo4jError
 
@@ -38,9 +40,18 @@ app = FastAPI(
     version="0.2.0",
     lifespan=lifespan,
 )
-# As sugestões passam de 480 KB por causa dos textos de requisitos; comprimidas, ficam perto de 50 KB.
+# As sugestões chegam a uns 480 KB com o catálogo de 250 jogos; comprimidas, ficam perto de 50 KB.
 # Nível 5: quase o mesmo tamanho do 9, com bem menos processador.
 app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(_request, exc: RequestValidationError):
+    """Igual à resposta padrão, mas sem repetir o que foi enviado: o campo recusado pode ser uma senha."""
+    detail = [{"type": error["type"], "loc": error["loc"], "msg": error["msg"]} for error in exc.errors()]
+    return JSONResponse({"detail": detail}, status_code=422)
+
+
 app.include_router(auth_router)
 app.include_router(interaction_router)
 app.include_router(catalog_router)
