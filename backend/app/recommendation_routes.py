@@ -3,6 +3,7 @@
 import time
 
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import JSONResponse
 from neo4j.exceptions import DriverError, Neo4jError
 
 from .auth_routes import database, optional_user, store_of
@@ -40,6 +41,8 @@ def selected_anchors(request, profile, context):
         return [], []
     result = game_collection(request, profile.anchorIds, context=context)
     actual = {game['id'] for game in result['items']}
+    if any(issue.get('status') == 404 for issue in result['issues']):
+        raise HTTPException(422, 'Um dos seus jogos âncora não está disponível na Steam. Escolha outro jogo nas âncoras.')
     if any(identifier not in actual for identifier in profile.anchorIds):
         raise HTTPException(503, 'Não foi possível consultar todos os jogos âncora. Tente novamente.')
     return result['items'], result['issues']
@@ -96,6 +99,18 @@ def with_reactions(matches, reacted):
     return [{**match, 'reaction': reacted.get(match['game']['id'])} for match in matches]
 
 
+# Usados só na ficha do jogo, que os busca em GET /api/games/{id}. Nas listas, eram dois terços da resposta.
+DETAIL_FIELDS = frozenset(('platforms', 'source', 'genre_source', 'tag_source', 'hardware_source', 'issues'))
+
+
+def for_list(game):
+    return {field: value for field, value in game.items() if field not in DETAIL_FIELDS}
+
+
+def matches_for_list(matches, reacted):
+    return [{**match, 'game': for_list(match['game'])} for match in with_reactions(matches, reacted)]
+
+
 @router.post('/recommendations')
 def recommendations(profile: RecommendationInput, request: Request):
     hardware, context = calculation_context(request, profile)
@@ -111,12 +126,13 @@ def recommendations(profile: RecommendationInput, request: Request):
     upgrades = upgrade_options(reactions['user'], result['excluded'], hardware)
     # Também fora do rules_v1: os candidatos que não chegaram ao corte de afinidade, com o motivo.
     below = below_cut(reactions['user'], list(by_id.values()), hardware)
-    result = {group: with_reactions(matches, reactions['reacted']) for group, matches in result.items()}
+    result = {group: matches_for_list(matches, reactions['reacted']) for group, matches in result.items()}
     history_issues = record_history(request, reactions['account'], profile, result, reactions['engine'])
-    return {**result, 'upgrades': upgrades, 'below': below, 'anchors': anchors,
+    # JSONResponse direto: tudo aqui já é JSON, e a conversão automática do FastAPI percorreria a resposta inteira.
+    return JSONResponse({**result, 'upgrades': upgrades, 'below': below, 'anchors': [for_list(game) for game in anchors],
         'issues': [*issues, *candidates['issues'], *reactions['issues'], *history_issues],
         'source': candidates.get('source', 'steam'), 'calculation': calculation_metadata(context, reactions['engine']),
-        'interactions': reactions['summary']}
+        'interactions': reactions['summary']})
 
 
 def record_history(request, account, profile, result, engine):

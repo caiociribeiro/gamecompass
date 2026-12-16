@@ -141,6 +141,14 @@ class AuthApiTests(unittest.TestCase):
     def register(self, client=None, **overrides):
         return (client or self.client).post('/api/auth/register', json={**CREDENTIALS, **overrides})
 
+    def test_invalid_form_does_not_send_the_password_back(self):
+        for path, body in (('/api/auth/register', {'name': 'T', 'email': 'a@example.invalid', 'password': 'curta'}),
+                           ('/api/auth/login', {'email': 'x', 'password': 'segredo-digitado', 'extra': 1})):
+            response = self.client.post(path, json=body)
+            self.assertEqual(response.status_code, 422)
+            self.assertNotIn(body['password'], response.text)
+            self.assertEqual({key for error in response.json()['detail'] for key in error}, {'type', 'loc', 'msg'})
+
     def test_register_hashes_password_and_sets_http_only_session_cookie(self):
         response = self.register()
         self.assertEqual(response.status_code, 201)

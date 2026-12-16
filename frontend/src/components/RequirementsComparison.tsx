@@ -41,7 +41,7 @@ export function RequirementsComparison({ match, profile, catalog }: {
     profile.os === "Windows" && profile.windowsVersion
       ? `Windows ${profile.windowsVersion} (64 bits)` : profile.os,
   ]
-  const platform = match.game.platforms[profile.os]
+  const platform = match.game.platforms?.[profile.os]
   const disk = LEVELS.map(({ key }) => diskSpace(platform?.[key]?.text))
   return (
     <div className="comparison-wrap">

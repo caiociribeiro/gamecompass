@@ -25,7 +25,7 @@ export function StorePrices({ game }: { game: Game }) {
     return (
       <>
         {game.price_text && (
-          <p className="hint">{game.price_text} na Steam em {new Date(game.source.collected_at).toLocaleDateString("pt-BR")}</p>
+          <p className="hint">{game.price_text} na Steam{game.source && <> em {new Date(game.source.collected_at).toLocaleDateString("pt-BR")}</>}</p>
         )}
         {steam}
       </>

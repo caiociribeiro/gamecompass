@@ -9,10 +9,10 @@ import { StorePrices } from "../components/StorePrices"
 import { useCatalog } from "../context/CatalogContext"
 import { useSession } from "../context/SessionContext"
 import { OPERATING_SYSTEMS } from "../data/hardware"
-import { apiError } from "../lib/api"
+import { apiError, apiGet } from "../lib/api"
 import { gameReturnTarget } from "../lib/navigation"
 import { compatibilityBadge, compatibilityLabel, recommendedPending } from "../lib/recommend"
-import type { GameMatch, OperatingSystem } from "../types"
+import type { Game, GameMatch, OperatingSystem } from "../types"
 import "../styles/results.css"
 
 export function GameDetail() {
@@ -32,7 +32,11 @@ export function GameDetail() {
   const cached = recommendations && [...recommendations.items, ...recommendations.pending, ...recommendations.excluded].find((item) => item.game.id === id)
   const [computed, setComputed] = useState<{ key: string; match: GameMatch } | null>(null)
   const matchKey = JSON.stringify([id, calculationKey])
-  const match = cached || (computed?.key === matchKey ? computed.match : null)
+  // A lista traz a comparação pronta, mas não os requisitos: esses são buscados ao abrir a ficha.
+  const [details, setDetails] = useState<Game | null>(null)
+  const needsDetails = Boolean(cached && !cached.game.platforms)
+  const found = cached || (computed?.key === matchKey ? computed.match : null)
+  const match = found && needsDetails && details && details.id === id ? { ...found, game: details } : found
   const game = match?.game
   const [error, setError] = useState<string | null>(null)
   const [revision, setRevision] = useState(0)
@@ -64,22 +68,32 @@ export function GameDetail() {
       .catch((error) => { if (!controller.signal.aborted) setError(apiError(error)) })
     return () => controller.abort()
   }, [id, cached, userId, compareGame, matchKey, revision])
+  useEffect(() => {
+    if (!needsDetails || !id) return
+    const controller = new AbortController()
+    setError(null)
+    apiGet<Game>(`/games/${encodeURIComponent(id)}`, controller.signal)
+      .then((found) => { if (!controller.signal.aborted) setDetails(found) })
+      .catch((error) => { if (!controller.signal.aborted) setError(apiError(error)) })
+    return () => controller.abort()
+  }, [id, needsDetails, revision])
   if (!user) return null
+  const retry = (
+    <button type="button" className="btn ghost small" onClick={() => setRevision((value) => value + 1)}>
+      Tentar novamente
+    </button>
+  )
   if (!game || !match)
     return (
       <div className="page narrow">
         <p className="empty" role={error ? "alert" : "status"}>
           {error || "Consultando os detalhes e a comparação…"}
         </p>
-        {error && (
-          <button type="button" className="btn ghost small" onClick={() => setRevision((value) => value + 1)}>
-            Tentar novamente
-          </button>
-        )}
+        {error && retry}
         <Link to={back.to} replace onClick={goBack}>{back.label}</Link>
       </div>
     )
-  const platform = game.platforms[system]
+  const platform = game.platforms?.[system]
   const tabs = [
     { id: "comparison", label: "COMPARAÇÃO COM SEU PC" },
     { id: "steam", label: "REQUISITOS NA STEAM" },
@@ -198,68 +212,80 @@ export function GameDetail() {
             </button>
           ))}
         </div>
-        <p className="hint">
-          {platform.native_support === true
-            ? `Suporte nativo a ${system} informado pela Steam.`
-            : platform.native_support === false
-              ? `A Steam não informa suporte nativo a ${system}.`
-              : "Suporte nativo não informado."}
-        </p>
-        <div className="requirements-grid">
-          {(
-            [
-              ["minimum", "Mínimos"],
-              ["recommended", "Recomendados"],
-            ] as const
-          ).map(([level, label]) => {
-            const block = platform[level]
-            return (
-              <section className="requirements-panel" key={level}>
-                <h3>{label}</h3>
-                {block ? (
-                  <>
-                    {block.requirements_kind === "notes_only" && (
-                      <p className="hint">A Steam publicou apenas observações neste nível, sem especificar CPU, GPU, RAM ou sistema operacional.</p>
+        {!platform && (
+          <>
+            <p className="empty" role={error ? "alert" : "status"}>{error || "Consultando os requisitos…"}</p>
+            {error && retry}
+          </>
+        )}
+        {platform && (
+          <>
+            <p className="hint">
+              {platform.native_support === true
+                ? `Suporte nativo a ${system} informado pela Steam.`
+                : platform.native_support === false
+                  ? `A Steam não informa suporte nativo a ${system}.`
+                  : "Suporte nativo não informado."}
+            </p>
+            <div className="requirements-grid">
+              {(
+                [
+                  ["minimum", "Mínimos"],
+                  ["recommended", "Recomendados"],
+                ] as const
+              ).map(([level, label]) => {
+                const block = platform[level]
+                return (
+                  <section className="requirements-panel" key={level}>
+                    <h3>{label}</h3>
+                    {block ? (
+                      <>
+                        {block.requirements_kind === "notes_only" && (
+                          <p className="hint">A Steam publicou apenas observações neste nível, sem especificar CPU, GPU, RAM ou sistema operacional.</p>
+                        )}
+                        <pre className="requirements-text">{block.text}</pre>
+                        {Boolean(block.curation?.length) && (
+                          <details>
+                            <summary>A comparação usa referências manuais para requisitos genéricos</summary>
+                            <ul>
+                              {block.curation!.map((reference) => (
+                                <li key={reference.component_type}>
+                                  <strong>{reference.component_type === "CPU" ? "Processador" : "Placa de vídeo"}:</strong>{" "}
+                                  {reference.reference_models.join(" ou ")}. {reference.notes}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                        {block.requirements_kind !== "notes_only" && block.issues.length > 0 && (
+                          <details>
+                            <summary>Pendências de identificação</summary>
+                            <ul>
+                              {block.issues.map((issue, i) => (
+                                <li key={i}>{issue}</li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                      </>
+                    ) : (
+                      <p className="muted">Não informado pela Steam para esta plataforma.</p>
                     )}
-                    <pre className="requirements-text">{block.text}</pre>
-                    {Boolean(block.curation?.length) && (
-                      <details>
-                        <summary>A comparação usa referências manuais para requisitos genéricos</summary>
-                        <ul>
-                          {block.curation!.map((reference) => (
-                            <li key={reference.component_type}>
-                              <strong>{reference.component_type === "CPU" ? "Processador" : "Placa de vídeo"}:</strong>{" "}
-                              {reference.reference_models.join(" ou ")}. {reference.notes}
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-                    )}
-                    {block.requirements_kind !== "notes_only" && block.issues.length > 0 && (
-                      <details>
-                        <summary>Pendências de identificação</summary>
-                        <ul>
-                          {block.issues.map((issue, i) => (
-                            <li key={i}>{issue}</li>
-                          ))}
-                        </ul>
-                      </details>
-                    )}
-                  </>
-                ) : (
-                  <p className="muted">Não informado pela Steam para esta plataforma.</p>
-                )}
-              </section>
-            )
-          })}
-        </div>
-        <p className="hint">
-          Consulta: {new Date(game.source.collected_at).toLocaleString("pt-BR")} ·{" "}
-          <a href={game.source.source_url} target="_blank" rel="noreferrer">
-            Resposta da loja
-          </a>
-          .
-        </p>
+                  </section>
+                )
+              })}
+            </div>
+          </>
+        )}
+        {game.source && (
+          <p className="hint">
+            Consulta: {new Date(game.source.collected_at).toLocaleString("pt-BR")} ·{" "}
+            <a href={game.source.source_url} target="_blank" rel="noreferrer">
+              Resposta da loja
+            </a>
+            .
+          </p>
+        )}
       </section>
       {match.reasons.length > 0 && (
         <section className="pn" role="tabpanel" id="panel-why" aria-labelledby="tab-why" hidden={tab !== "why"}>

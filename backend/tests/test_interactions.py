@@ -277,7 +277,8 @@ class InteractionApiTests(unittest.TestCase):
         self.assertEqual(liked['reaction'], 'liked')
         # O jogo curtido não pontua contra si mesmo.
         self.assertNotIn('104', [a['id'] for a in liked['anchorMatches']])
-        self.assertEqual(self.client.post('/api/games/105/comparison', json=self.payload).json()['match'], match)
+        detail = self.client.post('/api/games/105/comparison', json=self.payload).json()['match']
+        self.assertEqual({**detail, 'game': None}, {**match, 'game': None})
 
     def test_three_reactions_turn_on_rules_v2_and_list_and_detail_agree(self):
         before = self.client.post('/api/recommendations', json=self.payload).json()
@@ -297,7 +298,7 @@ class InteractionApiTests(unittest.TestCase):
         self.assertTrue(any(reason.startswith(('Subiu', 'Desceu')) for reason in match['reasons']))
         detail = self.client.post('/api/games/105/comparison', json=self.payload).json()
         self.assertEqual(detail['calculation']['engine_version'], 'rules_v2')
-        self.assertEqual(detail['match'], match, 'a ficha e a lista mostram a mesma afinidade')
+        self.assertEqual({**detail['match'], 'game': None}, {**match, 'game': None}, 'a ficha e a lista mostram a mesma afinidade')
         history = self.client.get('/api/me/suggestions').json()['items']
         self.assertEqual(history[0]['engineVersion'], 'rules_v2')
 

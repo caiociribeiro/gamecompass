@@ -102,6 +102,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p "test_users_neo4j.py" -v
           python -m unittest discover -s tests -p "test_prices.py" -v
+          python -m unittest discover -s tests -p "test_graph_query.py" -v
       - name: Subir a API
         working-directory: backend
         run: |
