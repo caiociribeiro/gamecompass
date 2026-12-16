@@ -19,7 +19,7 @@ const ANCHORS = [
 ]
 
 test.afterAll(() => {
-  const query = `MATCH (u:User {email: "${email}"}) OPTIONAL MATCH (u)-[:HAS_SESSION]->(s:Session) DETACH DELETE u, s`
+  const query = `MATCH (u:User {email: "${email}"}) OPTIONAL MATCH (u)-[:HAS_SESSION|SUGGESTED]->(n) DETACH DELETE u, n`
   const script = `cypher-shell -u "\${NEO4J_AUTH%%/*}" -p "\${NEO4J_AUTH#*/}" '${query}'`
   try {
     execFileSync("docker", ["exec", CONTAINER, "sh", "-c", script], { stdio: "ignore", timeout: 60_000 })

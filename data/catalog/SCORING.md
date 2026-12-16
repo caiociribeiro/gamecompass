@@ -6,12 +6,14 @@ O índice é uma classificação preliminar do TCC1, preenchida por curadoria.
 As medições pertencem aos autores das referências. O GameCompass registra
 sua própria classe, a referência consultada e a justificativa.
 
-O índice atual tem 378 peças (176 CPUs e 202 GPUs), todas classificadas
+O índice atual tem 412 peças (199 CPUs e 213 GPUs), todas classificadas
 por curadoria aproximada, sem notas pendentes. A revisão mais recente,
+[REVIEW_2026_12_16.md](REVIEW_2026_12_16.md), incluiu 34 peças citadas pelos
+jogos da ampliação para 250. A anterior,
 [HARDWARE_REVIEW_2026_12.md](HARDWARE_REVIEW_2026_12.md), incluiu 51 peças de
 notebook e vídeo integrado com uma regra conservadora (a maior classe entre as
 peças de desktop que não são mais rápidas); a comparação com elas aparece como
-estimada. A anterior está em [HARDWARE_REVIEW_2026_11.md](HARDWARE_REVIEW_2026_11.md); as
+estimada. A de novembro está em [HARDWARE_REVIEW_2026_11.md](HARDWARE_REVIEW_2026_11.md); as
 53 CPUs e 71 GPUs da primeira revisão (124 peças) seguem descritas abaixo.
 As últimas 43 inclusões e os limites de comparação dos jogos estão em
 [REQUIREMENTS_REVIEW_2026_10.md](REQUIREMENTS_REVIEW_2026_10.md).

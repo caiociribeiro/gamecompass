@@ -2,7 +2,7 @@
 
 Recomenda jogos da Steam que combinam com o gosto da pessoa e que rodam no computador dela. A pessoa escolhe gêneros e temáticas, três jogos que já aprovou (as âncoras) e informa o computador. A API calcula a afinidade com o motor `rules_v1` e compara o computador com os requisitos mínimos e recomendados de cada jogo.
 
-Protótipo do TCC. O catálogo tem 120 jogos reais e um índice manual de 327 CPUs e GPUs.
+Protótipo do TCC. O catálogo tem 250 jogos reais e um índice manual de 412 CPUs e GPUs.
 
 ## Como funciona
 
@@ -52,7 +52,7 @@ As portas ficam presas ao `127.0.0.1` e podem ser trocadas no `.env`. Ao publica
 
 O `.env` define a senha local do Neo4j (`compass_secret`) e é ignorado pelo Git. `NEO4J_AUTH` só vale na criação do volume: mudar a senha depois não altera um banco que já existe. O Neo4j está fixo na 5.23.0; não reaproveite um volume criado por uma versão mais nova.
 
-O catálogo já vem pronto. A cada `up`, o serviço `catalog` confere o Neo4j e, se o banco estiver vazio ou desatualizado, carrega as 327 peças e os 120 jogos versionados em `data/catalog/`. Num banco novo isso leva menos de um minuto, e nos `up` seguintes só confere. A API só sobe depois disso. Não é preciso coletar nada da Steam nem rodar scripts.
+O catálogo já vem pronto. A cada `up`, o serviço `catalog` confere o Neo4j e, se o banco estiver vazio ou desatualizado, carrega as 412 peças e os 250 jogos versionados em `data/catalog/`. Num banco novo isso leva menos de um minuto, e nos `up` seguintes só confere. A API só sobe depois disso. Não é preciso coletar nada da Steam nem rodar scripts.
 
 Para **atualizar** o catálogo (trocar jogos, revisar requisitos ou peças), quem mantém o projeto roda o `scripts/update_catalog.py` e versiona o `data/catalog/games_manual_v1.json` que ele gera. No próximo `up`, todas as máquinas recebem a versão nova, e os jogos que saíram da seleção são removidos (exceto os que têm reação de alguma conta). O passo a passo está em [data/catalog/GAMES.md](data/catalog/GAMES.md#atualizar-o-catálogo).
 
@@ -136,5 +136,5 @@ Restaurar de novo não duplica nada. Sessões não entram no backup: cada pessoa
 
 - **Afinidade:** os pesos são heurísticos e não representam probabilidade. A avaliação com usuários ainda é necessária.
 - **Requisitos:** a comparação usa um índice manual aproximado de CPUs e GPUs. Não garante FPS e não confere VRAM, DirectX, instruções ou espaço em disco. O que não dá para comprovar fica pendente.
-- **Catálogo:** são 120 jogos escolhidos. O grafo não cobre toda a loja da Steam.
+- **Catálogo:** são 250 jogos escolhidos. O grafo não cobre toda a loja da Steam.
 - **Contas:** não há recuperação de senha por e-mail.

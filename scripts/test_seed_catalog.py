@@ -89,7 +89,7 @@ class SeedCatalogTests(unittest.TestCase):
     def test_versioned_file_has_the_whole_selection(self):
         selection = json.loads((seed_catalog.ROOT / "data/catalog/games.json").read_text(encoding="utf-8"))
         self.assertEqual(set(IDS), {str(item["id"]) for item in selection["games"]})
-        self.assertEqual(len(IDS), 120)
+        self.assertEqual(len(IDS), 250)
 
     def test_versioned_file_matches_the_versioned_hardware_aliases_and_curation(self):
         # Mudou o CSV, os aliases ou a curadoria? Rode update_catalog.py e versione o JSON novo.

@@ -2,7 +2,7 @@
 
 ## O que é versionado
 
-`games.json` contém a seleção de 120 AppIDs (troca por relevância em 10/11/2026, ver abaixo), o vocabulário de temáticas e
+`games.json` contém a seleção de 250 AppIDs (ampliação em 16/12/2026, ver abaixo), o vocabulário de temáticas e
 uma justificativa editorial por jogo. Nomes, gêneros gerais, requisitos,
 preços e capas vêm da coleta real de `appdetails`, em português e região BR.
 `editorial_genres` complementa os gêneros com Plataforma, Roguelike, Tiro
@@ -13,7 +13,7 @@ As tags representam a curadoria do GameCompass; não são apresentadas como
 tags da comunidade Steam. Os recursos de `categories` não substituem
 as preferências originais da interface.
 
-`games_manual_v1.json` é o catálogo já processado: os 120 jogos com requisitos interpretados, peças
+`games_manual_v1.json` é o catálogo já processado: os 250 jogos com requisitos interpretados, peças
 identificadas, gêneros, tags e os hashes do CSV, dos aliases, da curadoria e da seleção usados. É ele
 que o serviço `catalog` do Compose carrega no Neo4j a cada `up`; por isso quem clona o repositório
 recebe o catálogo pronto, sem coletar nada. As coletas brutas da Steam (`data/raw/`) continuam fora do
@@ -34,7 +34,7 @@ Para trocar jogos, revisar requisitos ou mudar peças e aliases:
    Ou reaproveitando uma coleta que você já tem (só reprocessa):
 
    ```bash
-   docker compose run --rm data python scripts/update_catalog.py --snapshot-dir data/raw/steam_games_lote120_20261112
+   docker compose run --rm data python scripts/update_catalog.py --snapshot-dir data/raw/steam_games_lote250_20261216
    ```
 
    Sem `--processed-dir`, o comando grava o resultado em `data/catalog/games_manual_v1.json`.
@@ -43,7 +43,7 @@ Para trocar jogos, revisar requisitos ou mudar peças e aliases:
    outras máquinas recebem a mesma versão; jogos que saíram da seleção são removidos do grafo, exceto
    os que têm interação de alguma conta.
 
-Seleção inicial, preservada nas ampliações para 50, 80 e 120 jogos:
+Seleção inicial, preservada nas ampliações para 50, 80, 120 e 250 jogos:
 
 | AppID | Jogo da seleção inicial |
 | --- | --- |
@@ -89,7 +89,7 @@ Não há jogo escolhido automaticamente para o perfil. Buscar nomes continua
 consultando a Steam; escolher um jogo catalogado aproveita o Neo4j.
 Se o catálogo não tiver candidatos ou estiver indisponível, a API pode
 usar os mais vendidos da Steam e informa essa troca na resposta/interface.
-Os 120 jogos selecionados formam uma base limitada; o grafo não busca todos os
+Os 250 jogos selecionados formam uma base limitada; o grafo não busca todos os
 similares existentes na loja.
 
 A ampliação para 80 inclui 30 novos AppIDs, com mais Puzzle, Plataforma, Roguelike e cooperativos. `reuse_snapshots.py`, chamado por `update_catalog.py --reuse-snapshot-dir ... --fetch`, verifica e copia as coletas selecionadas para o lote novo, preservando resposta e metadata. O manifesto guarda `reuse_sources` e o SHA-256 do manifesto anterior. O coletor completa somente os jogos ausentes. Nunca atualiza a data de uma resposta reaproveitada como se fosse uma coleta recente.
@@ -123,6 +123,12 @@ Os nós de jogos removidos continuam no Neo4j, porque a carga não apaga jogos o
 MATCH (g:Game) WHERE NOT g.id IN $appids AND NOT EXISTS { (:User)-[:INTERACTED]->(g) }
 DETACH DELETE g
 ```
+
+## Ampliação para 250 jogos (16/12/2026)
+
+Entraram 130 jogos para reforçar corridas (5 para 16), MMO (5 para 15), casual (7 para 25), puzzle (7 para 22), plataforma (10 para 28), roguelike (11 para 24) e esporte (4 para 21). As coletas novas são de 16/12/2026, em BR/português; as dos 120 anteriores foram reaproveitadas. Os 250 têm base de comparação no requisito mínimo do Windows. A lista, as temáticas, as 34 peças novas e as referências usadas estão em [REVIEW_2026_12_16.md](REVIEW_2026_12_16.md).
+
+O limite de jogos do projeto é 250 (`scripts/game_catalog.py` e `backend/app/services/game_graph.py`); uma nova ampliação precisa aumentar os dois.
 
 ## Contrato do grafo
 

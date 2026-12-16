@@ -1213,6 +1213,1309 @@
         "Cooperativo"
       ],
       "curation_notes": "RPG de ação e sobrevivência em mundo aberto de fantasia, para jogar sozinho ou em cooperação."
+    },
+    {
+      "id": "945360",
+      "tags": [
+        "Competitivo",
+        "Cooperativo",
+        "Ficção científica"
+      ],
+      "curation_notes": "Partidas de dedução social entre tripulantes e impostores em uma nave espacial."
+    },
+    {
+      "id": "3164500",
+      "tags": [
+        "Gestão",
+        "Mundo aberto",
+        "Cooperativo"
+      ],
+      "curation_notes": "Gestão de um império de drogas em uma cidade aberta, sozinho ou em cooperação."
+    },
+    {
+      "id": "477160",
+      "tags": [
+        "Cooperativo",
+        "Exploração",
+        "Relaxante"
+      ],
+      "curation_notes": "Enigmas de física em cenários oníricos, sozinho ou em grupo, sem pressa.",
+      "editorial_genres": [
+        "Plataforma",
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "1868140",
+      "tags": [
+        "Exploração",
+        "Gestão",
+        "Narrativa",
+        "Relaxante"
+      ],
+      "curation_notes": "Mergulho e pesca de dia e gestão de um restaurante de sushi à noite, com história."
+    },
+    {
+      "id": "1657630",
+      "tags": [
+        "Exploração",
+        "Ficção científica",
+        "Relaxante",
+        "Gestão"
+      ],
+      "curation_notes": "Criação de slimes e exploração de uma ilha colorida de outro planeta."
+    },
+    {
+      "id": "613100",
+      "tags": [
+        "Gestão",
+        "Relaxante"
+      ],
+      "curation_notes": "Reforma, limpeza e venda de casas em ritmo tranquilo."
+    },
+    {
+      "id": "431240",
+      "tags": [
+        "Competitivo",
+        "Relaxante",
+        "Cooperativo"
+      ],
+      "curation_notes": "Minigolfe para várias pessoas em percursos temáticos."
+    },
+    {
+      "id": "1562430",
+      "tags": [
+        "Exploração",
+        "Narrativa",
+        "Terror"
+      ],
+      "curation_notes": "Pesca e exploração de um arquipélago com mistério de inspiração lovecraftiana."
+    },
+    {
+      "id": "972660",
+      "tags": [
+        "Gestão",
+        "Narrativa",
+        "Relaxante",
+        "Exploração"
+      ],
+      "curation_notes": "Gestão de um barco que leva espíritos ao além, com história e exploração tranquila."
+    },
+    {
+      "id": "599140",
+      "tags": [
+        "Gestão",
+        "Fantasia"
+      ],
+      "curation_notes": "Gestão de um cemitério medieval com ofícios e criação de itens."
+    },
+    {
+      "id": "1455840",
+      "tags": [
+        "Gestão",
+        "Relaxante",
+        "Mundo aberto"
+      ],
+      "curation_notes": "Vida e gestão de negócios em uma ilha caribenha aberta."
+    },
+    {
+      "id": "1084600",
+      "tags": [
+        "Exploração",
+        "Gestão",
+        "Mundo aberto",
+        "Cooperativo",
+        "Relaxante"
+      ],
+      "curation_notes": "Oficina, fazenda e exploração de um deserto em mundo aberto, com cooperativo."
+    },
+    {
+      "id": "2198150",
+      "tags": [
+        "Relaxante"
+      ],
+      "curation_notes": "Construção livre de castelos e ruínas, sem objetivos nem pressão."
+    },
+    {
+      "id": "1401590",
+      "tags": [
+        "Fantasia",
+        "Gestão",
+        "Relaxante"
+      ],
+      "curation_notes": "Vida em um vale mágico com cuidado da vila e personagens de contos."
+    },
+    {
+      "id": "1158160",
+      "tags": [
+        "Gestão",
+        "Relaxante",
+        "Cooperativo",
+        "Exploração"
+      ],
+      "curation_notes": "Fazenda, vida na ilha e mergulho, com cooperativo."
+    },
+    {
+      "id": "384190",
+      "tags": [
+        "Exploração",
+        "Relaxante"
+      ],
+      "curation_notes": "Mergulho contemplativo e exploração do oceano."
+    },
+    {
+      "id": "1055540",
+      "tags": [
+        "Exploração",
+        "Relaxante"
+      ],
+      "curation_notes": "Passeio curto e tranquilo pela trilha de uma montanha."
+    },
+    {
+      "id": "860510",
+      "tags": [
+        "Terror",
+        "Fantasia"
+      ],
+      "curation_notes": "Plataforma e enigmas em ambientação sombria de fantasia.",
+      "editorial_genres": [
+        "Plataforma",
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "48000",
+      "tags": [
+        "Terror",
+        "Exploração"
+      ],
+      "curation_notes": "Plataforma e enigmas em um mundo sombrio, com narrativa ambiental.",
+      "editorial_genres": [
+        "Plataforma",
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "1931770",
+      "tags": [
+        "Exploração",
+        "Narrativa",
+        "Fantasia"
+      ],
+      "curation_notes": "Decifração de idiomas para reconectar os povos de uma torre.",
+      "editorial_genres": [
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "288160",
+      "tags": [
+        "Exploração",
+        "Narrativa",
+        "Fantasia"
+      ],
+      "curation_notes": "Enigmas sobre a passagem do tempo em uma ilha misteriosa.",
+      "editorial_genres": [
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "257510",
+      "tags": [
+        "Ficção científica",
+        "Narrativa",
+        "Exploração"
+      ],
+      "curation_notes": "Enigmas em primeira pessoa com história filosófica de ficção científica.",
+      "editorial_genres": [
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "1049410",
+      "tags": [
+        "Ficção científica"
+      ],
+      "curation_notes": "Enigmas de perspectiva e geometria impossível em um mundo abstrato.",
+      "editorial_genres": [
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "736260",
+      "tags": [
+        "Relaxante"
+      ],
+      "curation_notes": "Enigmas em que a pessoa reescreve as regras do cenário.",
+      "editorial_genres": [
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "1569580",
+      "tags": [
+        "Exploração",
+        "Narrativa"
+      ],
+      "curation_notes": "Exploração e enigmas em uma mansão cuja planta muda a cada dia.",
+      "editorial_genres": [
+        "Roguelike",
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "210970",
+      "tags": [
+        "Exploração"
+      ],
+      "curation_notes": "Exploração de uma ilha aberta repleta de enigmas de traçado.",
+      "editorial_genres": [
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "865360",
+      "tags": [
+        "Cooperativo",
+        "Narrativa"
+      ],
+      "curation_notes": "Enigmas cooperativos para duas pessoas que se comunicam por rádio.",
+      "editorial_genres": [
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "835960",
+      "tags": [
+        "Cooperativo",
+        "Narrativa"
+      ],
+      "curation_notes": "Enigmas cooperativos para duas pessoas em uma expedição a um castelo.",
+      "editorial_genres": [
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "1677770",
+      "tags": [
+        "Cooperativo",
+        "Narrativa"
+      ],
+      "curation_notes": "Enigmas cooperativos para duas pessoas em um parque abandonado.",
+      "editorial_genres": [
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "1497440",
+      "tags": [
+        "Ficção científica",
+        "Exploração"
+      ],
+      "curation_notes": "Enigmas com mundos dentro de mundos em uma jornada de ficção científica.",
+      "editorial_genres": [
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "1030300",
+      "tags": [
+        "Exploração",
+        "Fantasia"
+      ],
+      "curation_notes": "Exploração de um reino de fantasia com saltos, combate e habilidades.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "204360",
+      "tags": [
+        "Cooperativo",
+        "Fantasia"
+      ],
+      "curation_notes": "Pancadaria cooperativa de cavaleiros em um reino de fantasia."
+    },
+    {
+      "id": "2231450",
+      "tags": [],
+      "curation_notes": "Plataforma veloz em uma torre, com humor de desenho animado.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "774361",
+      "tags": [
+        "Fantasia",
+        "Narrativa",
+        "Exploração"
+      ],
+      "curation_notes": "Exploração e combate em um mundo sombrio de inspiração religiosa.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "40800",
+      "tags": [],
+      "curation_notes": "Plataforma de precisão com fases curtas e muitas tentativas.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "584400",
+      "tags": [],
+      "curation_notes": "Plataforma clássica com fases novas e revisitadas do Sonic.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "1237320",
+      "tags": [
+        "Mundo aberto",
+        "Ficção científica",
+        "Exploração"
+      ],
+      "curation_notes": "Plataforma em áreas abertas com exploração de ilhas.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "731490",
+      "tags": [],
+      "curation_notes": "Coletânea de três jogos de plataforma do Crash Bandicoot.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "996580",
+      "tags": [
+        "Fantasia",
+        "Exploração"
+      ],
+      "curation_notes": "Coletânea de três jogos de plataforma do dragão Spyro, com exploração de reinos.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "250760",
+      "tags": [
+        "Exploração"
+      ],
+      "curation_notes": "Exploração de masmorras com saltos, pá e chefes em estilo clássico.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "607080",
+      "tags": [
+        "Narrativa",
+        "Ficção científica",
+        "Exploração"
+      ],
+      "curation_notes": "Plataforma narrativa dentro da mente dos personagens, com poderes psíquicos.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "242550",
+      "tags": [],
+      "curation_notes": "Plataforma ritmada com fases desenhadas à mão e participação de outras pessoas.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "2868840",
+      "tags": [
+        "Fantasia",
+        "Cooperativo"
+      ],
+      "curation_notes": "Construção de baralho e monstros em uma torre de fantasia, com modo cooperativo.",
+      "editorial_genres": [
+        "Roguelike"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas."
+    },
+    {
+      "id": "1940340",
+      "tags": [
+        "Fantasia",
+        "Terror"
+      ],
+      "curation_notes": "Expedições em turnos com heróis sob estresse em um mundo sombrio.",
+      "editorial_genres": [
+        "Roguelike"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas."
+    },
+    {
+      "id": "1092790",
+      "tags": [
+        "Terror",
+        "Narrativa"
+      ],
+      "curation_notes": "Baralho, enigmas e mistério em uma cabana sinistra.",
+      "editorial_genres": [
+        "Roguelike",
+        "Puzzle"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas. Resolução de quebra-cabeças, investigação de mecanismos ou dedução organiza a progressão."
+    },
+    {
+      "id": "1942280",
+      "tags": [
+        "Ficção científica"
+      ],
+      "curation_notes": "Arenas contra hordas de alienígenas, com armas automáticas e compras entre as ondas.",
+      "editorial_genres": [
+        "Roguelike",
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "1217060",
+      "tags": [
+        "Cooperativo",
+        "Fantasia"
+      ],
+      "curation_notes": "Tiro em primeira pessoa com fases e melhorias combinadas, sozinho ou em grupo.",
+      "editorial_genres": [
+        "Roguelike",
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "881100",
+      "tags": [
+        "Fantasia",
+        "Exploração"
+      ],
+      "curation_notes": "Exploração de cavernas com magias e simulação física de cada pixel.",
+      "editorial_genres": [
+        "Roguelike"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas."
+    },
+    {
+      "id": "1147560",
+      "tags": [
+        "Fantasia"
+      ],
+      "curation_notes": "Ação de plataforma com troca de crânios e habilidades a cada tentativa.",
+      "editorial_genres": [
+        "Plataforma",
+        "Roguelike"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas."
+    },
+    {
+      "id": "1336490",
+      "tags": [
+        "Gestão",
+        "Fantasia"
+      ],
+      "curation_notes": "Construção de vilas de fantasia contra o tempo, em assentamentos sucessivos.",
+      "editorial_genres": [
+        "Roguelike"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas."
+    },
+    {
+      "id": "1282730",
+      "tags": [
+        "Fantasia",
+        "Gestão"
+      ],
+      "curation_notes": "Expedições automáticas em que a pessoa monta o cenário e administra recursos.",
+      "editorial_genres": [
+        "Roguelike"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas."
+    },
+    {
+      "id": "418530",
+      "tags": [
+        "Exploração",
+        "Ficção científica"
+      ],
+      "curation_notes": "Exploração de cavernas em outro planeta com armas e itens variados.",
+      "editorial_genres": [
+        "Plataforma",
+        "Roguelike",
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "590380",
+      "tags": [
+        "Ficção científica",
+        "Gestão",
+        "Exploração"
+      ],
+      "curation_notes": "Comando de tropas e recursos contra uma ameaça espacial, planeta a planeta.",
+      "editorial_genres": [
+        "Roguelike"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas."
+    },
+    {
+      "id": "1253920",
+      "tags": [
+        "Fantasia"
+      ],
+      "curation_notes": "Castelo que muda a cada tentativa, explorado por gerações de herdeiros.",
+      "editorial_genres": [
+        "Plataforma",
+        "Roguelike"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários. Categoria editorial ampla para a família roguelike/roguelite, com tentativas e combinações de habilidades ou cartas."
+    },
+    {
+      "id": "1222680",
+      "tags": [
+        "Competitivo",
+        "Mundo aberto"
+      ],
+      "curation_notes": "Corridas de rua e perseguições policiais em cidade aberta."
+    },
+    {
+      "id": "2483190",
+      "tags": [
+        "Competitivo",
+        "Mundo aberto",
+        "Exploração"
+      ],
+      "curation_notes": "Corridas e exploração de um Japão em mundo aberto."
+    },
+    {
+      "id": "1846380",
+      "tags": [
+        "Competitivo",
+        "Mundo aberto",
+        "Narrativa"
+      ],
+      "curation_notes": "Corridas de rua em cidade aberta, com campanha narrativa."
+    },
+    {
+      "id": "1465360",
+      "tags": [
+        "Exploração",
+        "Mundo aberto",
+        "Cooperativo",
+        "Relaxante"
+      ],
+      "curation_notes": "Transporte fora de estrada em mapas abertos, com cooperativo."
+    },
+    {
+      "id": "690790",
+      "tags": [
+        "Competitivo"
+      ],
+      "curation_notes": "Corridas de rali com etapas contra o tempo e disputas entre pessoas."
+    },
+    {
+      "id": "805550",
+      "tags": [
+        "Competitivo"
+      ],
+      "curation_notes": "Simulação de corridas de GT com disputas entre pessoas."
+    },
+    {
+      "id": "228380",
+      "tags": [
+        "Competitivo"
+      ],
+      "curation_notes": "Corridas com contato e demolição de carros."
+    },
+    {
+      "id": "3059520",
+      "tags": [
+        "Competitivo",
+        "Gestão",
+        "Narrativa"
+      ],
+      "curation_notes": "Temporada de Fórmula 1 com corridas, gestão de equipe e modo história."
+    },
+    {
+      "id": "2698940",
+      "tags": [
+        "Competitivo",
+        "Mundo aberto",
+        "Cooperativo"
+      ],
+      "curation_notes": "Corridas e eventos em uma ilha aberta, com atividades em equipe."
+    },
+    {
+      "id": "2486820",
+      "tags": [
+        "Competitivo"
+      ],
+      "curation_notes": "Corridas arcade entre personagens, com disputas para várias pessoas."
+    },
+    {
+      "id": "1238080",
+      "tags": [
+        "Mundo aberto",
+        "Competitivo"
+      ],
+      "curation_notes": "Corridas e acidentes em uma cidade aberta."
+    },
+    {
+      "id": "2138720",
+      "tags": [
+        "Competitivo",
+        "Cooperativo"
+      ],
+      "curation_notes": "Partidas de futebol em equipe, com controle de um único atleta."
+    },
+    {
+      "id": "2290180",
+      "tags": [
+        "Competitivo",
+        "Mundo aberto",
+        "Cooperativo",
+        "Exploração"
+      ],
+      "curation_notes": "Esportes radicais em parques naturais abertos, com provas para várias pessoas."
+    },
+    {
+      "id": "3472040",
+      "tags": [
+        "Competitivo",
+        "Narrativa"
+      ],
+      "curation_notes": "Basquete com partidas entre pessoas e modo de carreira."
+    },
+    {
+      "id": "681280",
+      "tags": [
+        "Exploração",
+        "Relaxante"
+      ],
+      "curation_notes": "Descidas de bicicleta em montanhas geradas a cada partida."
+    },
+    {
+      "id": "1451190",
+      "tags": [
+        "Competitivo",
+        "Gestão"
+      ],
+      "curation_notes": "Lutas de boxe licenciadas, com carreira e gestão de atletas."
+    },
+    {
+      "id": "861650",
+      "tags": [
+        "Relaxante",
+        "Exploração"
+      ],
+      "curation_notes": "Manobras livres de skate em locais urbanos reais."
+    },
+    {
+      "id": "2395210",
+      "tags": [
+        "Competitivo",
+        "Cooperativo"
+      ],
+      "curation_notes": "Manobras de skate em pistas clássicas, com modos para várias pessoas."
+    },
+    {
+      "id": "2878960",
+      "tags": [
+        "Competitivo",
+        "Narrativa"
+      ],
+      "curation_notes": "Luta livre profissional com modos de história e disputas."
+    },
+    {
+      "id": "2385530",
+      "tags": [
+        "Competitivo",
+        "Relaxante"
+      ],
+      "curation_notes": "Golfe em campos reais, com carreira e disputas."
+    },
+    {
+      "id": "1665460",
+      "tags": [
+        "Competitivo"
+      ],
+      "curation_notes": "Partidas de futebol entre pessoas e montagem de elenco."
+    },
+    {
+      "id": "306130",
+      "tags": [
+        "Mundo aberto",
+        "Fantasia",
+        "Exploração",
+        "Narrativa",
+        "Cooperativo"
+      ],
+      "curation_notes": "RPG online em mundo aberto de fantasia, com histórias e masmorras em grupo."
+    },
+    {
+      "id": "1151340",
+      "tags": [
+        "Mundo aberto",
+        "Ficção científica",
+        "Exploração",
+        "Cooperativo"
+      ],
+      "curation_notes": "RPG de tiro online em mundo aberto pós-apocalíptico.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "39210",
+      "tags": [
+        "Mundo aberto",
+        "Fantasia",
+        "Narrativa",
+        "Cooperativo"
+      ],
+      "curation_notes": "RPG online de fantasia com campanha narrativa e masmorras em grupo."
+    },
+    {
+      "id": "1599340",
+      "tags": [
+        "Mundo aberto",
+        "Fantasia",
+        "Cooperativo",
+        "Competitivo"
+      ],
+      "curation_notes": "RPG de ação online com masmorras em grupo e combate entre pessoas."
+    },
+    {
+      "id": "582660",
+      "tags": [
+        "Mundo aberto",
+        "Fantasia",
+        "Exploração",
+        "Competitivo"
+      ],
+      "curation_notes": "RPG online de fantasia com exploração, ofícios e guerras entre guildas."
+    },
+    {
+      "id": "2429640",
+      "tags": [
+        "Mundo aberto",
+        "Fantasia",
+        "Cooperativo",
+        "Competitivo"
+      ],
+      "curation_notes": "RPG online de fantasia com eventos em grupo e guerras entre guildas."
+    },
+    {
+      "id": "236390",
+      "tags": [
+        "Competitivo"
+      ],
+      "curation_notes": "Combates entre veículos militares em batalhas para várias pessoas.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "238960",
+      "tags": [
+        "Fantasia",
+        "Cooperativo"
+      ],
+      "curation_notes": "RPG de ação online com masmorras, itens e progressão de personagem."
+    },
+    {
+      "id": "1284210",
+      "tags": [
+        "Mundo aberto",
+        "Fantasia",
+        "Exploração",
+        "Narrativa",
+        "Cooperativo"
+      ],
+      "curation_notes": "RPG online de fantasia com eventos coletivos e exploração."
+    },
+    {
+      "id": "242760",
+      "tags": [
+        "Terror",
+        "Mundo aberto",
+        "Cooperativo",
+        "Exploração"
+      ],
+      "curation_notes": "Sobrevivência e construção em uma floresta aberta habitada por canibais."
+    },
+    {
+      "id": "1326470",
+      "tags": [
+        "Terror",
+        "Mundo aberto",
+        "Cooperativo",
+        "Exploração"
+      ],
+      "curation_notes": "Sobrevivência e construção em uma ilha aberta de terror, com cooperativo."
+    },
+    {
+      "id": "534380",
+      "tags": [
+        "Terror",
+        "Mundo aberto",
+        "Cooperativo",
+        "Narrativa"
+      ],
+      "curation_notes": "Sobrevivência e travessia urbana contra infectados, com campanha cooperativa."
+    },
+    {
+      "id": "3764200",
+      "tags": [
+        "Terror",
+        "Narrativa"
+      ],
+      "curation_notes": "Terror de sobrevivência com investigação e combate em campanha narrativa.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "1196590",
+      "tags": [
+        "Terror",
+        "Narrativa",
+        "Fantasia"
+      ],
+      "curation_notes": "Terror em primeira pessoa em uma vila isolada com criaturas.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "418370",
+      "tags": [
+        "Terror",
+        "Narrativa",
+        "Exploração"
+      ],
+      "curation_notes": "Terror em primeira pessoa em uma fazenda isolada.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "2124490",
+      "tags": [
+        "Terror",
+        "Narrativa",
+        "Exploração"
+      ],
+      "curation_notes": "Terror psicológico em uma cidade tomada pela névoa."
+    },
+    {
+      "id": "236850",
+      "tags": [
+        "Gestão",
+        "Competitivo"
+      ],
+      "curation_notes": "Grande estratégia histórica com administração de países, comércio e guerras."
+    },
+    {
+      "id": "1363080",
+      "tags": [
+        "Gestão",
+        "Relaxante"
+      ],
+      "curation_notes": "Construção e gestão de vila medieval, com batalhas."
+    },
+    {
+      "id": "1366540",
+      "tags": [
+        "Gestão",
+        "Ficção científica",
+        "Exploração"
+      ],
+      "curation_notes": "Automação de fábricas em escala de sistemas estelares."
+    },
+    {
+      "id": "1466860",
+      "tags": [
+        "Gestão",
+        "Competitivo"
+      ],
+      "curation_notes": "Estratégia em tempo real com administração de bases e disputas entre pessoas."
+    },
+    {
+      "id": "949230",
+      "tags": [
+        "Gestão",
+        "Relaxante"
+      ],
+      "curation_notes": "Construção e gestão de cidades em grande escala."
+    },
+    {
+      "id": "493340",
+      "tags": [
+        "Gestão",
+        "Relaxante"
+      ],
+      "curation_notes": "Construção e gestão de parques de diversão."
+    },
+    {
+      "id": "916440",
+      "tags": [
+        "Gestão",
+        "Competitivo"
+      ],
+      "curation_notes": "Construção e gestão de cidades e rotas comerciais no século XIX."
+    },
+    {
+      "id": "535930",
+      "tags": [
+        "Gestão"
+      ],
+      "curation_notes": "Planejamento de ferrovias e gestão de túneis contra incêndios e inundações."
+    },
+    {
+      "id": "282070",
+      "tags": [
+        "Gestão",
+        "Narrativa"
+      ],
+      "curation_notes": "Sobrevivência de civis em uma cidade sitiada, com gestão de abrigo."
+    },
+    {
+      "id": "1222140",
+      "tags": [
+        "Narrativa",
+        "Ficção científica"
+      ],
+      "curation_notes": "História interativa sobre androides, com escolhas e desfechos variados."
+    },
+    {
+      "id": "319630",
+      "tags": [
+        "Narrativa",
+        "Ficção científica"
+      ],
+      "curation_notes": "Aventura narrativa com escolhas e retorno no tempo."
+    },
+    {
+      "id": "2001120",
+      "tags": [
+        "Cooperativo",
+        "Narrativa",
+        "Ficção científica",
+        "Fantasia"
+      ],
+      "curation_notes": "Aventura cooperativa para duas pessoas em mundos de ficção científica e fantasia.",
+      "editorial_genres": [
+        "Plataforma"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Progressão centrada em movimentação, saltos ou travessia de cenários."
+    },
+    {
+      "id": "1888930",
+      "tags": [
+        "Narrativa",
+        "Terror",
+        "Ficção científica"
+      ],
+      "curation_notes": "Jornada narrativa de sobrevivência em um país devastado por uma infecção."
+    },
+    {
+      "id": "2531310",
+      "tags": [
+        "Narrativa",
+        "Terror",
+        "Ficção científica"
+      ],
+      "curation_notes": "Continuação narrativa em um país devastado, com furtividade e combate."
+    },
+    {
+      "id": "414340",
+      "tags": [
+        "Narrativa",
+        "Fantasia",
+        "Terror"
+      ],
+      "curation_notes": "Jornada narrativa de uma guerreira pelo submundo nórdico."
+    },
+    {
+      "id": "752590",
+      "tags": [
+        "Narrativa",
+        "Terror"
+      ],
+      "curation_notes": "Aventura furtiva de dois irmãos durante a peste e a Inquisição."
+    },
+    {
+      "id": "501300",
+      "tags": [
+        "Narrativa",
+        "Exploração"
+      ],
+      "curation_notes": "Narrativa curta sobre a história de uma família em sua casa."
+    },
+    {
+      "id": "22380",
+      "tags": [
+        "Ficção científica",
+        "Mundo aberto",
+        "Narrativa",
+        "Exploração"
+      ],
+      "curation_notes": "RPG pós-apocalíptico em mundo aberto com escolhas e facções.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "1903340",
+      "tags": [
+        "Fantasia",
+        "Narrativa",
+        "Exploração"
+      ],
+      "curation_notes": "RPG em turnos de fantasia com campanha narrativa."
+    },
+    {
+      "id": "1771300",
+      "tags": [
+        "Narrativa",
+        "Mundo aberto",
+        "Exploração"
+      ],
+      "curation_notes": "RPG medieval realista em mundo aberto, com campanha narrativa."
+    },
+    {
+      "id": "524220",
+      "tags": [
+        "Ficção científica",
+        "Narrativa",
+        "Mundo aberto"
+      ],
+      "curation_notes": "RPG de ação com androides e máquinas, em áreas abertas."
+    },
+    {
+      "id": "570940",
+      "tags": [
+        "Fantasia",
+        "Exploração"
+      ],
+      "curation_notes": "RPG de ação em um mundo interligado de fantasia sombria."
+    },
+    {
+      "id": "1687950",
+      "tags": [
+        "Narrativa",
+        "Fantasia"
+      ],
+      "curation_notes": "RPG em turnos sobre estudantes, vida social e um mundo sobrenatural."
+    },
+    {
+      "id": "1328670",
+      "tags": [
+        "Ficção científica",
+        "Narrativa",
+        "Exploração"
+      ],
+      "curation_notes": "Trilogia de RPG espacial com tiro, escolhas e exploração.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "2623190",
+      "tags": [
+        "Fantasia",
+        "Mundo aberto",
+        "Exploração"
+      ],
+      "curation_notes": "RPG de fantasia em mundo aberto com exploração livre."
+    },
+    {
+      "id": "1462040",
+      "tags": [
+        "Fantasia",
+        "Narrativa",
+        "Mundo aberto"
+      ],
+      "curation_notes": "RPG de ação em áreas abertas com campanha narrativa."
+    },
+    {
+      "id": "1235140",
+      "tags": [
+        "Narrativa",
+        "Gestão"
+      ],
+      "curation_notes": "RPG em turnos com campanha narrativa em Yokohama e gestão de empresa."
+    },
+    {
+      "id": "1144200",
+      "tags": [
+        "Cooperativo"
+      ],
+      "curation_notes": "Tiro tático cooperativo em operações policiais.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "1237970",
+      "tags": [
+        "Ficção científica",
+        "Competitivo",
+        "Narrativa"
+      ],
+      "curation_notes": "Tiro com pilotos e robôs gigantes, em campanha e partidas entre pessoas.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "2183900",
+      "tags": [
+        "Ficção científica",
+        "Cooperativo",
+        "Narrativa"
+      ],
+      "curation_notes": "Ação e tiro contra hordas alienígenas, com campanha cooperativa.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "552520",
+      "tags": [
+        "Mundo aberto",
+        "Cooperativo",
+        "Narrativa"
+      ],
+      "curation_notes": "Tiro em mundo aberto com campanha narrativa e cooperativo.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "812140",
+      "tags": [
+        "Mundo aberto",
+        "Narrativa",
+        "Exploração"
+      ],
+      "curation_notes": "RPG de ação na Grécia antiga em mundo aberto, com escolhas."
+    },
+    {
+      "id": "379720",
+      "tags": [
+        "Ficção científica",
+        "Terror"
+      ],
+      "curation_notes": "Tiro veloz contra demônios em uma base em Marte.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "1593500",
+      "tags": [
+        "Fantasia",
+        "Narrativa",
+        "Exploração"
+      ],
+      "curation_notes": "Ação e jornada narrativa pela mitologia nórdica."
+    },
+    {
+      "id": "397540",
+      "tags": [
+        "Ficção científica",
+        "Cooperativo",
+        "Exploração"
+      ],
+      "curation_notes": "Tiro cooperativo com busca de armas em vários planetas.",
+      "editorial_genres": [
+        "Tiro"
+      ],
+      "genre_curation_notes": "Classificação de jogabilidade do GameCompass. Armas de fogo ou combate de tiro fazem parte central da jogabilidade."
+    },
+    {
+      "id": "208650",
+      "tags": [
+        "Mundo aberto",
+        "Narrativa"
+      ],
+      "curation_notes": "Ação e investigação em uma cidade aberta, com campanha narrativa."
+    },
+    {
+      "id": "1817070",
+      "tags": [
+        "Mundo aberto",
+        "Narrativa"
+      ],
+      "curation_notes": "Ação e travessia de uma cidade aberta, com campanha narrativa."
+    },
+    {
+      "id": "1659040",
+      "tags": [
+        "Exploração",
+        "Narrativa"
+      ],
+      "curation_notes": "Furtividade em locais amplos, com várias maneiras de cumprir missões."
+    },
+    {
+      "id": "287700",
+      "tags": [
+        "Mundo aberto",
+        "Narrativa",
+        "Cooperativo"
+      ],
+      "curation_notes": "Infiltração tática em áreas abertas, com gestão de base."
     }
   ]
 }
