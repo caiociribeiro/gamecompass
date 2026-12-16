@@ -1,0 +1,42 @@
+name: Dependências
+
+# Procura alertas de segurança conhecidos nas dependências que vão para o ar. Fica fora do CI de propósito: um alerta
+# novo pode surgir a qualquer dia, sem relação com o pull request aberto, e não deve travar o merge dele.
+
+on:
+  pull_request:
+    paths: ["**/package-lock.json", "**/requirements.txt", ".github/workflows/dependencias.yml"]
+  schedule:
+    - cron: "0 11 * * 1" # segundas, 8h de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    name: Frontend (npm audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verificar as dependências do site (alertas altos e críticos)
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
+
+  pip:
+    name: API e scripts (pip-audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verificar as dependências do Python
+        run: |
+          pip install pip-audit
+          pip-audit -r backend/requirements.txt -r scripts/requirements.txt

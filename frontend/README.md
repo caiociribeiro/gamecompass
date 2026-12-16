@@ -60,6 +60,7 @@ O Vite encaminha `/api` para `API_PORT` do `.env` da raiz (8000 por padrão), ou
 ## Testes
 
 ```bash
+npm run lint
 npm test
 ```
 
@@ -67,7 +68,7 @@ npm test
 npm run build
 ```
 
-`npm test` roda os testes de unidade e de interface. Os de interface montam os componentes reais num jsdom, com respostas HTTP fictícias. `npm run build` checa os tipos e gera o build.
+`npm run lint` roda o ESLint: promessas esquecidas, regras dos hooks e acessibilidade (o `eslint.config.js` explica o que ficou desligado). `npm test` roda os testes de unidade e de interface. Os de interface montam os componentes reais num jsdom, com respostas HTTP fictícias. `npm run build` checa os tipos e gera o build.
 
 O teste de ponta a ponta percorre cadastro, as quatro fases, as reações, a ficha, a conta e a saída, só pelos botões da tela. Ele roda contra a pilha no ar em http://127.0.0.1:5173, cria uma conta descartável e a apaga no fim. Não faz parte do CI, porque precisa do catálogo carregado no Neo4j. Na primeira vez, baixe o Chromium:
 

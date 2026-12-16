@@ -78,7 +78,7 @@ export function Landing() {
   useTitle("GameCompass")
   const { user, guest, startGuest } = useSession()
   const navigate = useNavigate()
-  const tryAsGuest = () => { startGuest(); navigate("/app") }
+  const tryAsGuest = () => { startGuest(); void navigate("/app") }
 
   return (
     <div className="public">

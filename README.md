@@ -62,7 +62,8 @@ Para **atualizar** o catálogo (trocar jogos, revisar requisitos ou peças), que
 |---|---|---|
 | API | `docker compose run --rm --no-deps api python -m unittest discover -s tests -v` | Sim |
 | Scripts de dados | `python -m unittest discover -s scripts -p "test_*.py" -v` | Sim |
-| Frontend (unidade, interface e build) | `cd frontend && npm test && npm run build` | Sim |
+| Frontend (lint, unidade, interface e build) | `cd frontend && npm run lint && npm test && npm run build` | Sim |
+| Alertas de segurança nas dependências | `cd frontend && npm audit --omit=dev` | Em `dependencias.yml`: quando elas mudam e toda segunda |
 | API e carregadores com Neo4j real | `GAMECOMPASS_TEST_NEO4J=1` em `test_users_neo4j.py`; `scripts/test_*_loader.py --integration` | Sim (job `neo4j`) |
 | Ponta a ponta pela API | `GAMECOMPASS_E2E=1 python3 tests/e2e/test_api_flow.py` | Sim (job `neo4j`) |
 | Ponta a ponta no navegador | `cd frontend && npm run e2e` | Não (precisa do catálogo no Neo4j) |

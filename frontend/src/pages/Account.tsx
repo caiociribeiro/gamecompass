@@ -276,7 +276,7 @@ export function Account() {
         type="button"
         className="btn danger"
         onClick={() => {
-          navigate("/")
+          void navigate("/")
           void logout()
         }}
       >
@@ -299,7 +299,7 @@ export function Account() {
               const message = await deleteAccount(password)
               setDeleting(false)
               if (message) setDeleteNote(message)
-              else navigate("/")
+              else void navigate("/")
             }}
           >
             <p className="form-error">Isso não pode ser desfeito.</p>

@@ -27,7 +27,7 @@ export type BrowserHardware = {
 }
 
 function tokens(text: string) {
-  return text.toLowerCase().replace(/\((r|tm)\)|®|™/g, " ").split(/[^a-z0-9.\-]+/).filter(Boolean)
+  return text.toLowerCase().replace(/\((r|tm)\)|®|™/g, " ").split(/[^a-z0-9.-]+/).filter(Boolean)
 }
 
 /** Tira o invólucro do ANGLE, o código do dispositivo e os sufixos do driver; sobra o nome da placa. */

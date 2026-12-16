@@ -21,10 +21,12 @@ export function GameDetail() {
   function goBack(event: MouseEvent<HTMLAnchorElement>) {
     if (back.historyBack && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
       event.preventDefault()
-      navigate(-1)
+      void navigate(-1)
     }
   }
   const { user, guest } = useSession()
+  // Os efeitos dependem de quem está na sessão, não de cada edição do perfil.
+  const userId = user?.id
   const { hardware, compareGame, recommendations, calculationKey, reactions, reactionsStale, reactToGame, recordView, setWishlist } = useCatalog()
   const cached = recommendations && [...recommendations.items, ...recommendations.pending, ...recommendations.excluded].find((item) => item.game.id === id)
   const [computed, setComputed] = useState<{ key: string; match: GameMatch } | null>(null)
@@ -47,20 +49,20 @@ export function GameDetail() {
   useEffect(() => {
     // Uma visualização por abertura da página, mesmo com a renderização dupla do modo de desenvolvimento.
     // Visitante não tem histórico: nada é registrado, e os botões que pedem conta ficam escondidos.
-    if (!id || !user || guest || viewed.current === id) return
+    if (!id || !userId || guest || viewed.current === id) return
     viewed.current = id
-    recordView(id).then((found) => { if (found) setWish({ id, saved: Boolean(found.wishlistedAt) }) })
-  }, [id, user?.id, guest, recordView])
+    void recordView(id).then((found) => { if (found) setWish({ id, saved: Boolean(found.wishlistedAt) }) })
+  }, [id, userId, guest, recordView])
   const reaction = id && reactions[id] !== undefined ? reactions[id] : match?.reaction
   useEffect(() => {
-    if (cached || !id || !user) return
+    if (cached || !id || !userId) return
     const controller = new AbortController()
     setError(null)
     compareGame(id, controller.signal)
       .then((result) => { if (!controller.signal.aborted) setComputed({ key: matchKey, match: result }) })
       .catch((error) => { if (!controller.signal.aborted) setError(apiError(error)) })
     return () => controller.abort()
-  }, [id, cached, user?.id, compareGame, matchKey, revision])
+  }, [id, cached, userId, compareGame, matchKey, revision])
   if (!user) return null
   if (!game || !match)
     return (
