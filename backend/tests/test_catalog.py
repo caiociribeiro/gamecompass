@@ -208,9 +208,9 @@ class CatalogTests(unittest.TestCase):
     def similar_fixture(self):
         """Fixture: o jogo 10 tem 4 facetas (RPG, Ação, Fantasia, Exploração); os candidatos variam o que compartilham."""
         self.driver.similar_rows = [
-            {"id": "11", "title": "Jogo fixture 11", "shared_genres": ["RPG"], "shared_tags": ["Fantasia"], "mine": 4, "theirs": 2},
-            {"id": "12", "title": "Jogo fixture 12", "shared_genres": ["RPG", "Ação"], "shared_tags": [], "mine": 4, "theirs": 6},
-            {"id": "13", "title": "Jogo fixture 13", "shared_genres": ["Ação"], "shared_tags": [], "mine": 4, "theirs": 4},
+            {"id": "11", "title": "Jogo fixture 11", "shared_genres": ["RPG"], "shared_tags": ["Fantasia"], "mine": 4, "theirs": 2, "same_studio": False},
+            {"id": "12", "title": "Jogo fixture 12", "shared_genres": ["RPG", "Ação"], "shared_tags": [], "mine": 4, "theirs": 6, "same_studio": True},
+            {"id": "13", "title": "Jogo fixture 13", "shared_genres": ["Ação"], "shared_tags": [], "mine": 4, "theirs": 4, "same_studio": True},
         ]
         rows = []
         for appid, developer in (("11", "Outro estúdio"), ("12", "Estúdio fixture"), ("13", "Estúdio fixture")):

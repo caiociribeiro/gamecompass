@@ -4,7 +4,6 @@ import json
 import re
 import unicodedata
 
-from .affinity import key
 from .hardware import requirements_block
 
 QUERY = """
@@ -85,11 +84,12 @@ WITH g, collect(DISTINCT facet) AS facets
 UNWIND facets AS facet
 MATCH (facet)<-[:HAS_GENRE|HAS_TAG]-(c:Game)
 WHERE c.catalog_format = $format AND c.id <> g.id AND NOT c.id IN $hidden
-WITH facets, c, collect(DISTINCT facet) AS shared
+WITH g, facets, c, collect(DISTINCT facet) AS shared
 OPTIONAL MATCH (c)-[:HAS_GENRE|HAS_TAG]->(own)
-WITH facets, c, shared, count(DISTINCT own) AS theirs
+WITH g, facets, c, shared, count(DISTINCT own) AS theirs
 RETURN c.id AS id, [f IN shared WHERE f:Genre | f.name] AS shared_genres,
-       [f IN shared WHERE f:Tag | f.name] AS shared_tags, size(facets) AS mine, theirs
+       [f IN shared WHERE f:Tag | f.name] AS shared_tags, size(facets) AS mine, theirs,
+       EXISTS { MATCH (g)-[a:MADE_BY]->(:Studio)<-[b:MADE_BY]-(c) WHERE a.lead OR b.lead } AS same_studio
 """
 STUDIO_BONUS = 0.1
 SIMILAR_POOL = 12
@@ -97,6 +97,8 @@ SIMILAR_POOL = 12
 
 def similar_games(driver, database, appid, *, hidden=(), limit=6):
     """Jogos do catálogo parecidos com `appid`: Jaccard de gêneros e temáticas, com bônus pequeno para o mesmo estúdio.
+
+    Mesmo estúdio é dividir um nó Studio que seja o principal de pelo menos um dos dois jogos.
 
     É uma lista de navegação, separada do motor rules_v1; não altera afinidade nem requisitos.
     """
@@ -108,21 +110,19 @@ def similar_games(driver, database, appid, *, hidden=(), limit=6):
         shared = len(row["shared_genres"]) + len(row["shared_tags"])
         union = row["mine"] + row["theirs"] - shared
         if shared and union > 0:
-            scored.append((shared / union, row))
-    scored.sort(key=lambda item: (-item[0], item[1]["id"]))
+            scored.append((shared / union, bool(row["same_studio"]), row))
+    scored.sort(key=lambda item: (-(item[0] + STUDIO_BONUS * item[1]), item[2]["id"]))
     pool = scored[:SIMILAR_POOL]
     if not pool:
         return []
     games = {game["id"]: game for game in read_graph_games(driver, database,
-        ids=[appid, *(row["id"] for _, row in pool)])}
-    developer = key((games.get(appid) or {}).get("developer") or "")
+        ids=[row["id"] for *_, row in pool])}
     result = []
-    for jaccard, row in pool:
+    for jaccard, same, row in pool:
         game = games.get(row["id"])
         if not game:
             continue
-        same = bool(developer) and key(game.get("developer") or "") == developer
-        result.append((-(jaccard + (STUDIO_BONUS if same else 0)), game["title"], game["id"], {
+        result.append((-(jaccard + STUDIO_BONUS * same), game["title"], game["id"], {
             "id": game["id"], "title": game["title"], "image_url": game.get("image_url"),
             "developer": game.get("developer"), "year": game.get("year"),
             "shared_genres": row["shared_genres"], "shared_themes": row["shared_tags"],

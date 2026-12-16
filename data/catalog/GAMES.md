@@ -129,9 +129,27 @@ DETACH DELETE g
 ```cypher
 (:Game {id: '1091500'})-[:HAS_GENRE]->(:Genre {name: 'RPG'})
 (:Game {id: '1091500'})-[:HAS_TAG]->(:Tag {name: 'Mundo aberto'})
+(:Game {id: '1091500'})-[:MADE_BY {lead: true}]->(:Studio {id: 'cd projekt red', name: 'CD PROJEKT RED'})
+(:Game {id: '1091500'})-[:REQUIRES {platform: 'Windows', level: 'minimum'}]->(:GPU {name: 'Intel Arc A380 6GB'})
 ```
 
-Há constraints de unicidade em `Game.id`, `Genre.name` e `Tag.name`.
+- **`MADE_BY`:** o texto da Steam é separado em estúdios. O primeiro é o principal (`lead: true`); os demais costumam ser apoio
+  ou versões de outros sistemas. Dois jogos são do mesmo estúdio quando dividem um `Studio` principal em pelo menos um deles.
+- **`REQUIRES`:** peças reconhecidas no requisito (`level` é `minimum` ou `recommended`). São **alternativas**, "esta ou
+  aquela", e não uma lista do que é preciso ter. Serve para consultar o grafo; a comparação com o computador da pessoa
+  continua usando as notas.
+
+Exemplo: jogos que citam uma placa nos requisitos recomendados do Windows.
+
+```cypher
+MATCH (g:Game)-[:REQUIRES {platform: 'Windows', level: 'recommended'}]->(:GPU {name: 'NVIDIA GeForce RTX 3060 12GB'})
+RETURN g.title ORDER BY g.title
+```
+
+Ao mudar os nós ou as relações gravados por `load_games.py`, aumente `GRAPH_VERSION`: é ela que faz o serviço `catalog`
+recarregar os bancos já existentes.
+
+Há constraints de unicidade em `Game.id`, `Genre.name`, `Tag.name` e `Studio.id`.
 As de `CPU.name` e `GPU.name` continuam sob responsabilidade da carga
 de hardware. Não são criados nós de RAM ou sistema operacional.
 
@@ -145,8 +163,7 @@ da coleta, sujeito a mudança. Jogos gratuitos têm `price: 0.0`.
 
 Proveniência adicional em `Game`: `catalog_format`, `score_version`,
 `source_url`, `collected_at`, hashes de hardware, CSV, aliases e seleção.
-`catalog_json` preserva os detalhes necessários à API. Não há relações
-diretas entre jogos e peças nesta etapa: a comparação usa suas classes.
+`catalog_json` preserva os detalhes necessários à API.
 
 ## Repetição e preservação
 
@@ -155,7 +172,7 @@ conserva a quantidade de nós e relações. Para os jogos presentes no lote,
 o script substitui somente relações cuja propriedade
 `source = 'gamecompass_catalog_v1'`. Relações de outras origens e jogos
 omitidos são preservados. Nós de gêneros/tags antigos podem ficar sem
-relações; o script não os apaga. Não há limpeza geral do banco.
+relações; o script não os apaga. Já um `Studio` sem jogos é removido. Não há limpeza geral do banco.
 
 Uma falha de escrita reverte a transação de dados inteira. Constraints
 são criadas antes, em transação separada. Se existirem duplicatas antigas,

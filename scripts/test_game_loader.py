@@ -8,6 +8,7 @@ from copy import deepcopy
 import os
 import sys
 import unittest
+from unittest.mock import patch
 import uuid
 
 from neo4j import GraphDatabase
@@ -76,6 +77,7 @@ class GameLoaderIntegrationTests(unittest.TestCase):
 
     def cleanup(self):
         self.query("MATCH (g:Game {test_run:$token}) DETACH DELETE g", token=self.token)
+        self.query("MATCH (s:Studio) WHERE s.id CONTAINS $token DETACH DELETE s", token=self.token)
         self.query("MATCH (n) WHERE (n:CPU OR n:GPU OR n:Genre OR n:Tag) AND n.name IN $names DETACH DELETE n", names=self.names)
 
     def load(self, data=None, rows=None):
@@ -121,6 +123,51 @@ class GameLoaderIntegrationTests(unittest.TestCase):
         rows[-1]["properties"]["invalid_property"] = {"map": "Neo4j não aceita mapas como propriedade"}
         with self.assertRaises(Neo4jError):
             self.load(rows=rows)
+        self.assertEqual(self.counts(), {"games": 4, "edges": 8})
+        self.assertEqual(self.query("MATCH (g:Game {id:$id}) RETURN g.title AS title", id=self.ids[0])[0]["title"], self.data["games"][0]["title"])
+
+    def graph_data(self):
+        """Dois jogos do mesmo estúdio; o primeiro pede as duas peças da fixture no mínimo do Windows."""
+        data = deepcopy(self.data)
+        studio = self.token.upper()
+        data["games"][0]["developer"] = f"{studio}, Inc., Apoio {self.token} (Mac)"
+        data["games"][1]["developer"] = f"{studio}, Inc."
+        data["games"][0]["platforms"]["Windows"]["minimum"] = {"hardware": {kind: {"alternatives": [
+            {"status": "matched", "name": self.names[i]}, {"status": "not_found", "name": None}]} for i, kind in enumerate(("CPU", "GPU"))}}
+        return data
+
+    def load_graph(self, data):
+        # Só a gravação interessa aqui; validate_catalog exigiria um bloco de requisitos completo.
+        with patch("load_games.validate_catalog"):
+            return self.load(data, prepare_payload(data))
+
+    def requires(self):
+        return self.query("MATCH (g:Game)-[r:REQUIRES]->(h) WHERE g.id IN $ids RETURN labels(h)[0] AS kind, h.name AS name,"
+                          " r.platform AS platform, r.level AS level ORDER BY kind", ids=self.ids)
+
+    def test_studios_and_parts_are_linked_once_and_follow_the_catalog(self):
+        data = self.graph_data()
+        self.load_graph(data)
+        self.load_graph(data)
+        self.assertEqual(self.requires(), [{"kind": kind, "name": self.names[i], "platform": "Windows", "level": "minimum"}
+                                           for i, kind in enumerate(("CPU", "GPU"))])
+        studios = "MATCH (g:Game)-[r:MADE_BY]->(s:Studio) WHERE g.id IN $ids RETURN s.id AS id, r.lead AS lead, count(g) AS games ORDER BY games DESC"
+        self.assertEqual(self.query(studios, ids=self.ids), [
+            {"id": f"{self.token}, inc.", "lead": True, "games": 2}, {"id": f"apoio {self.token}", "lead": False, "games": 1}])
+        data["games"][0]["developer"] = ""
+        data["games"][0]["platforms"]["Windows"]["minimum"] = None
+        self.load_graph(data)
+        self.assertEqual(self.requires(), [])
+        self.assertEqual([row["id"] for row in self.query("MATCH (s:Studio) WHERE s.id CONTAINS $token RETURN s.id AS id", token=self.token)],
+                         [f"{self.token}, inc."], "estúdio sem jogo sai do grafo")
+
+    def test_requirement_naming_a_missing_part_rolls_everything_back(self):
+        self.load()
+        data = self.graph_data()
+        data["games"][0]["title"] = "Não deve persistir"
+        data["games"][0]["platforms"]["Windows"]["minimum"]["hardware"]["GPU"]["alternatives"][0]["name"] = self.token + "_inexistente"
+        with self.assertRaisesRegex(ValueError, "GPU que não está no Neo4j"):
+            self.load_graph(data)
         self.assertEqual(self.counts(), {"games": 4, "edges": 8})
         self.assertEqual(self.query("MATCH (g:Game {id:$id}) RETURN g.title AS title", id=self.ids[0])[0]["title"], self.data["games"][0]["title"])
 

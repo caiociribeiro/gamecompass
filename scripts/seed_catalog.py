@@ -3,8 +3,8 @@
 Fonte: data/catalog/hardware_manual_v1.csv (peças) e data/catalog/games_manual_v1.json (jogos já
 processados a partir das coletas da Steam). As coletas brutas não são necessárias.
 
-1. Se o banco já tem exatamente esse catálogo (mesmos jogos, mesmos hashes e mesmas notas de
-   hardware), não grava nada.
+1. Se o banco já tem exatamente esse catálogo (mesmos jogos, mesmos hashes, mesma versão do grafo e mesmas
+   notas de hardware), não grava nada.
 2. Senão, carrega o hardware e os jogos com os carregadores de sempre (MERGE, idempotente).
 3. Em seguida, remove jogos que saíram da seleção, exceto os que têm interação de alguma conta.
 
@@ -23,7 +23,7 @@ from neo4j.exceptions import DriverError, Neo4jError
 
 from game_catalog import OWNER, ROOT
 from hardware_catalog import process_catalog
-from load_games import main as load_games_main
+from load_games import GRAPH_VERSION, ORPHAN_STUDIOS, main as load_games_main
 from load_hardware import main as load_hardware_main
 
 CATALOG = ROOT / "data/catalog/hardware_manual_v1.csv"
@@ -42,13 +42,15 @@ def database_state(session, data: dict) -> dict:
     """Compara o que está no banco com o arquivo. Só lê."""
     stored = session.run(
         "MATCH (g:Game) WHERE g.catalog_format IS NOT NULL"
-        " RETURN g.id AS id, [k IN $hashes | g[k]] AS hashes, g.catalog_json AS game_json", hashes=list(HASHES)).data()
+        " RETURN g.id AS id, [k IN $hashes | g[k]] AS hashes, g.catalog_json AS game_json,"
+        " g.graph_version AS graph_version", hashes=list(HASHES)).data()
     expected_hashes = [data.get(key) for key in HASHES]
     expected = {game["id"]: game for game in data["games"]}
     # Os hashes cobrem as entradas (seleção, curadoria, hardware); o JSON de cada jogo cobre o processamento.
     # Sem ele, uma mudança só no código que gera o catálogo nunca chegaria a um banco já carregado.
     games_ok = ({row["id"] for row in stored} >= set(expected)
-                and all(row["hashes"] == expected_hashes and same_game(row.get("game_json"), expected[row["id"]])
+                and all(row["hashes"] == expected_hashes and row.get("graph_version") == GRAPH_VERSION
+                        and same_game(row.get("game_json"), expected[row["id"]])
                         for row in stored if row["id"] in expected))
     parts = session.run(
         "MATCH (h) WHERE (h:CPU OR h:GPU) AND h.score_version = $version"
@@ -66,6 +68,7 @@ def prune_stale_games(session, ids: list[str]) -> dict:
     removed = session.run(
         "MATCH (g:Game) WHERE NOT g.id IN $ids AND NOT (g)<-[:INTERACTED]-()"
         " DETACH DELETE g RETURN count(g) AS n", ids=ids).single()["n"]
+    session.run(ORPHAN_STUDIOS)
     kept = session.run("MATCH (g:Game) WHERE NOT g.id IN $ids RETURN count(g) AS n", ids=ids).single()["n"]
     return {"removed_stale_games": removed, "kept_stale_games_with_interactions": kept}
 
