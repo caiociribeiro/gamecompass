@@ -9,6 +9,7 @@ import { splitByAffinity, STRONG_AFFINITY, weakTierOpen } from "../lib/affinityT
 import { explanationChips } from "../lib/explain"
 import { nextPendingStep, profileSteps } from "../lib/profile"
 import { compatibilityBadge, compatibilityLabel, profileReady } from "../lib/recommend"
+import { usePrices, withBestPrice } from "../lib/prices"
 import { fold } from "../lib/text"
 import { useEffect, useRef, useState } from "react"
 import { Pager, usePage } from "../components/Pager"
@@ -69,6 +70,7 @@ export function Recommendations() {
   const { games, hardware, discovered, discoverGames, gamesLoading, gamesError, candidateSource, gameIssues, recommendations,
     reactions, reactionsStale, reactToGame, leaving } = useCatalog()
   const [reactionError, setReactionError] = useState<string | null>(null)
+  const prices = usePrices()
   const ready = user ? profileReady(user, games, hardware) : false
   // Com o perfil completo, as sugestões aparecem sozinhas ao abrir a página (uma vez; um erro não vira repetição).
   const autoRequested = useRef(false)
@@ -88,6 +90,7 @@ export function Recommendations() {
       badge={compatibilityBadge(match)}
       reason={match.reasons.find((reason) => reason.startsWith("Em comum com "))}
       leaving={leaving.has(match.game.id)}
+      offer={prices[match.game.id]}
       chips={explanationChips(match)}
       actions={guest ? undefined :
         <ReactionButtons compact reaction={reactionOf(match)} onReact={(next: Reaction | null) => {
@@ -127,8 +130,8 @@ export function Recommendations() {
   ]
   const result = recommendations ?? EMPTY_RESULT
   const needle = fold(query.trim())
-  const matches = (match: GameMatch) => fold(match.game.title).includes(needle) && matchesOptions(match.game, options)
-  const sorted = (list: GameMatch[]) => sortByOption(list, options.sort, (match) => match.game)
+  const matches = (match: GameMatch) => fold(match.game.title).includes(needle) && matchesOptions(withBestPrice(match.game, prices), options)
+  const sorted = (list: GameMatch[]) => sortByOption(list, options.sort, (match) => withBestPrice(match.game, prices))
   const items = sorted(result.items.filter((match) => matches(match) && (filter === "all" || match.meets === filter)))
   const pending = filter === "all" || filter === "pending" ? sorted(result.pending.filter(matches)) : []
   const excluded = filter === "all" || filter === "incompatible" ? sorted(result.excluded.filter(matches)) : []

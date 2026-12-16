@@ -1,3 +1,4 @@
+import { usePrices } from "../lib/prices"
 import { Link } from "react-router-dom"
 import { CatalogStatus } from "../components/CatalogStatus"
 import { GameCard } from "../components/GameCard"
@@ -37,6 +38,7 @@ function PhaseIcon({ index }: { index: number }) {
 }
 
 export function Dashboard() {
+  const prices = usePrices()
   const { user } = useSession()
   const catalog = useCatalog()
   const affinityItems = (() => {
@@ -190,7 +192,7 @@ export function Dashboard() {
         )}
         <div className="card-grid" ref={anchorRef}>
           {anchorGames.map((game) => (
-            <GameCard key={game.id} game={game} href={`/app/jogos/${game.id}`} note={game.price_text ?? undefined} />
+            <GameCard key={game.id} game={game} href={`/app/jogos/${game.id}`} offer={prices[game.id]} note={prices[game.id] ? undefined : game.price_text ?? undefined} />
           ))}
         </div>
         {!user.anchorIds.length && (

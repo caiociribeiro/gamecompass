@@ -20,6 +20,15 @@ export function About() {
         </p>
         </section>
         <section className="panel">
+          <h2>Preços</h2>
+          <p>
+          Comparamos Steam, Epic Games, GOG, Nuuvem e Battle.net, duas vezes por dia, com os dados do{" "}
+          <a href="https://isthereanydeal.com/" target="_blank" rel="noreferrer">IsThereAnyDeal</a>, um serviço
+          independente sem ligação com o GameCompass. Cupons não entram na conta, e vale sempre o preço que a loja
+          mostrar. O preço não muda a afinidade.
+        </p>
+        </section>
+        <section className="panel">
           <h2>Hardware</h2>
           <p>
           Escolha seu processador e sua placa de vídeo no catálogo. A comparação mostra se cada componente

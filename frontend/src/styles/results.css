@@ -276,3 +276,20 @@ details.below-cut > p.hint { margin-top: 0; }
 @media (max-width: 640px) {
   .has-results .lede, .has-results .tier-hint { display: none; }
 }
+
+/* preços em várias lojas */
+.cut { font: 11px/1 var(--px); color: var(--ink); background: var(--green); padding: 4px 5px 3px; margin-left: 8px; white-space: nowrap; }
+.card-price { margin: 4px 0; font-size: 23px; color: var(--text); }
+.card-price strong { color: var(--yellow); font-weight: 400; font-size: 26px; }
+.store-prices { margin: 12px 0; max-width: 560px; }
+.store-prices h2 { font-size: 13px; margin-bottom: 8px; }
+.store-prices ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.store-prices li { background: var(--panel); border: 3px solid var(--ink); }
+.store-prices li.best { border-color: var(--green); }
+.store-prices li a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 14px; padding: 8px 12px; color: var(--text); text-decoration: none; font-size: 25px; }
+.store-prices li a:hover { background: var(--panel3); }
+.store-price { display: inline-flex; align-items: center; gap: 8px; }
+.store-price s { color: var(--muted); font-size: 21px; }
+.store-price strong { color: var(--yellow); font-weight: 400; }
+.store-prices li small { display: block; padding: 0 12px 6px; color: var(--muted); font-size: 20px; }
+.store-prices .hint { font-size: 21px; }

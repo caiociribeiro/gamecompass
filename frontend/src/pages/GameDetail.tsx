@@ -5,6 +5,7 @@ import { useTitle } from "../components/PageHeader"
 import { ReactionButtons } from "../components/ReactionButtons"
 import { RequirementsComparison } from "../components/RequirementsComparison"
 import { SimilarGames } from "../components/SimilarGames"
+import { StorePrices } from "../components/StorePrices"
 import { useCatalog } from "../context/CatalogContext"
 import { useSession } from "../context/SessionContext"
 import { OPERATING_SYSTEMS } from "../data/hardware"
@@ -112,10 +113,7 @@ export function GameDetail() {
           {Boolean(game.genre_source?.editorial.length) && (
             <p className="hint">Categorias de jogabilidade classificadas pelo GameCompass: {game.genre_source!.editorial.join(", ")}.</p>
           )}
-          <p className="hint">{game.price_text}</p>
-          <a className="btn" href={game.store_url} target="_blank" rel="noreferrer">
-            Abrir na Steam <span aria-hidden="true">↗</span>
-          </a>
+          <StorePrices game={game} />
           {wishlisted !== null && (
             <button type="button" className="btn ghost wish-btn" aria-pressed={wishlisted} disabled={wishBusy} onClick={() => {
               setWishError(null)
