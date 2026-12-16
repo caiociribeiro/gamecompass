@@ -1,6 +1,6 @@
 /* telas públicas: landing, auth, sobre, 404 */
 .public { position: relative; z-index: 1; }
-.public .topbar nav a:not(.btn) { font: 13px var(--px); text-decoration: none; color: var(--text); text-transform: uppercase; }
+.public .topbar nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 32px; font: 13px var(--px); text-decoration: none; color: var(--text); text-transform: uppercase; }
 .public .topbar nav a:not(.btn):hover { color: var(--yellow); }
 .hero { text-align: center; padding: 18px 16px 10px; max-width: 900px; margin: 0 auto; }
 .hero-compass { display: block; margin-bottom: 10px; }

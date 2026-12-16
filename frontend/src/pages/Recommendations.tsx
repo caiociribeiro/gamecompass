@@ -167,7 +167,7 @@ export function Recommendations() {
   const visible = items.length + pending.length + excluded.length
   const total = result.items.length + result.pending.length + result.excluded.length
   return (
-    <div className="page">
+    <div className={ready && discovered ? "page has-results" : "page"}>
       {!(ready && discovered) && <StepNav current="recs" />}
       <PageHeader
         eyebrow="Recomendações"
