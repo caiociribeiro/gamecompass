@@ -1,22 +1,26 @@
+import { lazy, Suspense } from "react"
 import { Route, Routes } from "react-router-dom"
 import { AppShell } from "./components/AppShell"
 import { GuestOnly, RequireAuth } from "./components/Guards"
-import { About } from "./pages/About"
-import { Account } from "./pages/Account"
-import { Anchors } from "./pages/Anchors"
-import { Dashboard } from "./pages/Dashboard"
-import { GameDetail } from "./pages/GameDetail"
-import { Hardware } from "./pages/Hardware"
 import { Landing } from "./pages/Landing"
-import { Login } from "./pages/Login"
-import { NotFound } from "./pages/NotFound"
-import { Preferences } from "./pages/Preferences"
-import { Recommendations } from "./pages/Recommendations"
-import { Recover } from "./pages/Recover"
-import { Register } from "./pages/Register"
+
+// Cada tela é baixada só quando é aberta; a página inicial vem junto, porque é a porta de entrada.
+const About = lazy(() => import("./pages/About").then((module) => ({ default: module.About })))
+const Account = lazy(() => import("./pages/Account").then((module) => ({ default: module.Account })))
+const Anchors = lazy(() => import("./pages/Anchors").then((module) => ({ default: module.Anchors })))
+const Dashboard = lazy(() => import("./pages/Dashboard").then((module) => ({ default: module.Dashboard })))
+const GameDetail = lazy(() => import("./pages/GameDetail").then((module) => ({ default: module.GameDetail })))
+const Hardware = lazy(() => import("./pages/Hardware").then((module) => ({ default: module.Hardware })))
+const Login = lazy(() => import("./pages/Login").then((module) => ({ default: module.Login })))
+const NotFound = lazy(() => import("./pages/NotFound").then((module) => ({ default: module.NotFound })))
+const Preferences = lazy(() => import("./pages/Preferences").then((module) => ({ default: module.Preferences })))
+const Recommendations = lazy(() => import("./pages/Recommendations").then((module) => ({ default: module.Recommendations })))
+const Recover = lazy(() => import("./pages/Recover").then((module) => ({ default: module.Recover })))
+const Register = lazy(() => import("./pages/Register").then((module) => ({ default: module.Register })))
 
 export function App() {
   return (
+    <Suspense fallback={<p className="hint page-loading" role="status">Carregando…</p>}>
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route
@@ -62,5 +66,6 @@ export function App() {
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </Suspense>
   )
 }

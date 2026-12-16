@@ -127,7 +127,7 @@ input, select, textarea {
 }
 input:focus, select:focus, textarea:focus { border-color: var(--yellow); }
 input:disabled, select:disabled { opacity: 0.4; }
-input::placeholder { color: #7a6fa6; }
+input::placeholder { color: #8f84bd; opacity: 1; }
 .form-error { font: 12px/1.8 var(--px); color: var(--pink); margin: 6px 0; }
 /* Dentro de painéis, `.panel p` (25px) venceria e deixaria o aviso em fonte pixelada gigante. */
 .panel .form-error { font-size: 12px; color: var(--pink); }
@@ -366,3 +366,10 @@ details ul { list-style: none; }
 .guest-banner { margin: 0; padding: 10px 20px; background: var(--panel2); border-bottom: 4px solid var(--ink); color: #fff; }
 .guest-banner b { color: var(--yellow); font-weight: 400; }
 .guest-banner a { color: var(--yellow); }
+/* No celular, só o essencial: o texto inteiro empurrava os jogos para fora da primeira tela. A Conta explica o resto. */
+@media (max-width: 640px) {
+  .guest-banner { padding: 6px 12px; font-size: 22px; line-height: 1.15; }
+  .guest-more { display: none; }
+}
+
+.page-loading { padding: 40px 20px; text-align: center; }

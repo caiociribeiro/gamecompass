@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.gzip import GZipMiddleware
 from neo4j import GraphDatabase
 from neo4j.exceptions import DriverError, Neo4jError
 
@@ -37,6 +38,9 @@ app = FastAPI(
     version="0.2.0",
     lifespan=lifespan,
 )
+# As sugestões passam de 480 KB por causa dos textos de requisitos; comprimidas, ficam perto de 50 KB.
+# Nível 5: quase o mesmo tamanho do 9, com bem menos processador.
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
 app.include_router(auth_router)
 app.include_router(interaction_router)
 app.include_router(catalog_router)

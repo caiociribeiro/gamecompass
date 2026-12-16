@@ -272,3 +272,7 @@ details.below-cut > p.hint { margin-top: 0; }
 .tier-hint { margin-top: 0; }
 .weak-tier > .hint { margin: 10px 0 14px; }
 .weak-tier > summary { cursor: pointer; }
+/* No celular, com as sugestões prontas, os textos de apoio saem para o primeiro jogo caber na primeira tela. */
+@media (max-width: 640px) {
+  .has-results .lede, .has-results .tier-hint { display: none; }
+}

@@ -301,6 +301,15 @@ class InteractionApiTests(unittest.TestCase):
         history = self.client.get('/api/me/suggestions').json()['items']
         self.assertEqual(history[0]['engineVersion'], 'rules_v2')
 
+    def test_large_answers_are_compressed_only_for_clients_that_accept_it(self):
+        plain = self.client.post('/api/recommendations', json=self.payload, headers={'Accept-Encoding': 'identity'})
+        packed = self.client.post('/api/recommendations', json=self.payload, headers={'Accept-Encoding': 'gzip'})
+        self.assertNotIn('content-encoding', plain.headers)
+        self.assertEqual(packed.headers['content-encoding'], 'gzip')
+        self.assertLess(int(packed.headers['content-length']), int(plain.headers['content-length']) // 2)
+        self.assertEqual(packed.json()['items'], plain.json()['items'])
+        self.assertNotIn('content-encoding', self.client.get('/health', headers={'Accept-Encoding': 'gzip'}).headers)
+
     def test_without_session_the_result_is_the_pure_rules_v1(self):
         anonymous = self.new_client()
         self.client.put('/api/me/games/104/reaction', json={'reaction': 'disliked'})
