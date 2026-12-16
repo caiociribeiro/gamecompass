@@ -3,7 +3,6 @@ import assert from "node:assert/strict"
 import { test, type TestContext } from "node:test"
 import { mountReact, src } from "./helpers/react-harness.ts"
 
-const HARDWARE = { cpuId: "CPU fixture", gpuId: "GPU fixture", ramGb: 16, os: "Windows", windowsVersion: "11" }
 const account = (id: string, extra: object = {}) => ({ id, name: `Conta ${id}`, genres: [], themes: [], anchorIds: [], hardware: null, ...extra })
 
 async function boot(t: TestContext, handler: (path: string, options: any, log: string[]) => Response | Promise<Response>, legacy?: unknown) {

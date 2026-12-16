@@ -135,6 +135,8 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Instalar dependências
         run: npm ci
+      - name: Rodar o ESLint
+        run: npm run lint
       - name: Rodar os testes
         run: npm test
       - name: Checar tipos e gerar o build
