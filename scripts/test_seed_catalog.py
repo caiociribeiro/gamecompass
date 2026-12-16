@@ -12,7 +12,8 @@ GAME_JSON = {game["id"]: json.dumps(game, ensure_ascii=False) for game in DATA["
 
 def stored(hashes=None, change=None):
     """Linhas como o Neo4j devolveria; `change` altera o JSON guardado de um jogo."""
-    rows = [{"id": game_id, "hashes": hashes or HASHES, "game_json": GAME_JSON[game_id]} for game_id in IDS]
+    rows = [{"id": game_id, "hashes": hashes or HASHES, "game_json": GAME_JSON[game_id],
+             "graph_version": seed_catalog.GRAPH_VERSION} for game_id in IDS]
     if change:
         game = json.loads(rows[0]["game_json"])
         change(game)
@@ -45,6 +46,8 @@ class FakeDatabase:
             return FakeResult(self.games)
         if "labels(h)[0] AS kind" in query:
             return FakeResult(self.parts)
+        if query == seed_catalog.ORPHAN_STUDIOS:
+            return FakeResult([])
         if "DETACH DELETE" in query:
             removed, self.stale = self.stale - self.interacted_stale, self.interacted_stale
             return FakeResult([{"n": removed}])
@@ -136,6 +139,11 @@ class SeedCatalogTests(unittest.TestCase):
         missing = stored()
         del missing[0]["game_json"]
         self.assertEqual(run(FakeDatabase(missing, complete_parts()))[1]["action"], "catálogo carregado")
+
+    def test_database_from_before_studios_and_requirements_is_reloaded(self):
+        # Mesmos jogos e mesmos hashes: só a versão do grafo diz que faltam as ligações novas.
+        old = [{**row, "graph_version": None} for row in stored()]
+        self.assertEqual(run(FakeDatabase(old, complete_parts()))[1]["action"], "catálogo carregado")
 
     def test_games_out_of_the_selection_leave_unless_someone_interacted(self):
         database = FakeDatabase(stored(), complete_parts(), stale=4, interacted_stale=1)

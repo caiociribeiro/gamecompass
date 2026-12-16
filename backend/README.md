@@ -81,7 +81,7 @@ As contas ficam no Neo4j como `(:User)-[:HAS_SESSION]->(:Session)`. O perfil fic
 
 ## Interações com jogos
 
-Cada par conta-jogo tem uma relação `(:User)-[:INTERACTED {reaction, views, reacted_at, first_viewed_at, last_viewed_at, wishlisted_at}]->(:Game)`. Só jogos do catálogo aceitam interação. A recarga do catálogo troca só `HAS_GENRE`/`HAS_TAG`, então as interações sobrevivem.
+Cada par conta-jogo tem uma relação `(:User)-[:INTERACTED {reaction, views, reacted_at, first_viewed_at, last_viewed_at, wishlisted_at}]->(:Game)`. Só jogos do catálogo aceitam interação. A recarga do catálogo troca só `HAS_GENRE`, `HAS_TAG`, `MADE_BY` e `REQUIRES`, então as interações sobrevivem.
 
 | Rota | Função |
 |---|---|
