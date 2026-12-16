@@ -5,6 +5,7 @@ import { ReactionButtons } from "../components/ReactionButtons"
 import { PageHeader } from "../components/PageHeader"
 import { useCatalog } from "../context/CatalogContext"
 import { useSession } from "../context/SessionContext"
+import { splitByAffinity, STRONG_AFFINITY, weakTierOpen } from "../lib/affinityTiers"
 import { explanationChips } from "../lib/explain"
 import { nextPendingStep, profileSteps } from "../lib/profile"
 import { compatibilityBadge, compatibilityLabel, profileReady } from "../lib/recommend"
@@ -34,6 +35,8 @@ const STATUS_FILTERS: [string, string][] = [
 const pageSize = (perRow: number) => (perRow ? Math.max(6, perRow * 3) : 12)
 const EMPTY_RESULT = { items: [] as GameMatch[], pending: [] as GameMatch[], excluded: [] as GameMatch[] }
 const HELP_KEY = "gc_help_reactions"
+/** Na URL: "1" abre e "0" fecha as sugestões de menor afinidade; sem ele, a página decide. */
+const WEAK_PARAM = "outras"
 
 function readHelpHidden() {
   try { return localStorage.getItem(HELP_KEY) === "off" } catch { return false }
@@ -101,6 +104,8 @@ export function Recommendations() {
     const next = new URLSearchParams(params)
     if (value && !(key === "status" && value === "all")) next.set(key, value)
     else next.delete(key)
+    // Mudou o filtro: um "fechado" antigo não pode esconder o resultado novo.
+    next.delete(WEAK_PARAM)
     setParams(next, { replace: true })
   }
   const options = readListOptions(params)
@@ -108,11 +113,13 @@ export function Recommendations() {
     const next = new URLSearchParams(params)
     if (value === "any" || value === "affinity") next.delete(LIST_PARAMS[key])
     else next.set(LIST_PARAMS[key], value)
+    next.delete(WEAK_PARAM)
     setParams(next, { replace: true })
   }
   function clearOptions() {
     const next = new URLSearchParams(params)
     for (const key of ["price", "year", "mode"] as const) next.delete(LIST_PARAMS[key])
+    next.delete(WEAK_PARAM)
     setParams(next, { replace: true })
   }
   const optionSelects: [keyof ListOptions, string, [string, string][]][] = [
@@ -125,11 +132,27 @@ export function Recommendations() {
   const items = sorted(result.items.filter((match) => matches(match) && (filter === "all" || match.meets === filter)))
   const pending = filter === "all" || filter === "pending" ? sorted(result.pending.filter(matches)) : []
   const excluded = filter === "all" || filter === "incompatible" ? sorted(result.excluded.filter(matches)) : []
-  const resetKey = `${query}|${filter}|${params.toString()}|${result.items.length}|${result.pending.length}`
+  const bestItems = splitByAffinity(items).strong
+  const bestPending = splitByAffinity(pending).strong
+  // As duas situações juntas, na ordem escolhida; o selo do card diz se os requisitos foram atendidos.
+  const weak = sorted(splitByAffinity([...items, ...pending]).weak.sort((a, b) => b.affinity - a.affinity))
+  const strongCount = bestItems.length + bestPending.length
+  const filtering = needle !== "" || filter !== "all" || activeOptions(options) > 0 || options.sort !== "affinity"
+  const weakOpen = weakTierOpen(params.get(WEAK_PARAM), strongCount, filtering)
+  function toggleWeak() {
+    const next = new URLSearchParams(params)
+    next.set(WEAK_PARAM, weakOpen ? "0" : "1")
+    setParams(next, { replace: true })
+  }
+  // Sem o "outras": abrir o bloco não volta as outras listas para a primeira página.
+  const filterKey = [query, filter, ...Object.values(options)].join("|")
+  const resetKey = `${filterKey}|${result.items.length}|${result.pending.length}`
   const width = usePerRow()
   const size = pageSize(width.perRow)
-  const itemPage = usePage(items, size, `${resetKey}|${size}`)
-  const pendingPage = usePage(pending, size, `${resetKey}|${size}`)
+  const itemPage = usePage(bestItems, size, `${resetKey}|${size}`)
+  const pendingPage = usePage(bestPending, size, `${resetKey}|${size}`)
+  const weakPage = usePage(weak, size, `${resetKey}|${size}`)
+  const weakGrid = useGridCols(weakPage.items.length)
   const itemGrid = useGridCols(itemPage.items.length)
   const pendingGrid = useGridCols(pendingPage.items.length)
   if (!user) return null
@@ -242,6 +265,12 @@ export function Recommendations() {
           {gamesLoading && <LoadingBar />}
           {!guest && <ReactionHelp />}
           <p className="count" role="status" ref={width.ref}>Exibindo {visible} de {total} resultados.</p>
+          {strongCount > 0 && weak.length > 0 && (
+            <p className="hint tier-hint">
+              {strongCount === 1 ? "1 combina" : `${strongCount} combinam`} mais com você; {weak.length === 1 ? "1 tem" : `${weak.length} têm`} menos
+              afinidade e {weak.length === 1 ? "fica" : "ficam"} no fim da lista.
+            </p>
+          )}
           {reactionError && <p className="hint" role="alert">{reactionError}</p>}
           {reactionsStale && (
             <p className="banner reactions-banner" role="status">
@@ -255,16 +284,17 @@ export function Recommendations() {
           {visible === 0 && <p className="empty">{total > 0
             ? "Nenhum jogo encontrado com esses filtros."
             : "Nenhuma sugestão disponível para este conjunto de âncoras e preferências. Experimente outras escolhas."}</p>}
-          {items.length > 0 && (
+          {bestItems.length > 0 && (
             <section className="stack" id="pager-requisitos-atendidos">
-              <h2>Requisitos atendidos</h2>
+              <h2>Melhores para você</h2>
+              <p className="hint">{STRONG_AFFINITY}% ou mais de afinidade, e o seu computador atende aos requisitos.</p>
               <div className="card-grid" ref={itemGrid}>
                 {itemPage.items.map(card)}
               </div>
               <Pager page={itemPage.page} pages={itemPage.pages} onChange={itemPage.setPage} label="requisitos-atendidos" />
             </section>
           )}
-          {pending.length > 0 && (
+          {bestPending.length > 0 && (
           <section className="stack" id="pager-aguardando-validacao">
             <h2>Com afinidade, aguardando validação</h2>
             <p className="hint">
@@ -276,6 +306,25 @@ export function Recommendations() {
             </div>
             <Pager page={pendingPage.page} pages={pendingPage.pages} onChange={pendingPage.setPage} label="aguardando-validacao" />
           </section>
+          )}
+          {weak.length > 0 && (
+            <details className="weak-tier" open={weakOpen} id="pager-outras-sugestoes">
+              {/* O estado fica na URL: o clique (e o Enter) muda a URL, e ela abre ou fecha o bloco. */}
+              <summary onClick={(event) => { event.preventDefault(); toggleWeak() }}>
+                Outras com alguma afinidade ({weak.length})
+              </summary>
+              {weakOpen && (
+                <>
+                  <p className="hint">
+                    Menos de {STRONG_AFFINITY}% de afinidade: têm algo em comum com o seu perfil, mas não são as apostas mais seguras.
+                  </p>
+                  <div className="card-grid" ref={weakGrid}>
+                    {weakPage.items.map(card)}
+                  </div>
+                  <Pager page={weakPage.page} pages={weakPage.pages} onChange={weakPage.setPage} label="outras-sugestoes" />
+                </>
+              )}
+            </details>
           )}
           <UpgradePanel options={recommendations?.upgrades ?? []} excluded={result.excluded.length} />
           {excluded.length > 0 && (
