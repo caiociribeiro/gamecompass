@@ -38,7 +38,7 @@ class MemoryStore:
         if any(user['email'] == email for user in self.users.values()):
             raise EmailTaken(email)
         user = {'id': f'u{len(self.users) + 1}', 'name': name, 'email': email, 'password_hash': password_hash,
-                'genres': [], 'themes': [], 'anchor_ids': []}
+                'genres': [], 'themes': [], 'anchor_ids': [], 'adult_declared_at': now}
         self.users[user['id']] = user
         return dict(user)
 
@@ -117,7 +117,7 @@ class MemoryStore:
 
 HARDWARE = {'cpuId': 'AMD Ryzen 5 3600', 'gpuId': 'NVIDIA GeForce RTX 5070 12GB', 'ramGb': 16,
             'os': 'Windows', 'windowsVersion': '11'}
-CREDENTIALS = {'name': 'Ana', 'email': 'ana@example.invalid', 'password': 'senha-de-teste-1'}
+CREDENTIALS = {'name': 'Ana', 'email': 'ana@example.invalid', 'password': 'senha-de-teste-1', 'adult': True}
 
 
 class AuthApiTests(unittest.TestCase):
@@ -143,12 +143,21 @@ class AuthApiTests(unittest.TestCase):
         return (client or self.client).post('/api/auth/register', json={**CREDENTIALS, **overrides})
 
     def test_invalid_form_does_not_send_the_password_back(self):
-        for path, body in (('/api/auth/register', {'name': 'T', 'email': 'a@example.invalid', 'password': 'curta'}),
+        for path, body in (('/api/auth/register', {'name': 'T', 'email': 'a@example.invalid', 'password': 'curta', 'adult': True}),
                            ('/api/auth/login', {'email': 'x', 'password': 'segredo-digitado', 'extra': 1})):
             response = self.client.post(path, json=body)
             self.assertEqual(response.status_code, 422)
             self.assertNotIn(body['password'], response.text)
             self.assertEqual({key for error in response.json()['detail'] for key in error}, {'type', 'loc', 'msg'})
+
+    def test_register_requires_the_declaration_of_being_an_adult(self):
+        for refused in (False, None, 'true', 1):
+            self.assertEqual(self.register(adult=refused).status_code, 422, refused)
+        missing = {key: value for key, value in CREDENTIALS.items() if key != 'adult'}
+        self.assertEqual(self.client.post('/api/auth/register', json=missing).status_code, 422)
+        self.assertEqual(self.store.users, {})
+        body = self.register().json()
+        self.assertAlmostEqual(self.store.users[body['id']]['adult_declared_at'], time.time(), delta=5)
 
     def test_register_hashes_password_and_sets_http_only_session_cookie(self):
         response = self.register()

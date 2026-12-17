@@ -180,7 +180,7 @@ def main() -> None:
     email = f"medida-api-{secrets.token_hex(5)}@exemplo.test"
     client = Client(args.base)
     status, _, _ = client.call("POST", "/api/auth/register",
-                               {"name": "Medição API", "email": email, "password": secrets.token_urlsafe(18)})
+                               {"name": "Medição API", "email": email, "password": secrets.token_urlsafe(18), "adult": True})
     if status != 201:
         raise SystemExit(f"Cadastro da conta de medição falhou (HTTP {status}).")
     try:

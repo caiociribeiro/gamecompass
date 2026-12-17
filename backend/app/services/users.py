@@ -90,7 +90,7 @@ class UserStore:
         try:
             rows = self._run(
                 "CREATE (u:User {id: $id, name: $name, email: $email, password_hash: $hash, created_at: $now,"
-                " genres: [], themes: [], anchor_ids: []}) RETURN u {.*} AS user",
+                " adult_declared_at: $now, genres: [], themes: [], anchor_ids: []}) RETURN u {.*} AS user",
                 id=str(uuid.uuid4()), name=name, email=email, hash=password_hash, now=now)
         except ConstraintError as exc:
             raise EmailTaken(email) from exc
@@ -101,11 +101,13 @@ class UserStore:
         return rows[0]["user"] if rows else None
 
     def create_session(self, *, user_id: str, token_hash: str, now: int, expires_at: int) -> None:
+        """Abre a sessão e anota o login: contas sem login há dois anos são apagadas por scripts/purge_old_data.py."""
         self.ensure_schema()
         self._run("MATCH (:User {id: $uid})-[:HAS_SESSION]->(old:Session) WHERE old.expires_at <= $now DETACH DELETE old",
                   uid=user_id, now=now)
         rows = self._run(
-            "MATCH (u:User {id: $uid}) CREATE (u)-[:HAS_SESSION]->(s:Session {token_hash: $hash, created_at: $now,"
+            "MATCH (u:User {id: $uid}) SET u.last_login_at = $now"
+            " CREATE (u)-[:HAS_SESSION]->(s:Session {token_hash: $hash, created_at: $now,"
             " expires_at: $exp}) RETURN s.token_hash AS hash", uid=user_id, hash=token_hash, now=now, exp=expires_at)
         if not rows:
             raise LookupError("Usuário inexistente.")

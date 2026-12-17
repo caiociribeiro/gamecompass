@@ -2,7 +2,7 @@
   "schema_version": "steam_games_v1",
   "score_version": "manual_v1",
   "currency": "BRL",
-  "processed_at": "2026-12-17T02:23:32.194871+00:00",
+  "processed_at": "2026-12-17T11:27:48.454941+00:00",
   "catalog_sha256": "5d1c05dcf8ee5167cbcf0d351b264b51b6919eab28b0a4f68442b29ccdb7c08b",
   "aliases_sha256": "492568c954da000d7422824fd6894269990510d9dc7cbe5e1af95c7a26e0ed6b",
   "selection_sha256": "97bb433246bdea9cd9e730dfb7dff9674104b479bb14ec8fa956a62537d94e15",
@@ -2490,6 +2490,7 @@
       "price_text": "R$ 199,90",
       "developer": "CD PROJEKT RED",
       "year": 2020,
+      "age_rating": "18",
       "genres": [
         "RPG",
         "Tiro"
@@ -2879,6 +2880,7 @@
       "price_text": "R$ 299,90",
       "developer": "Rockstar Games",
       "year": 2019,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -3095,6 +3097,7 @@
       "price_text": "R$ 159,99",
       "developer": "CD PROJEKT RED",
       "year": 2015,
+      "age_rating": "16",
       "genres": [
         "RPG"
       ],
@@ -3326,6 +3329,7 @@
       "price_text": "R$ 274,50",
       "developer": "FromSoftware, Inc.",
       "year": 2022,
+      "age_rating": "16",
       "genres": [
         "Ação",
         "RPG"
@@ -3539,6 +3543,7 @@
       "price_text": "R$ 199,99",
       "developer": "Larian Studios",
       "year": 2023,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Estratégia",
@@ -4028,6 +4033,7 @@
       "price_text": "R$ 24,99",
       "developer": "ConcernedApe",
       "year": 2016,
+      "age_rating": "12",
       "genres": [
         "Indie",
         "RPG",
@@ -4344,6 +4350,7 @@
       "price_text": "R$ 46,99",
       "developer": "Team Cherry",
       "year": 2017,
+      "age_rating": "6",
       "genres": [
         "Aventura",
         "Ação",
@@ -4803,6 +4810,7 @@
       "price_text": "R$ 73,99",
       "developer": "Supergiant Games",
       "year": 2020,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Indie",
@@ -5265,6 +5273,7 @@
       "price_text": "R$ 33,99",
       "developer": "Valve",
       "year": 2011,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação",
@@ -5674,6 +5683,7 @@
       "price_text": "R$ 32,99",
       "developer": "Re-Logic",
       "year": 2011,
+      "age_rating": "6",
       "genres": [
         "Aventura",
         "Ação",
@@ -6230,6 +6240,7 @@
       "price_text": "R$ 59,99",
       "developer": "Maddy Makes Games Inc., Extremely OK Games, Ltd.",
       "year": 2018,
+      "age_rating": "6",
       "genres": [
         "Aventura",
         "Ação",
@@ -6468,6 +6479,7 @@
       "price_text": "R$ 23,74",
       "developer": "Motion Twin",
       "year": 2018,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -6962,6 +6974,7 @@
       "price_text": "R$ 18,74",
       "developer": "Mega Crit",
       "year": 2019,
+      "age_rating": "10",
       "genres": [
         "Estratégia",
         "Indie",
@@ -7277,6 +7290,7 @@
       "price_text": "R$ 249,99",
       "developer": "Avalanche Software",
       "year": 2023,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação",
@@ -7578,6 +7592,7 @@
       "price_text": "R$ 162,00",
       "developer": "Hello Games",
       "year": 2016,
+      "age_rating": "6",
       "genres": [
         "Aventura",
         "Ação"
@@ -7823,6 +7838,7 @@
       "price_text": "R$ 149,00",
       "developer": "id Software",
       "year": 2020,
+      "age_rating": "18",
       "genres": [
         "Ação",
         "Tiro"
@@ -8139,6 +8155,7 @@
       "price_text": "R$ 42,25",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2023,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -8354,6 +8371,7 @@
       "price_text": "R$ 89,99",
       "developer": "World's Edge, Forgotten Empires, CaptureAge, Tantalus Media, Wicked Witch, Feral Interactive",
       "year": 2019,
+      "age_rating": "12",
       "genres": [
         "Estratégia"
       ],
@@ -8804,6 +8822,7 @@
       "price_text": "R$ 66,99",
       "developer": "SCS Software",
       "year": 2012,
+      "age_rating": "L",
       "genres": [
         "Indie",
         "Simulação"
@@ -9255,6 +9274,7 @@
       "price_text": "R$ 129,00",
       "developer": "Firaxis Games, Aspyr (Mac), Aspyr (Linux)",
       "year": 2016,
+      "age_rating": "10",
       "genres": [
         "Estratégia"
       ],
@@ -9730,6 +9750,7 @@
       "price_text": "R$ 149,00",
       "developer": "Bethesda Game Studios",
       "year": 2016,
+      "age_rating": "18",
       "genres": [
         "RPG"
       ],
@@ -9941,6 +9962,7 @@
       "price_text": "R$ 59,99",
       "developer": "Bethesda Game Studios",
       "year": 2015,
+      "age_rating": "18",
       "genres": [
         "RPG",
         "Tiro"
@@ -10155,6 +10177,7 @@
       "price_text": "R$ 229,90",
       "developer": "FromSoftware, Inc.",
       "year": 2016,
+      "age_rating": null,
       "genres": [
         "Ação"
       ],
@@ -10473,6 +10496,7 @@
       "price_text": "R$ 274,00",
       "developer": "FromSoftware, Inc.",
       "year": 2019,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação"
@@ -10740,6 +10764,7 @@
       "price_text": "R$ 249,90",
       "developer": "NEOWIZ",
       "year": 2023,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -11069,6 +11094,7 @@
       "price_text": "R$ 33,54",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2018,
+      "age_rating": "12",
       "genres": [
         "Ação"
       ],
@@ -11598,6 +11624,7 @@
       "price_text": "R$ 33,80",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2022,
+      "age_rating": "12",
       "genres": [
         "Ação"
       ],
@@ -11883,6 +11910,7 @@
       "price_text": "R$ 159,00",
       "developer": "KOJIMA PRODUCTIONS",
       "year": 2022,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação"
@@ -12096,6 +12124,7 @@
       "price_text": "R$ 14,99",
       "developer": "Remedy Entertainment",
       "year": 2020,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Ação",
@@ -12490,6 +12519,7 @@
       "price_text": "R$ 149,00",
       "developer": "4A Games",
       "year": 2020,
+      "age_rating": "16",
       "genres": [
         "Ação",
         "Tiro"
@@ -13101,6 +13131,7 @@
       "price_text": "R$ 9,90",
       "developer": "Techland",
       "year": 2015,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Ação",
@@ -13632,6 +13663,7 @@
       "price_text": "R$ 89,99",
       "developer": "Iron Gate AB",
       "year": 2026,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação",
@@ -14256,6 +14288,7 @@
       "price_text": "R$ 124,50",
       "developer": "Unknown Worlds",
       "year": 2018,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Indie"
@@ -14700,6 +14733,7 @@
       "price_text": "R$ 101,99",
       "developer": "Wube Software LTD.",
       "year": 2020,
+      "age_rating": "L",
       "genres": [
         "Casual",
         "Estratégia",
@@ -15312,6 +15346,7 @@
       "price_text": "R$ 75,59",
       "developer": "Coffee Stain Studios",
       "year": 2024,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Estratégia",
@@ -15712,6 +15747,7 @@
       "price_text": "R$ 101,99",
       "developer": "Ludeon Studios",
       "year": 2018,
+      "age_rating": "16",
       "genres": [
         "Estratégia",
         "Indie",
@@ -16059,6 +16095,7 @@
       "price_text": "R$ 45,99",
       "developer": "Klei Entertainment",
       "year": 2019,
+      "age_rating": "L",
       "genres": [
         "Indie",
         "Simulação"
@@ -16538,6 +16575,7 @@
       "price_text": "R$ 83,99",
       "developer": "The Indie Stone",
       "year": 2013,
+      "age_rating": "14",
       "genres": [
         "Indie",
         "RPG",
@@ -16875,6 +16913,7 @@
       "price_text": "R$ 59,99",
       "developer": "Hopoo Games",
       "year": 2020,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Indie",
@@ -17146,6 +17185,7 @@
       "price_text": "R$ 9,74",
       "developer": "poncle",
       "year": 2022,
+      "age_rating": "10",
       "genres": [
         "Ação",
         "Casual",
@@ -17420,6 +17460,7 @@
       "price_text": "R$ 36,99",
       "developer": "Studio MDHR Entertainment Inc.",
       "year": 2017,
+      "age_rating": "10",
       "genres": [
         "Ação",
         "Indie",
@@ -17623,6 +17664,7 @@
       "price_text": "R$ 44,99",
       "developer": "LocalThunk",
       "year": 2024,
+      "age_rating": "L",
       "genres": [
         "Casual",
         "Estratégia",
@@ -17892,6 +17934,7 @@
       "price_text": "R$ 67,99",
       "developer": "Mobius Digital",
       "year": 2020,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Ação",
@@ -18162,6 +18205,7 @@
       "price_text": "R$ 119,99",
       "developer": "ZA/UM",
       "year": 2019,
+      "age_rating": "14",
       "genres": [
         "RPG"
       ],
@@ -18626,6 +18670,7 @@
       "price_text": "R$ 90,99",
       "developer": "Larian Studios",
       "year": 2017,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Estratégia",
@@ -19127,6 +19172,7 @@
       "price_text": "R$ 99,90",
       "developer": "Firaxis Games, Feral Interactive (Mac), Feral Interactive (Linux)",
       "year": 2016,
+      "age_rating": "14",
       "genres": [
         "Estratégia"
       ],
@@ -19573,6 +19619,7 @@
       "price_text": "R$ 115,99",
       "developer": "Colossal Order",
       "year": 2015,
+      "age_rating": "14",
       "genres": [
         "Estratégia",
         "Simulação"
@@ -20138,6 +20185,7 @@
       "price_text": "R$ 249,00",
       "developer": "Playground Games",
       "year": 2021,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -20377,6 +20425,7 @@
       "price_text": "R$ 89,99",
       "developer": "BlueTwelve Studio",
       "year": 2022,
+      "age_rating": "6",
       "genres": [
         "Aventura",
         "Indie"
@@ -20673,6 +20722,7 @@
       "price_text": "R$ 129,00",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2019,
+      "age_rating": "16",
       "genres": [
         "Ação"
       ],
@@ -20883,6 +20933,7 @@
       "price_text": "R$ 33,99",
       "developer": "Valve",
       "year": 2007,
+      "age_rating": "10",
       "genres": [
         "Ação",
         "Puzzle"
@@ -21234,6 +21285,7 @@
       "price_text": "R$ 59,99",
       "developer": "Lucas Pope",
       "year": 2018,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Indie",
@@ -21491,6 +21543,7 @@
       "price_text": "R$ 99,00",
       "developer": "Moon Studios GmbH",
       "year": 2016,
+      "age_rating": "L",
       "genres": [
         "Ação",
         "Plataforma"
@@ -21747,6 +21800,7 @@
       "price_text": "R$ 129,00",
       "developer": "Moon Studios GmbH",
       "year": 2020,
+      "age_rating": "L",
       "genres": [
         "Ação",
         "Plataforma"
@@ -22046,6 +22100,7 @@
       "price_text": "R$ 72,99",
       "developer": "Playdead",
       "year": 2016,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -22572,6 +22627,7 @@
       "price_text": "R$ 32,62",
       "developer": "Tarsier Studios",
       "year": 2017,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Plataforma",
@@ -22833,6 +22889,7 @@
       "price_text": "R$ 46,99",
       "developer": "Dodge Roll",
       "year": 2016,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação",
@@ -23117,6 +23174,7 @@
       "price_text": "R$ 27,99",
       "developer": "Nicalis, Inc., Edmund McMillen",
       "year": 2014,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Roguelike",
@@ -23713,6 +23771,7 @@
       "price_text": "R$ 32,99",
       "developer": "Subset Games",
       "year": 2012,
+      "age_rating": "14",
       "genres": [
         "Estratégia",
         "Indie",
@@ -24031,6 +24090,7 @@
       "price_text": "R$ 22,19",
       "developer": "Ghost Ship Games",
       "year": 2020,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Tiro"
@@ -24343,6 +24403,7 @@
       "price_text": "R$ 33,99",
       "developer": "Valve",
       "year": 2009,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Tiro"
@@ -24853,6 +24914,7 @@
       "price_text": "R$ 199,00",
       "developer": "Hazelight Studios",
       "year": 2021,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação",
@@ -25071,6 +25133,7 @@
       "price_text": "R$ 59,99",
       "developer": "Kunos Simulazioni",
       "year": 2014,
+      "age_rating": "6",
       "genres": [
         "Corrida",
         "Esportes",
@@ -25449,6 +25512,7 @@
       "price_text": null,
       "developer": "Psyonix LLC",
       "year": 2015,
+      "age_rating": "L",
       "genres": [
         "Ação",
         "Corrida",
@@ -26067,6 +26131,7 @@
       "price_text": null,
       "developer": "Playground Games",
       "year": 2021,
+      "age_rating": "L",
       "genres": [
         "Corrida"
       ],
@@ -26290,6 +26355,7 @@
       "price_text": "Gratuito",
       "developer": "Valve",
       "year": 2012,
+      "age_rating": "18",
       "genres": [
         "Ação",
         "Tiro"
@@ -26599,6 +26665,7 @@
       "price_text": "Gratuito",
       "developer": "Ubisoft Montreal",
       "year": 2015,
+      "age_rating": "16",
       "genres": [
         "Ação",
         "Tiro"
@@ -26821,6 +26888,7 @@
       "price_text": "Gratuito",
       "developer": "Valve",
       "year": 2013,
+      "age_rating": "18",
       "genres": [
         "Ação",
         "Estratégia"
@@ -27214,6 +27282,7 @@
       "price_text": "R$ 43,99",
       "developer": "thatgamecompany",
       "year": 2020,
+      "age_rating": "6",
       "genres": [
         "Aventura",
         "Indie"
@@ -27356,6 +27425,7 @@
       "price_text": "R$ 74,90",
       "developer": "FuturLab",
       "year": 2022,
+      "age_rating": "L",
       "genres": [
         "Casual",
         "Indie",
@@ -27554,6 +27624,7 @@
       "price_text": "R$ 249,90",
       "developer": "CREATIVE ASSEMBLY, Feral Interactive",
       "year": 2022,
+      "age_rating": "12",
       "genres": [
         "Ação",
         "Estratégia"
@@ -28161,6 +28232,7 @@
       "price_text": "R$ 88,99",
       "developer": "11 bit studios",
       "year": 2018,
+      "age_rating": "16",
       "genres": [
         "Estratégia",
         "Simulação"
@@ -28593,6 +28665,7 @@
       "price_text": "R$ 25,00",
       "developer": "Frontier Developments",
       "year": 2019,
+      "age_rating": "12",
       "genres": [
         "Casual",
         "Estratégia",
@@ -28807,6 +28880,7 @@
       "price_text": "R$ 188,99",
       "developer": "Paradox Development Studio",
       "year": 2016,
+      "age_rating": "14",
       "genres": [
         "Estratégia",
         "Simulação"
@@ -29329,6 +29403,7 @@
       "price_text": "R$ 119,99",
       "developer": "Squad",
       "year": 2015,
+      "age_rating": "L",
       "genres": [
         "Indie",
         "Simulação"
@@ -29880,6 +29955,7 @@
       "price_text": "R$ 188,99",
       "developer": "Paradox Development Studio",
       "year": 2020,
+      "age_rating": "16",
       "genres": [
         "Estratégia",
         "RPG",
@@ -30629,6 +30705,7 @@
       "price_text": "R$ 33,80",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2019,
+      "age_rating": "16",
       "genres": [
         "Ação",
         "Tiro"
@@ -30950,6 +31027,7 @@
       "price_text": "R$ 179,00",
       "developer": "Creative Assembly, Feral Interactive (Mac), Feral Interactive (Linux)",
       "year": 2014,
+      "age_rating": "18",
       "genres": [
         "Ação"
       ],
@@ -31431,6 +31509,7 @@
       "price_text": "R$ 249,00",
       "developer": "Motive",
       "year": 2023,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -31646,6 +31725,7 @@
       "price_text": null,
       "developer": "Guerrilla",
       "year": 2020,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -31864,6 +31944,7 @@
       "price_text": "R$ 249,90",
       "developer": "Sucker Punch Productions, Nixxes Software",
       "year": 2024,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação"
@@ -32207,6 +32288,7 @@
       "price_text": null,
       "developer": "Rockstar North",
       "year": 2015,
+      "age_rating": null,
       "genres": [
         "Aventura",
         "Ação",
@@ -32424,6 +32506,7 @@
       "price_text": "R$ 149,00",
       "developer": "Warhorse Studios",
       "year": 2018,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Ação",
@@ -32693,6 +32776,7 @@
       "price_text": "R$ 126,75",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2024,
+      "age_rating": "16",
       "genres": [
         "Ação",
         "RPG"
@@ -32906,6 +32990,7 @@
       "price_text": "R$ 199,50",
       "developer": "Arrowhead Game Studios",
       "year": 2024,
+      "age_rating": "18",
       "genres": [
         "Ação",
         "Tiro"
@@ -33173,6 +33258,7 @@
       "price_text": "R$ 59,90",
       "developer": "Ghost Town Games Ltd., Team17",
       "year": 2018,
+      "age_rating": "6",
       "genres": [
         "Ação",
         "Casual",
@@ -33694,6 +33780,7 @@
       "price_text": "R$ 27,99",
       "developer": "Klei Entertainment",
       "year": 2016,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -34027,6 +34114,7 @@
       "price_text": "R$ 67,99",
       "developer": "Redbeet Interactive",
       "year": 2022,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Indie",
@@ -34319,6 +34407,7 @@
       "price_text": "R$ 46,99",
       "developer": "Askiisoft",
       "year": 2019,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Indie"
@@ -34658,6 +34747,7 @@
       "price_text": "R$ 59,99",
       "developer": "Campo Santo",
       "year": 2016,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Indie"
@@ -35001,6 +35091,7 @@
       "price_text": "R$ 46,99",
       "developer": "Nomada Studio",
       "year": 2018,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Indie",
@@ -35248,6 +35339,7 @@
       "price_text": "R$ 64,95",
       "developer": "Massive Monster",
       "year": 2022,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -35694,6 +35786,7 @@
       "price_text": "Gratuito",
       "developer": "PUBG Corporation",
       "year": 2017,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Ação",
@@ -35911,6 +36004,7 @@
       "price_text": "Gratuito",
       "developer": "Respawn",
       "year": 2020,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -36203,6 +36297,7 @@
       "price_text": null,
       "developer": "Treyarch, Raven Software, Beenox, High Moon Studios, Sledgehammer Games, Infinity Ward, Activision Shanghai, Demonware",
       "year": 2022,
+      "age_rating": "18",
       "genres": [
         "Ação",
         "Tiro"
@@ -36578,6 +36673,7 @@
       "price_text": "R$ 299,00",
       "developer": "Battlefield Studios",
       "year": 2025,
+      "age_rating": "16",
       "genres": [
         "Ação",
         "Tiro"
@@ -36876,6 +36972,7 @@
       "price_text": "R$ 35,19",
       "developer": "Crytek",
       "year": 2019,
+      "age_rating": "18",
       "genres": [
         "Ação",
         "Tiro"
@@ -37187,6 +37284,7 @@
       "price_text": "R$ 27,99",
       "developer": "Behaviour Interactive Inc.",
       "year": 2016,
+      "age_rating": "18",
       "genres": [
         "Ação"
       ],
@@ -37440,6 +37538,7 @@
       "price_text": "Gratuito",
       "developer": "Bungie",
       "year": 2019,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -37804,6 +37903,7 @@
       "price_text": "Gratuito",
       "developer": "NetEase Games",
       "year": 2024,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -38168,6 +38268,7 @@
       "price_text": "R$ 89,50",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2023,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação"
@@ -38379,6 +38480,7 @@
       "price_text": "R$ 59,99",
       "developer": "Facepunch Studios",
       "year": 2018,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -39058,6 +39160,7 @@
       "price_text": "R$ 62,29",
       "developer": "Pocketpair",
       "year": 2026,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -39310,6 +39413,7 @@
       "price_text": "R$ 59,99",
       "developer": "Kinetic Games",
       "year": 2020,
+      "age_rating": "12",
       "genres": [
         "Ação",
         "Indie"
@@ -39576,6 +39680,7 @@
       "price_text": "R$ 19,49",
       "developer": "semiwork",
       "year": 2025,
+      "age_rating": "14",
       "genres": [
         "Ação"
       ],
@@ -39746,6 +39851,7 @@
       "price_text": "R$ 169,00",
       "developer": "Bohemia Interactive",
       "year": 2018,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -40015,6 +40121,7 @@
       "price_text": "R$ 169,00",
       "developer": "Embark Studios",
       "year": 2025,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Tiro"
@@ -40379,6 +40486,7 @@
       "price_text": "R$ 109,99",
       "developer": "Rare Ltd",
       "year": 2020,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação"
@@ -40680,6 +40788,7 @@
       "price_text": "R$ 229,99",
       "developer": "Game Science",
       "year": 2024,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -40970,6 +41079,7 @@
       "price_text": "R$ 126,75",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2025,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação",
@@ -41368,6 +41478,7 @@
       "price_text": "R$ 197,90",
       "developer": "FromSoftware, Inc.",
       "year": 2025,
+      "age_rating": "16",
       "genres": [
         "Ação",
         "RPG"
@@ -41623,6 +41734,7 @@
       "price_text": "R$ 188,99",
       "developer": "Paradox Development Studio",
       "year": 2016,
+      "age_rating": "10",
       "genres": [
         "Estratégia",
         "Simulação"
@@ -42301,6 +42413,7 @@
       "price_text": "R$ 79,99",
       "developer": "TaleWorlds Entertainment",
       "year": 2022,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Estratégia",
@@ -42583,6 +42696,7 @@
       "price_text": "R$ 229,90",
       "developer": "S-GAME Studio",
       "year": 2026,
+      "age_rating": "12",
       "genres": [
         "Ação",
         "RPG"
@@ -42795,6 +42909,7 @@
       "price_text": "Gratuito",
       "developer": "Grinding Gear Games",
       "year": 2026,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -43302,6 +43417,7 @@
       "price_text": "R$ 249,90",
       "developer": "Bethesda Game Studios",
       "year": 2023,
+      "age_rating": "16",
       "genres": [
         "RPG"
       ],
@@ -43600,6 +43716,7 @@
       "price_text": "R$ 125,00",
       "developer": "EA Canada, EA Romania",
       "year": 2025,
+      "age_rating": "18",
       "genres": [
         "Esportes",
         "Simulação"
@@ -43866,6 +43983,7 @@
       "price_text": "R$ 32,39",
       "developer": "Red Barrels",
       "year": 2024,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Ação",
@@ -44100,6 +44218,7 @@
       "price_text": "R$ 88,99",
       "developer": "Supergiant Games",
       "year": 2025,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Indie",
@@ -44572,6 +44691,7 @@
       "price_text": "R$ 119,99",
       "developer": "Keen Games GmbH",
       "year": 2026,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Ação",
@@ -44875,6 +44995,7 @@
       "price_text": "R$ 14,99",
       "developer": "Innersloth",
       "year": 2018,
+      "age_rating": "L",
       "genres": [
         "Casual"
       ],
@@ -45046,6 +45167,7 @@
       "price_text": "R$ 59,99",
       "developer": "TVGS",
       "year": 2025,
+      "age_rating": "16",
       "genres": [
         "Ação",
         "Estratégia",
@@ -45415,6 +45537,7 @@
       "price_text": "R$ 37,99",
       "developer": "No Brakes Games",
       "year": 2016,
+      "age_rating": "6",
       "genres": [
         "Aventura",
         "Casual",
@@ -45955,6 +46078,7 @@
       "price_text": "R$ 59,99",
       "developer": "MINTROCKET",
       "year": 2023,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Casual",
@@ -46418,6 +46542,7 @@
       "price_text": "R$ 49,49",
       "developer": "Monomi Park",
       "year": 2025,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -46638,6 +46763,7 @@
       "price_text": "R$ 7,39",
       "developer": "Empyrean",
       "year": 2018,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -47072,6 +47198,7 @@
       "price_text": "R$ 7,99",
       "developer": "Blacklight Interactive, Team17",
       "year": 2020,
+      "age_rating": "L",
       "genres": [
         "Casual",
         "Esportes",
@@ -47421,6 +47548,7 @@
       "price_text": "R$ 35,99",
       "developer": "Black Salt Games",
       "year": 2023,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "RPG"
@@ -47792,6 +47920,7 @@
       "price_text": "R$ 99,99",
       "developer": "Thunder Lotus",
       "year": 2020,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Indie",
@@ -48109,6 +48238,7 @@
       "price_text": "R$ 59,99",
       "developer": "Lazy Bear Games",
       "year": 2018,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Indie",
@@ -48426,6 +48556,7 @@
       "price_text": "R$ 27,89",
       "developer": "Toukana Interactive",
       "year": 2022,
+      "age_rating": "L",
       "genres": [
         "Casual",
         "Estratégia",
@@ -48915,6 +49046,7 @@
       "price_text": "R$ 139,90",
       "developer": "Pathea Games",
       "year": 2023,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Casual",
@@ -49190,6 +49322,7 @@
       "price_text": "R$ 46,99",
       "developer": "Pounce Light",
       "year": 2024,
+      "age_rating": "L",
       "genres": [
         "Casual",
         "Indie",
@@ -49911,6 +50044,7 @@
       "price_text": "R$ 214,90",
       "developer": "Gameloft",
       "year": 2023,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -50300,6 +50434,7 @@
       "price_text": "R$ 89,99",
       "developer": "Stairway Games",
       "year": 2023,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Casual",
@@ -50610,6 +50745,7 @@
       "price_text": "R$ 36,99",
       "developer": "Giant Squid",
       "year": 2016,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Casual",
@@ -50892,6 +51028,7 @@
       "price_text": "R$ 16,59",
       "developer": "adamgryu",
       "year": 2019,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Indie"
@@ -51199,6 +51336,7 @@
       "price_text": "R$ 42,05",
       "developer": "Tarsier Studios",
       "year": 2021,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Plataforma",
@@ -51414,6 +51552,7 @@
       "price_text": "R$ 36,49",
       "developer": "Playdead",
       "year": 2011,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -51764,6 +51903,7 @@
       "price_text": "R$ 69,00",
       "developer": "Rundisc",
       "year": 2023,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Indie",
@@ -52087,6 +52227,7 @@
       "price_text": "R$ 16,99",
       "developer": "Fireproof Games",
       "year": 2014,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Indie",
@@ -52288,6 +52429,7 @@
       "price_text": "R$ 88,99",
       "developer": "Croteam",
       "year": 2014,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Ação",
@@ -52947,6 +53089,7 @@
       "price_text": "R$ 23,99",
       "developer": "Pillow Castle",
       "year": 2020,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -53436,6 +53579,7 @@
       "price_text": "R$ 28,99",
       "developer": "Hempuli Oy",
       "year": 2019,
+      "age_rating": "L",
       "genres": [
         "Indie",
         "Puzzle"
@@ -53840,6 +53984,7 @@
       "price_text": "R$ 88,99",
       "developer": "Dogubomb",
       "year": 2025,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Estratégia",
@@ -54261,6 +54406,7 @@
       "price_text": "R$ 72,99",
       "developer": "Thekla, Inc.",
       "year": 2016,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Indie",
@@ -54638,6 +54784,7 @@
       "price_text": "R$ 41,99",
       "developer": "Total Mayhem Games",
       "year": 2019,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Casual",
@@ -55131,6 +55278,7 @@
       "price_text": "R$ 124,99",
       "developer": "Croteam",
       "year": 2023,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -55506,6 +55654,7 @@
       "price_text": "R$ 37,99",
       "developer": "Color Gray Games",
       "year": 2022,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Indie",
@@ -55788,6 +55937,7 @@
       "price_text": "R$ 67,99",
       "developer": "Geometric Interactive",
       "year": 2023,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Indie",
@@ -56046,6 +56196,7 @@
       "price_text": "R$ 59,99",
       "developer": "Team Cherry",
       "year": 2025,
+      "age_rating": "6",
       "genres": [
         "Aventura",
         "Ação",
@@ -56502,6 +56653,7 @@
       "price_text": "R$ 24,99",
       "developer": "The Behemoth",
       "year": 2012,
+      "age_rating": null,
       "genres": [
         "Aventura",
         "Ação",
@@ -56763,6 +56915,7 @@
       "price_text": "R$ 36,99",
       "developer": "Tour De Pizza",
       "year": 2023,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Indie",
@@ -56970,6 +57123,7 @@
       "price_text": "R$ 13,39",
       "developer": "The Game Kitchen",
       "year": 2019,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -57366,6 +57520,7 @@
       "price_text": "R$ 24,99",
       "developer": "Team Meat",
       "year": 2010,
+      "age_rating": "14",
       "genres": [
         "Indie",
         "Plataforma"
@@ -57697,6 +57852,7 @@
       "price_text": "R$ 99,50",
       "developer": "Christian Whitehead, Headcannon, PagodaWest Games",
       "year": 2017,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -57896,6 +58052,7 @@
       "price_text": "R$ 164,90",
       "developer": "Sonic Team",
       "year": 2022,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -58112,6 +58269,7 @@
       "price_text": "R$ 219,90",
       "developer": "Vicarious Visions, Iron Galaxy Studios",
       "year": 2018,
+      "age_rating": null,
       "genres": [
         "Ação",
         "Plataforma"
@@ -58252,6 +58410,7 @@
       "price_text": "R$ 21,99",
       "developer": "Toys for Bob, Iron Galaxy Studios",
       "year": 2019,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Ação",
@@ -58521,6 +58680,7 @@
       "price_text": "R$ 75,49",
       "developer": "Yacht Club Games",
       "year": 2014,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -58838,6 +58998,7 @@
       "price_text": "R$ 184,99",
       "developer": "Double Fine Productions",
       "year": 2021,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação",
@@ -59461,6 +59622,7 @@
       "price_text": "R$ 99,99",
       "developer": "Ubisoft Montpellier",
       "year": 2013,
+      "age_rating": null,
       "genres": [
         "Aventura",
         "Ação",
@@ -59770,6 +59932,7 @@
       "price_text": "R$ 74,99",
       "developer": "Mega Crit",
       "year": 2026,
+      "age_rating": "10",
       "genres": [
         "Estratégia",
         "Indie",
@@ -60374,6 +60537,7 @@
       "price_text": "R$ 119,99",
       "developer": "Red Hook Studios",
       "year": 2023,
+      "age_rating": "12",
       "genres": [
         "Estratégia",
         "Indie",
@@ -60714,6 +60878,7 @@
       "price_text": "R$ 12,49",
       "developer": "Daniel Mullins Games",
       "year": 2021,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Estratégia",
@@ -61305,6 +61470,7 @@
       "price_text": "R$ 16,99",
       "developer": "Blobfish",
       "year": 2023,
+      "age_rating": "L",
       "genres": [
         "Ação",
         "Casual",
@@ -61627,6 +61793,7 @@
       "price_text": "R$ 30,25",
       "developer": "Gunfire Reborn Studio",
       "year": 2021,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Ação",
@@ -61956,6 +62123,7 @@
       "price_text": "R$ 37,99",
       "developer": "Nolla Games",
       "year": 2020,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação",
@@ -62270,6 +62438,7 @@
       "price_text": "R$ 59,99",
       "developer": "SOUTHPAW GAMES",
       "year": 2021,
+      "age_rating": "10",
       "genres": [
         "Ação",
         "Indie",
@@ -62909,6 +63078,7 @@
       "price_text": "R$ 59,99",
       "developer": "Eremite Games",
       "year": 2023,
+      "age_rating": "6",
       "genres": [
         "Estratégia",
         "Roguelike",
@@ -63124,6 +63294,7 @@
       "price_text": "R$ 46,99",
       "developer": "Four Quarters",
       "year": 2021,
+      "age_rating": "10",
       "genres": [
         "Estratégia",
         "Indie",
@@ -63668,6 +63839,7 @@
       "price_text": "R$ 37,99",
       "developer": "Mossmouth, BlitWorks",
       "year": 2020,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Indie",
@@ -63859,6 +64031,7 @@
       "price_text": "R$ 28,99",
       "developer": "Subset Games",
       "year": 2018,
+      "age_rating": "14",
       "genres": [
         "Estratégia",
         "Indie",
@@ -64180,6 +64353,7 @@
       "price_text": "R$ 73,99",
       "developer": "Cellar Door Games",
       "year": 2022,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Ação",
@@ -64727,6 +64901,7 @@
       "price_text": "R$ 279,00",
       "developer": "Ghost Games",
       "year": 2020,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação",
@@ -65118,6 +65293,7 @@
       "price_text": "R$ 299,00",
       "developer": "Playground Games",
       "year": 2026,
+      "age_rating": "L",
       "genres": [
         "Corrida",
         "Esportes",
@@ -65353,6 +65529,7 @@
       "price_text": "R$ 299,00",
       "developer": "Criterion Games",
       "year": 2022,
+      "age_rating": "12",
       "genres": [
         "Ação",
         "Corrida"
@@ -65566,6 +65743,7 @@
       "price_text": "R$ 99,90",
       "developer": "Saber Interactive",
       "year": 2021,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Simulação"
@@ -66055,6 +66233,7 @@
       "price_text": "R$ 47,49",
       "developer": "Codemasters",
       "year": 2019,
+      "age_rating": "L",
       "genres": [
         "Corrida",
         "Esportes",
@@ -66268,6 +66447,7 @@
       "price_text": "R$ 159,00",
       "developer": "Kunos Simulazioni",
       "year": 2019,
+      "age_rating": "L",
       "genres": [
         "Corrida",
         "Esportes",
@@ -66524,6 +66704,7 @@
       "price_text": "R$ 20,61",
       "developer": "Bugbear",
       "year": 2018,
+      "age_rating": "10",
       "genres": [
         "Ação",
         "Corrida",
@@ -66827,6 +67008,7 @@
       "price_text": "R$ 199,00",
       "developer": "Codemasters",
       "year": 2025,
+      "age_rating": "10",
       "genres": [
         "Corrida",
         "Esportes"
@@ -67144,6 +67326,7 @@
       "price_text": "R$ 259,00",
       "developer": "Ubisoft Ivory Tower",
       "year": 2024,
+      "age_rating": "12",
       "genres": [
         "Corrida"
       ],
@@ -67355,6 +67538,7 @@
       "price_text": "R$ 167,90",
       "developer": "Sonic Team",
       "year": 2025,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -67632,6 +67816,7 @@
       "price_text": "R$ 109,00",
       "developer": "Stellar Entertainment, Criterion Games",
       "year": 2020,
+      "age_rating": "10",
       "genres": [
         "Aventura",
         "Ação",
@@ -67889,6 +68074,7 @@
       "price_text": "R$ 35,60",
       "developer": "Sloclap",
       "year": 2025,
+      "age_rating": "14",
       "genres": [
         "Ação",
         "Esportes",
@@ -68243,6 +68429,7 @@
       "price_text": "R$ 199,99",
       "developer": "Ubisoft Annecy, Ubisoft Belgrade, Ubisoft Kyiv, Ubisoft Pune, Ubisoft Odesa",
       "year": 2023,
+      "age_rating": "12",
       "genres": [
         "Esportes",
         "Multijogador Massivo"
@@ -68500,6 +68687,7 @@
       "price_text": "R$ 399,90",
       "developer": "Visual Concepts",
       "year": 2025,
+      "age_rating": "18",
       "genres": [
         "Esportes"
       ],
@@ -68860,6 +69048,7 @@
       "price_text": "R$ 11,87",
       "developer": "RageSquid",
       "year": 2019,
+      "age_rating": "6",
       "genres": [
         "Ação",
         "Corrida",
@@ -69473,6 +69662,7 @@
       "price_text": "R$ 99,60",
       "developer": "Steel City Interactive",
       "year": 2024,
+      "age_rating": "18",
       "genres": [
         "Ação",
         "Esportes",
@@ -69751,6 +69941,7 @@
       "price_text": "R$ 75,49",
       "developer": "crea-ture Studios Inc.",
       "year": 2022,
+      "age_rating": "14",
       "genres": [
         "Esportes",
         "Estratégia",
@@ -69967,6 +70158,7 @@
       "price_text": "R$ 219,90",
       "developer": "Vicarious Visions, Iron Galaxy Studios",
       "year": 2023,
+      "age_rating": "14",
       "genres": [
         "Esportes"
       ],
@@ -70177,6 +70369,7 @@
       "price_text": "R$ 349,90",
       "developer": "Visual Concepts",
       "year": 2025,
+      "age_rating": "12",
       "genres": [
         "Esportes",
         "Simulação"
@@ -70443,6 +70636,7 @@
       "price_text": "R$ 198,90",
       "developer": "HB Studios",
       "year": 2025,
+      "age_rating": "L",
       "genres": [
         "Esportes",
         "RPG",
@@ -70785,6 +70979,7 @@
       "price_text": "Gratuito",
       "developer": "KONAMI",
       "year": 2021,
+      "age_rating": "16",
       "genres": [
         "Esportes",
         "Simulação"
@@ -71136,6 +71331,7 @@
       "price_text": "R$ 61,50",
       "developer": "ZeniMax Online Studios",
       "year": 2017,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -71558,6 +71754,7 @@
       "price_text": "R$ 155,00",
       "developer": "Bethesda Game Studios",
       "year": 2020,
+      "age_rating": "16",
       "genres": [
         "RPG",
         "Tiro"
@@ -71773,6 +71970,7 @@
       "price_text": "R$ 52,99",
       "developer": "Square Enix",
       "year": 2014,
+      "age_rating": "16",
       "genres": [
         "Multijogador Massivo",
         "RPG"
@@ -72134,6 +72332,7 @@
       "price_text": "Gratuito",
       "developer": "Smilegate RPG",
       "year": 2022,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Ação",
@@ -72546,6 +72745,7 @@
       "price_text": "R$ 17,46",
       "developer": "Pearl Abyss",
       "year": 2017,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -72886,6 +73086,7 @@
       "price_text": "Gratuito",
       "developer": "NC, FirstSpark Games",
       "year": 2024,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -73107,6 +73308,7 @@
       "price_text": "Gratuito",
       "developer": "Gaijin Entertainment",
       "year": 2013,
+      "age_rating": "18",
       "genres": [
         "Ação",
         "Multijogador Massivo",
@@ -73754,6 +73956,7 @@
       "price_text": "Gratuito",
       "developer": "Grinding Gear Games",
       "year": 2013,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -74196,6 +74399,7 @@
       "price_text": "Gratuito",
       "developer": "ArenaNet®",
       "year": 2022,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Multijogador Massivo",
@@ -74446,6 +74650,7 @@
       "price_text": "R$ 37,99",
       "developer": "Endnight Games Ltd",
       "year": 2018,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Ação",
@@ -74710,6 +74915,7 @@
       "price_text": "R$ 88,99",
       "developer": "Endnight Games Ltd",
       "year": 2024,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Ação",
@@ -74928,6 +75134,7 @@
       "price_text": "R$ 24,90",
       "developer": "Techland",
       "year": 2022,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -75251,6 +75458,7 @@
       "price_text": "R$ 170,43",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2026,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -75466,6 +75674,7 @@
       "price_text": "R$ 42,25",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2021,
+      "age_rating": "18",
       "genres": [
         "Ação",
         "Tiro"
@@ -75680,6 +75889,7 @@
       "price_text": "R$ 35,60",
       "developer": "CAPCOM Co., Ltd.",
       "year": 2017,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -76015,6 +76225,7 @@
       "price_text": "R$ 349,90",
       "developer": "Bloober Team SA",
       "year": 2024,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação"
@@ -76292,6 +76503,7 @@
       "price_text": "R$ 188,99",
       "developer": "Paradox Development Studio, Paradox Tinto",
       "year": 2013,
+      "age_rating": "12",
       "genres": [
         "Estratégia",
         "Simulação"
@@ -76840,6 +77052,7 @@
       "price_text": "R$ 79,99",
       "developer": "Slavic Magic",
       "year": 2024,
+      "age_rating": "10",
       "genres": [
         "Estratégia",
         "Simulação"
@@ -77115,6 +77328,7 @@
       "price_text": "R$ 39,49",
       "developer": "Youthcat Studio",
       "year": 2021,
+      "age_rating": "L",
       "genres": [
         "Estratégia",
         "Indie",
@@ -77428,6 +77642,7 @@
       "price_text": "R$ 99,99",
       "developer": "World's Edge, Relic Entertainment, Forgotten Empires, Climax Studios",
       "year": 2021,
+      "age_rating": "12",
       "genres": [
         "Estratégia"
       ],
@@ -77744,6 +77959,7 @@
       "price_text": "R$ 188,99",
       "developer": "Iceflake Studios, Colossal Order",
       "year": 2023,
+      "age_rating": "L",
       "genres": [
         "Simulação"
       ],
@@ -77954,6 +78170,7 @@
       "price_text": "R$ 16,39",
       "developer": "Frontier Developments, Aspyr (Mac)",
       "year": 2016,
+      "age_rating": "L",
       "genres": [
         "Aventura",
         "Ação",
@@ -78327,6 +78544,7 @@
       "price_text": "R$ 179,99",
       "developer": "Ubisoft Mainz",
       "year": 2019,
+      "age_rating": "12",
       "genres": [
         "Estratégia",
         "Simulação"
@@ -78539,6 +78757,7 @@
       "price_text": "R$ 155,00",
       "developer": "Two Point Studios",
       "year": 2018,
+      "age_rating": "L",
       "genres": [
         "Indie",
         "Simulação"
@@ -79135,6 +79354,7 @@
       "price_text": "R$ 5,99",
       "developer": "11 bit studios",
       "year": 2014,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Indie",
@@ -79677,6 +79897,7 @@
       "price_text": "R$ 199,99",
       "developer": "Quantic Dream",
       "year": 2020,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Ação"
@@ -79953,6 +80174,7 @@
       "price_text": "Gratuito",
       "developer": "DONTNOD Entertainment, Feral Interactive (Mac), Feral Interactive (Linux)",
       "year": 2015,
+      "age_rating": null,
       "genres": [
         "Aventura",
         "Ação"
@@ -80538,6 +80760,7 @@
       "price_text": "R$ 199,00",
       "developer": "Hazelight Studios",
       "year": 2025,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -80755,6 +80978,7 @@
       "price_text": "R$ 249,90",
       "developer": "Naughty Dog LLC, Iron Galaxy Studios",
       "year": 2023,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação"
@@ -81008,6 +81232,7 @@
       "price_text": "R$ 199,90",
       "developer": "Naughty Dog LLC, Nixxes Software, Iron Galaxy Studios",
       "year": 2025,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação"
@@ -81329,6 +81554,7 @@
       "price_text": "R$ 99,00",
       "developer": "Ninja Theory",
       "year": 2017,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -81474,6 +81700,7 @@
       "price_text": "R$ 139,90",
       "developer": "Asobo Studio",
       "year": 2019,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação"
@@ -81814,6 +82041,7 @@
       "price_text": "R$ 55,99",
       "developer": "Giant Sparrow",
       "year": 2017,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Indie"
@@ -82052,6 +82280,7 @@
       "price_text": "R$ 39,00",
       "developer": "Obsidian Entertainment",
       "year": 2010,
+      "age_rating": null,
       "genres": [
         "Ação",
         "RPG",
@@ -82264,6 +82493,7 @@
       "price_text": "R$ 191,20",
       "developer": "Sandfall Interactive",
       "year": 2025,
+      "age_rating": "16",
       "genres": [
         "Ação",
         "RPG"
@@ -82487,6 +82717,7 @@
       "price_text": "R$ 299,00",
       "developer": "Warhorse Studios",
       "year": 2025,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -82756,6 +82987,7 @@
       "price_text": "R$ 107,00",
       "developer": "Square Enix, PlatinumGames Inc.",
       "year": 2017,
+      "age_rating": "12",
       "genres": [
         "Ação",
         "RPG"
@@ -83055,6 +83287,7 @@
       "price_text": "R$ 154,90",
       "developer": "QLOC, FromSoftware, Inc.",
       "year": 2018,
+      "age_rating": "14",
       "genres": [
         "Ação"
       ],
@@ -83265,6 +83498,7 @@
       "price_text": "R$ 249,90",
       "developer": "ATLUS",
       "year": 2022,
+      "age_rating": "18",
       "genres": [
         "RPG"
       ],
@@ -83475,6 +83709,7 @@
       "price_text": "R$ 249,00",
       "developer": "BioWare",
       "year": 2021,
+      "age_rating": null,
       "genres": [
         "Ação",
         "RPG",
@@ -83830,6 +84065,7 @@
       "price_text": "R$ 264,90",
       "developer": "Bethesda Game Studios, Virtuos",
       "year": 2025,
+      "age_rating": "16",
       "genres": [
         "RPG"
       ],
@@ -84041,6 +84277,7 @@
       "price_text": "R$ 174,90",
       "developer": "Square Enix",
       "year": 2022,
+      "age_rating": "14",
       "genres": [
         "Aventura",
         "Ação",
@@ -84416,6 +84653,7 @@
       "price_text": "R$ 99,90",
       "developer": "RGG Studio",
       "year": 2020,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -84717,6 +84955,7 @@
       "price_text": "R$ 131,99",
       "developer": "VOID Interactive",
       "year": 2023,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -84923,6 +85162,7 @@
       "price_text": "R$ 89,00",
       "developer": "Respawn Entertainment",
       "year": 2020,
+      "age_rating": "L",
       "genres": [
         "Ação",
         "Tiro"
@@ -85170,6 +85410,7 @@
       "price_text": "R$ 199,90",
       "developer": "Saber Interactive",
       "year": 2024,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -85516,6 +85757,7 @@
       "price_text": "R$ 179,99",
       "developer": "Ubisoft Montreal, Red Storm, Ubisoft Shanghai, Ubisoft Toronto, Ubisoft Kiev",
       "year": 2018,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -85840,6 +86082,7 @@
       "price_text": "R$ 35,99",
       "developer": "Ubisoft Quebec, Ubisoft Montreal, Ubisoft Bucharest, Ubisoft Singapore, Ubisoft Montpellier, Ubisoft Kiev, Ubisoft Shanghai",
       "year": 2018,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -86183,6 +86426,7 @@
       "price_text": "R$ 61,50",
       "developer": "id Software",
       "year": 2016,
+      "age_rating": "18",
       "genres": [
         "Ação",
         "Tiro"
@@ -86396,6 +86640,7 @@
       "price_text": "R$ 199,90",
       "developer": "Santa Monica Studio, Jetpack Interactive",
       "year": 2022,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação",
@@ -86611,6 +86856,7 @@
       "price_text": "R$ 119,90",
       "developer": "Gearbox Software",
       "year": 2020,
+      "age_rating": "16",
       "genres": [
         "Ação",
         "RPG",
@@ -86871,6 +87117,7 @@
       "price_text": "R$ 89,99",
       "developer": "Rocksteady Studios",
       "year": 2015,
+      "age_rating": "16",
       "genres": [
         "Aventura",
         "Ação"
@@ -87180,6 +87427,7 @@
       "price_text": "R$ 249,90",
       "developer": "Insomniac Games, Nixxes Software",
       "year": 2022,
+      "age_rating": "12",
       "genres": [
         "Aventura",
         "Ação",
@@ -87437,6 +87685,7 @@
       "price_text": "R$ 88,99",
       "developer": "IO Interactive A/S",
       "year": 2022,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação"
@@ -87718,6 +87967,7 @@
       "price_text": "R$ 99,00",
       "developer": "KONAMI",
       "year": 2015,
+      "age_rating": "18",
       "genres": [
         "Aventura",
         "Ação"

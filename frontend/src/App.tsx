@@ -15,6 +15,7 @@ const Hardware = lazy(() => import("./pages/Hardware").then((module) => ({ defau
 const Login = lazy(() => import("./pages/Login").then((module) => ({ default: module.Login })))
 const NotFound = lazy(() => import("./pages/NotFound").then((module) => ({ default: module.NotFound })))
 const Preferences = lazy(() => import("./pages/Preferences").then((module) => ({ default: module.Preferences })))
+const Privacy = lazy(() => import("./pages/Privacy").then((module) => ({ default: module.Privacy })))
 const Recommendations = lazy(() => import("./pages/Recommendations").then((module) => ({ default: module.Recommendations })))
 const Recover = lazy(() => import("./pages/Recover").then((module) => ({ default: module.Recover })))
 const Register = lazy(() => import("./pages/Register").then((module) => ({ default: module.Register })))
@@ -26,6 +27,7 @@ export function App() {
     <Suspense fallback={<p className="hint page-loading" role="status">Carregando…</p>}>
     <Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/privacidade" element={<Privacy />} />
       <Route
         path="/entrar"
         element={

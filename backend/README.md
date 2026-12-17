@@ -61,7 +61,7 @@ As contas ficam no Neo4j como `(:User)-[:HAS_SESSION]->(:Session)`. O perfil fic
 
 | Rota | Função |
 |---|---|
-| `POST /api/auth/register` | Cria a conta e abre a sessão |
+| `POST /api/auth/register` | Cria a conta e abre a sessão; exige `adult: true` (declaração de 18 anos) |
 | `POST /api/auth/login` | Abre a sessão; a mesma mensagem para e-mail ou senha inválidos |
 | `POST /api/auth/logout` | Revoga a sessão no servidor |
 | `GET /api/auth/me` | Nome, ID e perfil da sessão atual (401 sem sessão) |
@@ -116,6 +116,8 @@ Cada `POST /api/recommendations` feito com sessão guarda um retrato em `(:User)
 ## Preços em várias lojas
 
 `scripts/update_prices.py` grava `(:Game)-[:SOLD_AT {price, regular, cut, url, expires_at, checked_at}]->(:Store)` com dados do IsThereAnyDeal. O jogo é achado pelo código da Steam, nunca pelo nome. Oferta vencida ou consultada há mais de 3 dias não é devolvida. O preço é só informação: não entra na afinidade nem no corte.
+
+`age_rating` é a classificação indicativa brasileira que a Steam informa (`ratings.dejus`): `L`, `6`, `10`, `12`, `14`, `16`, `18` ou `null`. Aparece como selo e também não entra no cálculo.
 
 | Rota | Função |
 |---|---|

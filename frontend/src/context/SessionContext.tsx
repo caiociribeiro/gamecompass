@@ -8,11 +8,13 @@ type RegisterInput = {
   name: string
   email: string
   password: string
+  /** Declaração de ter 18 anos ou mais. */
+  adult: boolean
 }
 
 type ProfilePatch = Partial<Omit<UserProfile, "id" | "catalogVersion">>
 
-/** Perfil do modo visitante: fica só neste navegador, sem conta e sem nada no servidor. */
+/** Perfil do modo visitante: guardado só neste navegador. A API o recebe para calcular, mas não o grava. */
 export const GUEST_KEY = "gamecompass.visitante.v1"
 const GUEST_ID = "visitante"
 const emptyGuest = (): UserProfile => ({ id: GUEST_ID, name: "Visitante", genres: [], themes: [], anchorIds: [], hardware: null })
@@ -225,7 +227,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       dismissSaveError: () => setSaveError(null),
       login: (email, password) => enter("/auth/login", { email: email.trim().toLowerCase(), password }),
       register: (input) =>
-        enter("/auth/register", { name: input.name.trim(), email: input.email.trim().toLowerCase(), password: input.password }),
+        enter("/auth/register", { name: input.name.trim(), email: input.email.trim().toLowerCase(), password: input.password, adult: input.adult }),
       logout() {
         if (guest) {
           // Sair do modo visitante apaga o perfil deste navegador; não há sessão no servidor.

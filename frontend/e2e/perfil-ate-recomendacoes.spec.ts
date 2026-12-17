@@ -50,6 +50,7 @@ test("do cadastro às recomendações, só pelos botões da tela", async ({ page
     await page.getByLabel("E-mail").fill(email)
     await page.getByLabel("Senha", { exact: true }).fill(password)
     await page.getByLabel("Confirmar senha").fill(password)
+    await page.getByLabel("Tenho 18 anos ou mais").check()
     await page.getByRole("button", { name: "Criar conta" }).click()
     await expect(page).toHaveURL(/\/app$/)
   })

@@ -24,10 +24,12 @@ export function Register() {
           const confirm = String(data.get("confirm") ?? "")
           void onSubmit(event, () => {
             if (password !== confirm) return Promise.resolve("A confirmação da senha não confere.")
+            if (data.get("adult") !== "on") return Promise.resolve("O GameCompass é para maiores de 18 anos. Confirme sua idade para criar a conta.")
             return register({
               name: String(data.get("name") ?? ""),
               email: String(data.get("email") ?? ""),
               password,
+              adult: true,
             })
           })
         }}
@@ -51,8 +53,13 @@ export function Register() {
           Confirmar senha
           <input name="confirm" type="password" autoComplete="new-password" minLength={8} maxLength={128} required />
         </label>
-        <FormError message={error} />
         <p className="hint">Use pelo menos 8 caracteres. Senhas comuns, como 12345678, não são aceitas.</p>
+        <label className="check">
+          <input name="adult" type="checkbox" required />
+          Tenho 18 anos ou mais
+        </label>
+        <p className="hint">Saiba como usamos seus dados na <Link to="/privacidade">política de privacidade</Link>.</p>
+        <FormError message={error} />
         <button className="btn" type="submit" disabled={pending}>
           {pending ? "Criando…" : "Criar conta"}
         </button>

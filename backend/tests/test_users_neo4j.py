@@ -79,6 +79,13 @@ class UserStoreNeo4jTests(unittest.TestCase):
     def email(self, name):
         return f'{name}-{self.tag}@example.invalid'
 
+    def test_account_keeps_the_adult_declaration_and_the_last_login(self):
+        now = int(time.time())
+        user = self.store.create_user(name='Caio', email=self.email('login'), password_hash='h', now=now)
+        self.assertEqual(user['adult_declared_at'], now)
+        self.store.create_session(user_id=user['id'], token_hash=f'l1-{self.tag}', now=now + 50, expires_at=now + 100)
+        self.assertEqual(self.store.find_by_email(self.email('login'))['last_login_at'], now + 50)
+
     def test_full_account_lifecycle_on_real_database(self):
         now = int(time.time())
         ana = self.store.create_user(name='Ana', email=self.email('ana'), password_hash='hash-a', now=now)

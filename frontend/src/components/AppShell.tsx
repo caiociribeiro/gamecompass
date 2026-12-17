@@ -112,7 +112,7 @@ export function AppShell() {
       <main className="workspace-main" {...mainContent}>
         {guest && (
           <p className="guest-banner" role="note">
-            <b>MODO VISITANTE.</b> <span className="guest-more">Suas escolhas ficam só neste navegador. </span>
+            <b>MODO VISITANTE.</b> <span className="guest-more">Suas escolhas ficam guardadas só neste navegador. </span>
             <Link to="/cadastro">Crie uma conta</Link> para guardar tudo<span className="guest-more">, curtir jogos e montar a lista quero jogar</span>.
           </p>
         )}

@@ -113,7 +113,7 @@ class ApiFlowTests(unittest.TestCase):
 
     def test_02_cadastro_abre_sessao_com_perfil_vazio(self):
         status, account = self.call("POST", "/api/auth/register",
-                                    {"name": "Teste E2E", "email": self.email, "password": self.password})
+                                    {"name": "Teste E2E", "email": self.email, "password": self.password, "adult": True})
         self.assertEqual(status, 201)
         self.assertNotIn("email", account)  # o e-mail não volta nas respostas de conta
         status, me = self.call("GET", "/api/auth/me")
@@ -126,7 +126,7 @@ class ApiFlowTests(unittest.TestCase):
 
     def test_03_mesmo_email_nao_cadastra_duas_vezes(self):
         status, body = self.call("POST", "/api/auth/register",
-                                 {"name": "Outro", "email": self.email, "password": self.password})
+                                 {"name": "Outro", "email": self.email, "password": self.password, "adult": True})
         self.assertEqual(status, 409, body)
 
     def test_04_perfil_e_gravado_no_servidor(self):

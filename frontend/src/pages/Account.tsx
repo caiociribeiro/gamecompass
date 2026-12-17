@@ -287,7 +287,8 @@ export function Account() {
         <h2 id="delete-title">Excluir conta</h2>
         <p>
           Apaga de vez o seu nome, e-mail, senha, perfil de jogo, reações, histórico e a lista quero jogar. Os jogos do
-          catálogo não mudam. Depois disso, o mesmo e-mail pode criar uma conta nova, vazia.
+          catálogo não mudam. Depois disso, o mesmo e-mail pode criar uma conta nova, vazia. Veja os prazos na{" "}
+          <Link to="/privacidade">política de privacidade</Link>.
         </p>
         {confirmDelete ? (
           <form
@@ -335,7 +336,7 @@ function GuestAccount({ onLeave }: { onLeave: () => void }) {
       <PageHeader
         eyebrow="Modo visitante"
         title="Você está sem conta"
-        lede="Gêneros, temáticas, jogos âncora e computador ficam só neste navegador. Nada foi enviado para o servidor."
+        lede="Gêneros, temáticas, jogos âncora e computador ficam guardados só neste navegador. O servidor os recebe para calcular as sugestões, mas não os grava."
       />
       <section className="panel account-panel">
         <h2>Criar uma conta</h2>

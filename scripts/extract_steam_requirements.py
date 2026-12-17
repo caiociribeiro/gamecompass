@@ -30,6 +30,18 @@ OS_FIELD = re.compile(
 )
 
 
+AGE_RATINGS = ("L", "6", "10", "12", "14", "16", "18")
+
+
+def age_rating(data: dict) -> str | None:
+    """Classificação indicativa brasileira que a Steam informa (ratings.dejus). Sem ela, None: nunca é deduzida."""
+    ratings = data.get("ratings")
+    brazil = ratings.get("dejus") if isinstance(ratings, dict) else None
+    value = brazil.get("rating") if isinstance(brazil, dict) else None
+    value = value.strip().upper() if isinstance(value, str) else None
+    return value if value in AGE_RATINGS else None
+
+
 def is_empty_requirement_text(text: str) -> bool:
     """Cabeçalho e aviso genérico de 64 bits não são uma ficha de requisitos."""
     boilerplate = re.compile(

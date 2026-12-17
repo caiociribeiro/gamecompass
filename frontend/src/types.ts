@@ -1,3 +1,4 @@
+import type { AgeRating } from "./components/AgeSeal"
 import type { OPERATING_SYSTEMS, WINDOWS_VERSIONS } from "./data/hardware"
 
 export type OperatingSystem = (typeof OPERATING_SYSTEMS)[number]
@@ -42,6 +43,8 @@ export type Game = {
   themes_status: "pending" | "classified"
   summary: string
   image_url: string | null
+  /** Classificação indicativa brasileira informada pela Steam; null quando ela não informou. */
+  age_rating?: AgeRating | null
   store_url: string
   /** Preço em reais na coleta da Steam (0 = gratuito); null quando a loja não informou. */
   price?: number | null
@@ -66,7 +69,7 @@ export type Part = {
   score_version: string
 }
 export type HardwareCatalog = { CPU: Part[]; GPU: Part[]; score_version: string; source: "neo4j" }
-export type GameSearchResult = { id: string; title: string; image_url?: string | null }
+export type GameSearchResult = { id: string; title: string; image_url?: string | null; age_rating?: AgeRating | null }
 export type HardwareProfile = {
   cpuId: string
   gpuId: string
@@ -206,6 +209,7 @@ export type SimilarGame = {
   id: string
   title: string
   image_url: string | null
+  age_rating?: AgeRating | null
   developer: string | null
   year: number | null
   shared_genres: string[]
