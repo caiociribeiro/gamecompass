@@ -66,6 +66,8 @@ As contas ficam no Neo4j como `(:User)-[:HAS_SESSION]->(:Session)`. O perfil fic
 | `POST /api/auth/logout` | Revoga a sessão no servidor |
 | `GET /api/auth/me` | Nome, ID e perfil da sessão atual (401 sem sessão) |
 | `GET /api/me/account` | E-mail da conta, pedido só pela tela de Conta |
+| `POST /api/me/email` | Troca o e-mail, com a senha atual; 409 se já for de outra conta |
+| `GET /api/me/export` | Cópia em JSON de tudo o que o banco guarda sobre a conta, sem o hash da senha nem o das sessões |
 | `POST /api/auth/password` | Troca a senha e encerra as demais sessões |
 | `PATCH /api/me/profile` | Atualização parcial do perfil; `hardware: null` limpa o computador |
 
@@ -83,6 +85,7 @@ As contas ficam no Neo4j como `(:User)-[:HAS_SESSION]->(:Session)`. O perfil fic
 - **Cabeçalhos (`app/http_headers.py`):** as respostas saem com `Cache-Control: no-store`, menos as listas públicas (`/api/hardware`, `/api/prices` e `/api/games/anchors`), que ficam 5 minutos no navegador e depois são conferidas por `ETag`.
 - **Contêiner:** a API roda sem administrador, e a imagem não leva os testes.
 - **Conta de demonstração (opcional):** defina `DEMO_EMAIL` e `DEMO_PASSWORD` no `.env` e rode `docker compose run --rm --no-deps api python -m app.seed_demo`.
+- **Exclusão:** deixa só `(:DeletedAccount {id, deleted_at})`, para que um backup antigo não traga a conta de volta. A marca vence em 24 meses. **Ao guardar um dado novo sobre a conta, inclua-o em `/api/me/export`, na exclusão e na política.**
 - **Limitação:** não há recuperação de senha por e-mail nem verificação de e-mail.
 
 ## Interações com jogos
@@ -106,7 +109,7 @@ Efeito nas recomendações:
 
 ## Histórico de sugestões
 
-Cada `POST /api/recommendations` feito com sessão guarda um retrato em `(:User)-[:SUGGESTED]->(:SuggestionRun)`: o perfil usado (gêneros, temáticas, âncoras e computador) e os jogos sugeridos com a afinidade (até 30 por grupo). Um resultado igual ao último só atualiza `last_seen_at`, porque a página de sugestões busca sozinha a cada visita. Ficam os 20 retratos mais recentes; excluir a conta apaga todos. O histórico fica fora do `rules_v1` e uma falha ao gravá-lo não derruba as sugestões (vira um aviso em `issues`). O backup das contas (`scripts/backup_accounts.py`) não leva o histórico.
+Cada `POST /api/recommendations` feito com sessão guarda um retrato em `(:User)-[:SUGGESTED]->(:SuggestionRun)`: o perfil usado (gêneros, temáticas, âncoras e computador) e os jogos sugeridos com a afinidade (até 30 por grupo). Um resultado igual ao último só atualiza `last_seen_at`, porque a página de sugestões busca sozinha a cada visita. Ficam os 20 retratos mais recentes; excluir a conta apaga todos. O histórico fica fora do `rules_v1` e uma falha ao gravá-lo não derruba as sugestões (vira um aviso em `issues`). O backup das contas (`scripts/backup_accounts.py`) leva o histórico junto.
 
 | Rota | Função |
 |---|---|

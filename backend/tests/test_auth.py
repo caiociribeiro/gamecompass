@@ -65,7 +65,21 @@ class MemoryStore:
         self.sessions = {key: value for key, value in self.sessions.items()
                          if value[0] != user_id or key == keep_token_hash}
 
-    def delete_user(self, user_id):
+    def set_email(self, *, user_id, email):
+        self._check()
+        if any(user['email'] == email and key != user_id for key, user in self.users.items()):
+            raise EmailTaken(email)
+        self.users[user_id]['email'] = email
+
+    def list_sessions(self, user_id, now):
+        self._check()
+        return [{'createdAt': 0, 'expiresAt': expires} for owner, expires in self.sessions.values() if owner == user_id and expires > now]
+
+    def list_interactions(self, user_id):
+        self._check()
+        return []
+
+    def delete_user(self, user_id, now):
         self._check()
         self.sessions = {key: value for key, value in self.sessions.items() if value[0] != user_id}
         self.runs.pop(user_id, None)
@@ -402,6 +416,49 @@ class AuthApiTests(unittest.TestCase):
         self.assertEqual(fresh.post('/api/auth/login', json={'email': CREDENTIALS['email'], 'password': CREDENTIALS['password']}).status_code, 401)
         # O mesmo e-mail pode criar uma conta nova, vazia.
         self.assertEqual(self.register(fresh).status_code, 201)
+
+    def test_email_changes_with_the_password_and_becomes_the_login(self):
+        self.register()
+        self.register(self.new_client(), email='bia@example.invalid')
+        change = lambda **body: self.client.post('/api/me/email', json={'email': 'nova@example.invalid', 'password': CREDENTIALS['password'], **body})
+        self.assertEqual(self.new_client().post('/api/me/email', json={'email': 'x@example.invalid', 'password': 'x'}).status_code, 401)
+        self.assertEqual(change(email='sem-arroba').status_code, 422)
+        wrong = change(password='errada-errada')
+        self.assertEqual((wrong.status_code, wrong.json()['detail']), (400, 'A senha não confere.'))
+        self.assertEqual(change(email='BIA@example.invalid').status_code, 409)
+        self.assertEqual(self.client.get('/api/me/account').json()['email'], CREDENTIALS['email'])
+        done = change(email=' Nova@Example.invalid ')
+        self.assertEqual((done.status_code, done.json()), (200, {'email': 'nova@example.invalid'}))
+        enter = lambda email: self.new_client().post('/api/auth/login', json={'email': email, 'password': CREDENTIALS['password']}).status_code
+        self.assertEqual([enter('nova@example.invalid'), enter(CREDENTIALS['email'])], [200, 401])
+
+    def test_email_change_cannot_be_used_to_guess_the_password_or_to_find_accounts(self):
+        self.register()
+        body = {'email': 'nova@example.invalid', 'password': 'errada-errada'}
+        codes = [self.client.post('/api/me/email', json=body).status_code for _ in range(6)]
+        self.assertEqual(codes, [400] * 5 + [429])
+        other = self.new_client()
+        self.register(other, email='caio@example.invalid')
+        with patch.object(auth_routes, 'register_limiter', AttemptLimiter(limit=4, window_seconds=3600)):
+            # Dois cadastros já contaram neste endereço; testar e-mails pela troca usa a mesma cota.
+            found = [other.post('/api/me/email', json={'email': CREDENTIALS['email'], 'password': CREDENTIALS['password']}).status_code for _ in range(3)]
+        self.assertEqual(found, [409, 409, 429])
+
+    def test_export_has_everything_about_the_account_and_no_secret(self):
+        self.assertEqual(self.client.get('/api/me/export').status_code, 401)
+        self.register()
+        self.client.patch('/api/me/profile', json={'genres': ['RPG'], 'hardware': HARDWARE})
+        response = self.client.get('/api/me/export')
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(set(data), {'exportedAt', 'account', 'profile', 'interactions', 'suggestions', 'sessions'})
+        self.assertEqual((data['account']['name'], data['account']['email']), ('Ana', CREDENTIALS['email']))
+        self.assertRegex(data['account']['adultDeclaredAt'], r'^\d{4}-\d\d-\d\dT[\d:]+\+00:00$')
+        self.assertEqual((data['profile']['genres'], data['profile']['hardware']), (['RPG'], HARDWARE))
+        self.assertEqual(len(data['sessions']), 1)
+        stored = next(iter(self.store.users.values()))
+        for secret in (stored['password_hash'], *self.store.sessions, self.client.cookies.get(auth_routes.COOKIE)):
+            self.assertNotIn(secret, response.text)
 
     def test_delete_account_requires_a_session_and_same_origin(self):
         self.assertEqual(self.client.request('DELETE', '/api/me/account', json={'password': 'x'}).status_code, 401)

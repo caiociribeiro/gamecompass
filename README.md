@@ -125,13 +125,15 @@ O catálogo volta sozinho a partir dos arquivos versionados; as contas não. Par
 docker compose run --rm data python scripts/backup_accounts.py export
 ```
 
-O arquivo vai para `data/backups/contas-<data>.json`, fora do Git e legível só pelo seu usuário, porque tem e-mails e hashes de senha. Para restaurar (num banco novo, depois de o catálogo carregar):
+O serviço `backup` faz uma cópia por dia e apaga as que têm mais de 30 dias. Ele só apaga arquivos com o nome `contas-<data>-<hora>.json`, e nunca quando o banco está sem contas. Os registros dele aparecem em `docker compose logs backup`. **As cópias ficam no mesmo computador do banco:** guarde uma em outro lugar seguro de vez em quando, porque um disco quebrado leva as duas.
+
+O comando acima faz uma cópia na hora, por exemplo antes de uma atualização. O arquivo vai para `data/backups/contas-<data>.json`, fora do Git e legível só pelo seu usuário, porque tem e-mails e hashes de senha. Para restaurar (num banco novo, depois de o catálogo carregar):
 
 ```bash
 docker compose run --rm data python scripts/backup_accounts.py restore --input data/backups/contas-<data>.json
 ```
 
-Restaurar de novo não duplica nada. Sessões não entram no backup: cada pessoa só precisa entrar de novo. Reações a jogos que saíram do catálogo são contadas como puladas.
+O histórico de sugestões também volta. Restaurar de novo não duplica nada. Sessões não entram no backup: cada pessoa só precisa entrar de novo. Reações a jogos que saíram do catálogo são contadas como puladas. Contas excluídas não voltam: a restauração confere as exclusões anotadas no banco e em todos os backups `contas-*.json` da mesma pasta. Por isso, num banco novo, deixe ali também o backup mais recente. Uma exclusão feita depois do último backup se perde junto com o banco.
 
 ### Idade, privacidade e prazos
 

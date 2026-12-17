@@ -243,6 +243,21 @@ class ApiFlowTests(unittest.TestCase):
         self.assertEqual(me["anchorIds"], ANCHORS)
         self.assertEqual(me["hardware"]["cpuId"], CPU)
 
+    def test_12_copia_dos_dados_traz_a_conta_sem_a_senha(self):
+        status, data = self.call("GET", "/api/me/export")
+        self.assertEqual(status, 200)
+        self.assertEqual((data["account"]["email"], data["profile"]["anchorIds"]), (self.email, ANCHORS))
+        self.assertTrue(data["sessions"] and data["account"]["adultDeclaredAt"])
+        self.assertNotIn("argon2", json.dumps(data))
+
+    def test_13_troca_de_email_exige_a_senha(self):
+        status, _ = self.call("POST", "/api/me/email", {"email": f"novo-{self.email}", "password": self.password + "x"})
+        self.assertEqual(status, 400)
+        # Vai e volta: a limpeza no fim usa o e-mail original.
+        for email in (f"novo-{self.email}", self.email):
+            status, body = self.call("POST", "/api/me/email", {"email": email, "password": self.password})
+            self.assertEqual((status, body), (200, {"email": email}))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

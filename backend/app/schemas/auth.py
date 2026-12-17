@@ -44,6 +44,12 @@ class AccountDeleteInput(BaseModel):
     password: AnyPassword
 
 
+class EmailChangeInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    email: Email
+    password: AnyPassword
+
+
 class PasswordChangeInput(BaseModel):
     model_config = ConfigDict(extra='forbid')
     current: AnyPassword

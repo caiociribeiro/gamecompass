@@ -20,6 +20,7 @@ SCHEMA = (
     "CREATE CONSTRAINT user_email IF NOT EXISTS FOR (u:User) REQUIRE u.email IS UNIQUE",
     "CREATE CONSTRAINT session_token IF NOT EXISTS FOR (s:Session) REQUIRE s.token_hash IS UNIQUE",
     "CREATE CONSTRAINT login_attempt_key IF NOT EXISTS FOR (a:LoginAttempt) REQUIRE a.key IS UNIQUE",
+    "CREATE CONSTRAINT deleted_account_id IF NOT EXISTS FOR (d:DeletedAccount) REQUIRE d.id IS UNIQUE",
 )
 
 
@@ -128,14 +129,30 @@ class UserStore:
         self._run("MATCH (:User {id: $uid})-[:HAS_SESSION]->(s:Session) WHERE s.token_hash <> $keep DETACH DELETE s",
                   uid=user_id, keep=keep_token_hash)
 
-    def delete_user(self, user_id: str) -> bool:
-        """Apaga a conta, as sessões, as interações (reações, visualizações, quero jogar) e o histórico de sugestões."""
+    def set_email(self, *, user_id: str, email: str) -> None:
+        try:
+            self._run("MATCH (u:User {id: $uid}) SET u.email = $email", uid=user_id, email=email)
+        except ConstraintError as exc:
+            raise EmailTaken(email) from exc
+
+    def list_sessions(self, user_id: str, now: int) -> list[dict]:
+        """Só as datas: o código da sessão não sai do banco."""
+        return self._run("MATCH (:User {id: $uid})-[:HAS_SESSION]->(s:Session) WHERE s.expires_at > $now"
+                         " RETURN s.created_at AS createdAt, s.expires_at AS expiresAt ORDER BY s.created_at", uid=user_id, now=now)
+
+    def delete_user(self, user_id: str, now: int) -> bool:
+        """Apaga a conta, as sessões, as interações (reações, visualizações, quero jogar) e o histórico de sugestões.
+
+        Fica só um :DeletedAccount com o código aleatório da conta e a data, sem nome nem e-mail: é o que impede
+        scripts/backup_accounts.py de trazer a conta de volta ao restaurar um backup antigo.
+        """
         rows = self._run(
             "MATCH (u:User {id: $uid}) OPTIONAL MATCH (u)-[:HAS_SESSION]->(s:Session)"
             " WITH u, collect(s) AS sessions FOREACH (s IN sessions | DETACH DELETE s)"
             " WITH u OPTIONAL MATCH (u)-[:SUGGESTED]->(r:SuggestionRun)"
             " WITH u, collect(r) AS runs FOREACH (r IN runs | DETACH DELETE r)"
-            " DETACH DELETE u RETURN count(*) AS removed", uid=user_id)
+            " WITH u, u.id AS id DETACH DELETE u MERGE (d:DeletedAccount {id: id}) SET d.deleted_at = $now"
+            " RETURN count(*) AS removed", uid=user_id, now=now)
         return bool(rows and rows[0]["removed"])
 
     def update_profile(self, *, user_id: str, changes: dict, now: int) -> dict | None:
