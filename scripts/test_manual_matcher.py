@@ -169,7 +169,7 @@ class ManualMatcherTests(unittest.TestCase):
         self.assertIsNone(result["required_score"])
 
     def test_or_better_does_not_become_an_empty_or_unknown_model(self):
-        for suffix in (" or better", " ou superior", " (ou superior)"):
+        for suffix in (" or better", " ou superior", " (ou superior)", " ou melhor", " ou equivalente", " ou posterior"):
             self.assertEqual(self.alternatives("GPU A" + suffix)["required_score"], 500)
         result = self.alternatives("GPU A or better, or GPU fictícia 3GB or better")
         self.assertEqual(len(result["alternatives"]), 2)

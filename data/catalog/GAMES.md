@@ -130,6 +130,15 @@ Entraram 130 jogos para reforçar corridas (5 para 16), MMO (5 para 15), casual 
 
 O limite de jogos do projeto é 250 (`scripts/game_catalog.py` e `backend/app/services/game_graph.py`); uma nova ampliação precisa aumentar os dois.
 
+## Textos em português do Brasil (16/12/2026)
+
+As coletas passaram de `l=portuguese`, que na Steam é o português de Portugal, para `l=brazilian` (`GAME_LANGUAGE` em `scripts/fetch_steam.py`). Os 250 jogos foram coletados de novo no mesmo dia. Coletas no idioma antigo são recusadas.
+
+- **Textos:** 204 resumos mudaram. Os que estavam em inglês caíram de 99 para 31, que são os jogos sem resumo em português na loja.
+- **Gêneros:** "Corridas" virou "Corrida", "Desporto" virou "Esportes" e "Multijogador Massivo Online (MMO)" virou "Multijogador Massivo". Nenhum jogo mudou de gênero além do nome. `seed_catalog.py` converte os nomes nos perfis e históricos salvos e apaga gêneros sem jogo; o site converte o perfil do visitante.
+- **Requisitos:** as notas comparáveis são as mesmas nos 250 jogos, em todos os sistemas e níveis. Para isso, a leitura passou a entender "ou melhor", "ou equivalente" e "ou posterior", e a curadoria e os apelidos ganharam o texto brasileiro como variação do texto já revisado.
+- **Lost Ark:** a página brasileira traz requisitos antigos (GTX 460 no mínimo). A comparação segue a versão atual, em inglês (GTX 1050 Ti ou RX 560), e a ficha explica isso. O texto exibido é o da loja brasileira.
+
 ## Contrato do grafo
 
 ```cypher

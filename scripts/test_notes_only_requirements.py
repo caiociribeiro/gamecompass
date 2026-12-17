@@ -59,7 +59,7 @@ class NotesOnlyTests(unittest.TestCase):
         save_snapshot(self.folder, raw, {'appid': '999001', 'title': 'Fixture de observações',
             'source_url': 'https://store.steampowered.com/api/appdetails?appids=999001',
             'response_sha256': hashlib.sha256(raw).hexdigest(), 'collected_at': '2026-10-31T12:00:00Z',
-            'country': 'br', 'language': 'portuguese'})
+            'country': 'br', 'language': 'brazilian'})
         return build_catalog(self.root / 'raw', selection, ROOT / 'data/catalog/hardware_manual_v1.csv',
                              ROOT / 'data/catalog/hardware_aliases.json')
 

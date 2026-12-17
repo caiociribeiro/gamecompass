@@ -8158,5 +8158,40 @@
     "component_type": "GPU",
     "alias": "NVIDIA GeForce GTX 760 (DirectX 11 graphic card required)",
     "canonical_name": "NVIDIA GeForce GTX 760 2GB"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core 2 Quad CPU Q6600 @ 2.40 GHz (4 CPUs)",
+    "canonical_name": "Intel Core 2 Quad Q6600"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD Phenom 9850 Quad-Core (4 CPUs) @ 2.5 GHz",
+    "canonical_name": "AMD Phenom X4 9850"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core i5 3470 @ 3.2 GHZ (4 CPUs)",
+    "canonical_name": "Intel Core i5-3470"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "AMD X8 FX-8350 @ 4 GHZ (8 CPUs)",
+    "canonical_name": "AMD FX-8350"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Processador com 4 threads físicas — Intel® Core™ i5 750",
+    "canonical_name": "Intel Core i5-750"
+  },
+  {
+    "component_type": "CPU",
+    "alias": "Intel Core™i5-11600k",
+    "canonical_name": "Intel Core i5-11600K"
+  },
+  {
+    "component_type": "GPU",
+    "alias": "Placa de Vídeo Intel Graphics 4400",
+    "canonical_name": "Intel HD Graphics 4400"
   }
 ]

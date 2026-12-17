@@ -12,6 +12,9 @@ from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+# Idioma das coletas do catálogo. Na Steam, "portuguese" é o português de Portugal.
+GAME_LANGUAGE = "brazilian"
+
 
 def fetch_app(appid: str, *, language: str = "english") -> tuple[bytes, dict]:
     """Valida a resposta, mantendo seus bytes originais para auditoria."""
@@ -20,7 +23,7 @@ def fetch_app(appid: str, *, language: str = "english") -> tuple[bytes, dict]:
             "appid deve ser um inteiro positivo, sem zeros iniciais."
         )
 
-    if language not in ("english", "portuguese"):
+    if language not in ("english", GAME_LANGUAGE):
         raise ValueError("Idioma inválido para a coleta.")
     url = "https://store.steampowered.com/api/appdetails?" + urlencode({
         "appids": appid,

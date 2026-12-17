@@ -58,6 +58,14 @@ test("quem volta sem sessão retoma o perfil de visitante; dado estranho no nave
   assert.equal(m.probe.session.user.password, undefined)
 })
 
+test("perfil de visitante com os nomes antigos dos gêneros é convertido, sem repetir", async (t) => {
+  const { m } = await boot(t, (path) => {
+    if (path === "/api/auth/me") return noSession()
+    throw new Error("Requisição inesperada: " + path)
+  }, { genres: ["RPG", "Corridas", "Desporto", "Corrida", "Multijogador Massivo Online (MMO)"], themes: [], anchorIds: [], hardware: null })
+  assert.deepEqual(m.probe.session.user.genres, ["RPG", "Corrida", "Esportes", "Multijogador Massivo"])
+})
+
 test("sessão válida no servidor vale mais que o perfil de visitante guardado", async (t) => {
   const { m } = await boot(t, (path) => {
     if (path === "/api/auth/me") return Response.json(account("a"))

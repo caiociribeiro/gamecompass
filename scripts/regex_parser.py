@@ -106,7 +106,7 @@ def legacy_inline_fields(text: str) -> dict[str, str]:
         raise ValueError("Forneça mínimos e recomendados separadamente.")
     if not entries:
         return {}
-    parts = [part.strip() for part in entries[0][1].split(",")]
+    parts = [part.strip() for part in re.split(r",(?![^()]*\))", entries[0][1])]
     if not re.match(r"(?:processador|processor)\b", parts[0], re.I):
         return {}
     fields = {"CPU": parts[0]}
@@ -114,7 +114,7 @@ def legacy_inline_fields(text: str) -> dict[str, str]:
         kind = None
         if re.fullmatch(r"[0-9]+(?:[.,][0-9]+)?\s*(?:MB|GB)\s+(?:(?:de|of)\s+)?RAM", part, re.I):
             kind = "RAM"
-        elif re.match(r"(?:placa\s+gr[aá]fica|graphics\s+card|video\s+card)\b", part, re.I):
+        elif re.match(r"(?:placa\s+(?:gr[aá]fica|de\s+v[ií]deo)|graphics\s+card|video\s+card)\b", part, re.I):
             kind = "GPU"
         elif re.match(r"Windows[®™]?\s", part, re.I):
             kind = "OS"

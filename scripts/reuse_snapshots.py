@@ -8,6 +8,7 @@ import shutil
 import tempfile
 
 from extract_steam_requirements import extract_snapshot
+from fetch_steam import GAME_LANGUAGE
 from game_catalog import read_selection, sha256
 from process_requirements import write_json_atomic
 
@@ -17,8 +18,8 @@ def validate_snapshot(folder: Path, appid: str) -> None:
     metadata = json.loads((folder / "metadata.json").read_bytes())
     if extracted["id"] != appid:
         raise ValueError("Snapshot reutilizado com identificação divergente.")
-    if metadata.get("country") != "br" or metadata.get("language") != "portuguese":
-        raise ValueError("Os snapshots reutilizados devem ter região BR e idioma português.")
+    if metadata.get("country") != "br" or metadata.get("language") != GAME_LANGUAGE:
+        raise ValueError("Os snapshots reutilizados devem ter região BR e idioma português do Brasil.")
 
 
 def reuse_snapshots(source: Path, destination: Path, selection_path: Path) -> int:

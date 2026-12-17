@@ -27,7 +27,7 @@ test("o ajuste das reações (rules_v2) vem primeiro, com o sinal", () => {
   const up = explanationChips({ preferredGenres: ["RPG"], anchorMatches: anchors, reasons: [],
     learning: { base: 73, shift: 9, facets: ["Terror"] } })
   assert.deepEqual(up, ["↑ Suas reações: +9", "Gênero: RPG", "Parecido com Elden Ring"])
-  const down = explanationChips({ reasons: [], learning: { base: 37, shift: -15, facets: ["Corridas"] } })
+  const down = explanationChips({ reasons: [], learning: { base: 37, shift: -15, facets: ["Corrida"] } })
   assert.deepEqual(down, ["↓ Suas reações: −15"])
   assert.deepEqual(explanationChips({ reasons: [], learning: { base: 50, shift: 0, facets: [] } }), [])
 })

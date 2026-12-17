@@ -337,7 +337,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNone(data["platforms"]["Linux"]["minimum"])
         self.assertEqual(len(data["source"]["response_sha256"]), 64)
         self.assertEqual(len(data["hardware_source"]["hardware_sha256"]), 64)
-        self.assertEqual(self.calls[0].url.params["l"], "portuguese")
+        self.assertEqual(self.calls[0].url.params["l"], "brazilian")
 
     def test_steam_returns_portuguese_os_and_fractional_ram(self):
         data = fixture_data()
@@ -673,7 +673,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_steam_price_and_development_labels_are_not_genres_outside_the_catalog_either(self):
         data = fixture_data("10")
-        data["genres"] = [{"description": "RPG"}, {"description": "Grátis para Jogar"}, {"description": "Early Access"}]
+        data["genres"] = [{"description": "RPG"}, {"description": "Gratuitos para Jogar"}, {"description": "Early Access"}]
         game = normalize_game(Snapshot(data, {"source_url": "https://example.org/fixture"}), None)
         self.assertEqual(game["genres"], ["RPG"])
         self.assertEqual(game["genre_source"]["steam"], ["RPG"])

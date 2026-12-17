@@ -8,6 +8,8 @@ processados a partir das coletas da Steam). As coletas brutas não são necessá
 2. Senão, carrega o hardware e os jogos com os carregadores de sempre (MERGE, idempotente).
 3. Em seguida, remove jogos que saíram da seleção, exceto os que têm interação de alguma conta.
 
+4. Por fim, converte os gêneros que mudaram de nome nos perfis e históricos salvos, e apaga gêneros sem nenhum jogo.
+
 Contas, sessões e interações nunca são apagadas.
 """
 from __future__ import annotations
@@ -29,6 +31,17 @@ from load_hardware import main as load_hardware_main
 CATALOG = ROOT / "data/catalog/hardware_manual_v1.csv"
 GAMES = ROOT / "data/catalog/games_manual_v1.json"
 HASHES = ("catalog_sha256", "aliases_sha256", "selection_sha256", "curation_sha256", "hardware_sha256")
+
+# Até 16/12/2026 os textos vinham da Steam em português de Portugal; agora vêm em português do Brasil.
+# O navegador do visitante faz a mesma conversão em frontend/src/data/preferences.ts.
+GENRE_RENAMES = {"Corridas": "Corrida", "Desporto": "Esportes", "Multijogador Massivo Online (MMO)": "Multijogador Massivo"}
+RENAME_GENRES = """
+MATCH (n) WHERE (n:User OR n:SuggestionRun) AND any(name IN n.genres WHERE $names[name] IS NOT NULL)
+SET n.genres = reduce(kept = [], name IN [g IN n.genres | coalesce($names[g], g)] |
+                      CASE WHEN name IN kept THEN kept ELSE kept + name END)
+RETURN count(n) AS n
+"""
+ORPHAN_GENRES = "MATCH (g:Genre) WHERE NOT (g)--() DELETE g RETURN count(g) AS n"
 
 
 def same_game(stored: str | None, game: dict) -> bool:
@@ -73,6 +86,12 @@ def prune_stale_games(session, ids: list[str]) -> dict:
     return {"removed_stale_games": removed, "kept_stale_games_with_interactions": kept}
 
 
+def convert_old_genres(session) -> dict:
+    """Pode rodar sempre: num banco já convertido, não muda nada."""
+    renamed = session.run(RENAME_GENRES, names=GENRE_RENAMES).single()["n"]
+    return {"renamed_profiles": renamed, "removed_genres": session.run(ORPHAN_GENRES).single()["n"]}
+
+
 def main(argv: list[str] | None = None) -> int:
     try:
         data = json.loads(GAMES.read_text(encoding="utf-8-sig"))
@@ -103,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
             if state["stale_games"]:
                 with driver.session(database=database) as session:
                     report.update(prune_stale_games(session, ids))
+            with driver.session(database=database) as session:
+                report.update(convert_old_genres(session))
         print(json.dumps(report, ensure_ascii=False), flush=True)
         return 0
     except (OSError, ValueError, RuntimeError, DriverError, Neo4jError) as exc:

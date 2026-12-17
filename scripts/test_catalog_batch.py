@@ -50,8 +50,8 @@ class CatalogBatchTests(unittest.TestCase):
             "pc_requirements": {"minimum": self.html}}}}).encode()
         save_snapshot(self.raw_dir / "999001", raw, {"appid": "999001", "title": "Jogo fixture de teste",
             "response_sha256": hashlib.sha256(raw).hexdigest(), "collected_at": "2026-10-31T12:00:00Z",
-            "source_url": "https://store.steampowered.com/api/appdetails?appids=999001&cc=br&l=portuguese",
-            "country": "br", "language": "portuguese"})
+            "source_url": "https://store.steampowered.com/api/appdetails?appids=999001&cc=br&l=brazilian",
+            "country": "br", "language": "brazilian"})
 
     def save_rule(self):
         self.curation.write_text(json.dumps({"schema_version": FORMAT, "rules": [self.rule]}), encoding="utf-8")

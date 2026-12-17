@@ -156,7 +156,7 @@ class CoverageSummaryTests(unittest.TestCase):
             'pc_requirements': {'minimum': html}}}}).encode()
         save_snapshot(self.root / 'raw/999001', raw, {'appid': '999001', 'title': 'Fixture de revisão',
             'source_url': 'https://store.steampowered.com/api/appdetails?appids=999001',
-            'response_sha256': hashlib.sha256(raw).hexdigest(), 'country': 'br', 'language': 'portuguese',
+            'response_sha256': hashlib.sha256(raw).hexdigest(), 'country': 'br', 'language': 'brazilian',
             'collected_at': '2026-10-31T12:00:00Z'})
         return build_catalog(self.root / 'raw', self.selection, ROOT / 'data/catalog/hardware_manual_v1.csv',
                              ROOT / 'data/catalog/hardware_aliases.json')

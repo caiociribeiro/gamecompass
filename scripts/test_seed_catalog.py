@@ -38,7 +38,7 @@ class FakeDatabase:
 
     def __init__(self, games, parts, stale=0, interacted_stale=0):
         self.games, self.parts, self.stale, self.interacted_stale = games, parts, stale, interacted_stale
-        self.queries = []
+        self.queries, self.old_profiles = [], 0
 
     def run(self, query, **params):
         self.queries.append(query)
@@ -48,6 +48,11 @@ class FakeDatabase:
             return FakeResult(self.parts)
         if query == seed_catalog.ORPHAN_STUDIOS:
             return FakeResult([])
+        if query == seed_catalog.RENAME_GENRES:
+            assert params == {"names": seed_catalog.GENRE_RENAMES}
+            return FakeResult([{"n": self.old_profiles}])
+        if query == seed_catalog.ORPHAN_GENRES:
+            return FakeResult([{"n": 0}])
         if "DETACH DELETE" in query:
             removed, self.stale = self.stale - self.interacted_stale, self.interacted_stale
             return FakeResult([{"n": removed}])
@@ -112,7 +117,7 @@ class SeedCatalogTests(unittest.TestCase):
         self.assertEqual(report["action"], "catálogo já estava em dia")
         hardware.assert_not_called()
         games.assert_not_called()
-        self.assertFalse(any("DELETE" in query for query in database.queries))
+        self.assertFalse(any("DETACH DELETE" in query for query in database.queries))
 
     def test_empty_database_receives_hardware_and_games(self):
         code, report, hardware, games = run(FakeDatabase([], []))
@@ -152,6 +157,15 @@ class SeedCatalogTests(unittest.TestCase):
         self.assertEqual((report["removed_stale_games"], report["kept_stale_games_with_interactions"]), (3, 1))
         delete = next(query for query in database.queries if "DETACH DELETE" in query)
         self.assertIn("NOT (g)<-[:INTERACTED]-()", delete)
+
+    def test_profiles_saved_with_old_genre_names_are_converted_even_when_the_catalog_is_up_to_date(self):
+        # Um backup antigo pode ser restaurado num banco que já tem o catálogo atual.
+        database = FakeDatabase(stored(), complete_parts())
+        database.old_profiles = 2
+        self.assertEqual(run(database)[1]["renamed_profiles"], 2)
+        genres = {name for game in DATA["games"] for name in game["genres"]}
+        self.assertLessEqual(set(seed_catalog.GENRE_RENAMES.values()), genres)
+        self.assertFalse(set(seed_catalog.GENRE_RENAMES) & genres)
 
     def test_failed_load_stops_the_api_from_starting(self):
         with patch.dict("os.environ", {"NEO4J_PASSWORD": "teste"}), \
