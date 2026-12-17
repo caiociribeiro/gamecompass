@@ -155,7 +155,7 @@ def split_alternatives(text: str) -> list[str]:
     """Lê listas de modelos, preservando decimais, parênteses e VRAM ambígua."""
     model = r"(?:\d+(?:[.,]\d+)?\s*(?:GB|MB)\s+)?(?:Intel|AMD|NVIDIA|ATI|Qualcomm|GeForce|Radeon|Arc|GTX|GTS|RTX|RX|Core|Ryzen|Athlon|FX|Snapdragon)\b"
     separator = re.compile(
-        rf",\s*(?:(?:or|ou)\s+)?(?={model})|\b(?:ou|or)\b(?!\s+(?:better|greater|higher|newer|similar|superior|equivalent)\b)",
+        rf",\s*(?:(?:or|ou)\s+)?(?={model})|\b(?:ou|or)\b(?!\s+(?:better|greater|higher|newer|similar|superior|equivalente?|melhor|posterior)\b)",
         re.IGNORECASE,
     )
     parts, start, index, depth = [], 0, 0, 0
@@ -179,7 +179,7 @@ def split_alternatives(text: str) -> list[str]:
         index += 1
     parts.append(text[start:])
     parts = [re.sub(
-        r"\s*(?:\(\s*)?\b(?:or|ou|and|e)\s+(?:better|greater|higher|newer|similar|superior|equivalent|up)\s*\)?\s*[,;]?\s*$",
+        r"\s*(?:\(\s*)?\b(?:or|ou|and|e)\s+(?:better|greater|higher|newer|similar|superior|equivalente?|melhor|posterior|up)\s*\)?\s*[,;]?\s*$",
         "", part, flags=re.IGNORECASE,
     ).strip() for part in parts]
 

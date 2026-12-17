@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { currentGenres } from "../data/preferences"
 import { ApiError, apiDelete, apiError, apiGet, apiPatch, apiPost } from "../lib/api"
 import { purgeLegacyStorage } from "../lib/legacyProfile"
 import type { UserProfile } from "../types"
@@ -22,7 +23,7 @@ function readGuest(): UserProfile | null {
     if (!raw) return null
     const saved = JSON.parse(raw) as Partial<UserProfile>
     const list = (value: unknown) => Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []
-    return { ...emptyGuest(), genres: list(saved.genres), themes: list(saved.themes), anchorIds: list(saved.anchorIds),
+    return { ...emptyGuest(), genres: currentGenres(list(saved.genres)), themes: list(saved.themes), anchorIds: list(saved.anchorIds),
       hardware: saved.hardware && typeof saved.hardware === "object" ? saved.hardware : null }
   } catch {
     return null

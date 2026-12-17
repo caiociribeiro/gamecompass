@@ -37,11 +37,11 @@ class GameCatalogTests(unittest.TestCase):
             with self.assertRaises(ValueError): read_selection(self.selection)
 
     def test_price_and_development_labels_from_steam_are_not_genres(self):
-        self.raw_data["genres"] = [{"description": "RPG"}, {"description": "Grátis para Jogar"},
-                                   {"description": "Acesso Antecipado"}, {"description": "Multijogador Massivo Online (MMO)"}]
+        self.raw_data["genres"] = [{"description": "RPG"}, {"description": "Gratuitos para Jogar"},
+                                   {"description": "Acesso Antecipado"}, {"description": "Multijogador Massivo"}]
         self.save()
         game = self.build()["games"][0]
-        self.assertEqual(game["genres"], ["Multijogador Massivo Online (MMO)", "RPG"])
+        self.assertEqual(game["genres"], ["Multijogador Massivo", "RPG"])
         self.assertEqual(game["genre_source"]["steam"], game["genres"])
         tampered = deepcopy(self.build())
         tampered["games"][0]["genres"].append("Grátis para Jogar")
@@ -52,12 +52,12 @@ class GameCatalogTests(unittest.TestCase):
     def test_versioned_catalog_only_has_genres_the_interface_offers(self):
         catalog = json.loads((ROOT / "data/catalog/games_manual_v1.json").read_text(encoding="utf-8-sig"))
         genres = {name for game in catalog["games"] for name in game["genres"]}
-        self.assertFalse(genres & {"Grátis para Jogar", "Acesso Antecipado"})
+        self.assertFalse(genres & {"Gratuitos para Jogar", "Grátis para Jogar", "Acesso Antecipado"})
         interface = ROOT / "frontend/src/data/preferences.ts"
         if not interface.exists():
             self.skipTest("Sem frontend/ aqui (ex.: contêiner com só scripts/ e data/ montados).")
         text = interface.read_text(encoding="utf-8")
-        offered = set(re.findall(r'"([^"]+)"', text.split("export const THEMES")[0]))
+        offered = set(re.findall(r'"([^"]+)"', re.search(r"export const GENRES = \[(.*?)\]", text, re.S)[1]))
         self.assertEqual(genres, offered, "todo gênero do catálogo precisa ser uma opção da Fase 1, e vice-versa")
 
     def test_processed_genres_cannot_disagree_with_their_sources(self):
@@ -91,8 +91,8 @@ class GameCatalogTests(unittest.TestCase):
         raw = json.dumps({"101": {"success": True, "data": data or self.raw_data}}).encode()
         save_snapshot(target, raw, {"appid": "101", "title": (data or self.raw_data)["name"],
             "response_sha256": hashlib.sha256(raw).hexdigest(), "collected_at": "2026-10-30T00:00:00+00:00",
-            "source_url": "https://store.steampowered.com/api/appdetails?appids=101&cc=br&l=portuguese",
-            "country": "br", "language": "portuguese"})
+            "source_url": "https://store.steampowered.com/api/appdetails?appids=101&cc=br&l=brazilian",
+            "country": "br", "language": "brazilian"})
 
     def build(self):
         return build_catalog(self.snapshots, self.selection, self.catalog, self.aliases)

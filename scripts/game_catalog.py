@@ -9,6 +9,7 @@ import re
 from urllib.parse import urlsplit
 
 from extract_steam_requirements import extract_snapshot, is_notes_only_requirement_text
+from fetch_steam import GAME_LANGUAGE
 from hardware_catalog import MANUAL_SCORE_VERSION, ROOT, read_catalog
 from hardware_matcher import normalize_name, read_aliases
 from process_requirements import process_requirements
@@ -22,7 +23,7 @@ PLATFORMS = {"windows": "Windows", "macos": "macOS", "linux": "Linux"}
 EDITORIAL_GENRES = {"Plataforma", "Roguelike", "Tiro", "Puzzle"}
 # Rótulos que a Steam lista como gênero, mas são modelo de preço ou estado de desenvolvimento, não um jeito de jogar.
 # Ficam fora dos gêneros para não pesar na afinidade; o preço tem filtro próprio nas sugestões.
-NOT_GENRES = {"Grátis para Jogar", "Acesso Antecipado", "Free to Play", "Early Access"}
+NOT_GENRES = {"Gratuitos para Jogar", "Grátis para Jogar", "Acesso Antecipado", "Free to Play", "Early Access"}
 
 
 def sha256(path: Path) -> str:
@@ -89,8 +90,8 @@ def build_catalog(snapshot_dir: Path, selection_path: Path, catalog_path: Path, 
         metadata = json.loads((folder / "metadata.json").read_bytes())
         if extracted["id"] != row["id"] or data.get("type") != "game":
             raise ValueError(f"{row['id']}: a coleta não identifica um jogo base.")
-        if metadata.get("country") != "br" or metadata.get("language") != "portuguese":
-            raise ValueError("Use snapshots de jogos coletados em BR/português.")
+        if metadata.get("country") != "br" or metadata.get("language") != GAME_LANGUAGE:
+            raise ValueError("Use snapshots de jogos coletados em BR/português do Brasil.")
         issues = list(extracted["issues"])
         platforms = {}
         for source_name, target_name in PLATFORMS.items():

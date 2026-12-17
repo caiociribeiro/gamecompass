@@ -18,7 +18,7 @@ from extract_steam_requirements import separate_legacy_levels
 
 
 # Os mesmos rótulos que o catálogo tira dos gêneros (scripts/game_catalog.py): preço e estado de desenvolvimento.
-NOT_GENRES = {"Grátis para Jogar", "Acesso Antecipado", "Free to Play", "Early Access"}
+NOT_GENRES = {"Gratuitos para Jogar", "Grátis para Jogar", "Acesso Antecipado", "Free to Play", "Early Access"}
 
 
 class SteamError(Exception):
@@ -79,7 +79,7 @@ class SteamClient:
             raise SteamError("Não foi possível consultar a loja Steam. Tente novamente.") from exc
 
     def _fetch(self, appid: str) -> Snapshot:
-        params = {"appids": appid, "cc": "br", "l": "portuguese"}
+        params = {"appids": appid, "cc": "br", "l": "brazilian"}
         url = "https://store.steampowered.com/api/appdetails?" + urlencode(params)
         payload, source = self._request_json(url)
         entry = payload.get(appid)
@@ -95,7 +95,7 @@ class SteamClient:
 
     def _fetch_search(self, query: str) -> dict:
         url = "https://store.steampowered.com/api/storesearch/?" + urlencode({
-            "term": query, "l": "portuguese", "cc": "br"})
+            "term": query, "l": "brazilian", "cc": "br"})
         payload, source = self._request_json(url)
         rows = payload.get("items")
         if not isinstance(rows, list):
@@ -127,7 +127,7 @@ class SteamClient:
         return cached if cached is not None else self._finish(key, future)
 
     def _fetch_featured(self) -> dict:
-        url = "https://store.steampowered.com/api/featuredcategories/?" + urlencode({"l": "portuguese", "cc": "br"})
+        url = "https://store.steampowered.com/api/featuredcategories/?" + urlencode({"l": "brazilian", "cc": "br"})
         payload, source = self._request_json(url)
         section = payload.get("top_sellers")
         if not isinstance(section, dict) or not isinstance(section.get("items"), list):

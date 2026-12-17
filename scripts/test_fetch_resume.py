@@ -25,8 +25,8 @@ class FetchResumeTests(unittest.TestCase):
             "platforms": {"windows": True, "mac": False, "linux": False}, "pc_requirements": []}}}).encode()
         save_snapshot(self.lot / "101", raw, {"appid": "101", "title": "Jogo fixture",
             "response_sha256": hashlib.sha256(raw).hexdigest(), "collected_at": "2026-10-31T00:00:00Z",
-            "source_url": "https://store.steampowered.com/api/appdetails?appids=101&cc=br&l=portuguese",
-            "country": "br", "language": "portuguese"})
+            "source_url": "https://store.steampowered.com/api/appdetails?appids=101&cc=br&l=brazilian",
+            "country": "br", "language": "brazilian"})
         self.manifest = self.lot / "collection.json"
         self.manifest.write_text(json.dumps({"selection_sha256": self.digest, "status": "ok", "games": 1, "issues": []}), encoding="utf-8")
         self.args = ["--selection", str(self.selection), "--output-dir", str(self.lot), "--resume"]

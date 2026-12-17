@@ -90,7 +90,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/620/",
       "reviewed_at": "2026-10-31T12:27:26.476841+00:00",
-      "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+      "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS.",
+      "query_variants": [
+        "Pentium 4 com 3.0 GHz, Dual Core com 2.0 GHz (ou superior) ou AMD64X2 (ou superior)"
+      ]
     },
     {
       "id": "620",
@@ -105,7 +108,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/620/",
       "reviewed_at": "2026-10-31T12:27:26.477104+00:00",
-      "notes": "A lista publicada identifica X800, GeForce 7600 e HD Graphics 2000; esta referência manual organiza essa lista embutida no texto. Não mede FPS."
+      "notes": "A lista publicada identifica X800, GeForce 7600 e HD Graphics 2000; esta referência manual organiza essa lista embutida no texto. Não mede FPS.",
+      "query_variants": [
+        "A placa de vídeo precisa ter 128 MB ou mais de memória de vídeo e ser compatível com Pixel Shader 2.0b (ATI Radeon X800 ou superior / NVIDIA GeForce 7600 ou superior / Intel HD Graphics 2000 ou superior)"
+      ]
     },
     {
       "id": "105600",
@@ -352,7 +358,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/435150/",
       "reviewed_at": "2026-10-31T12:27:26.482459+00:00",
-      "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+      "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS.",
+      "query_variants": [
+        "Intel Core i5 ou equivalente"
+      ]
     },
     {
       "id": "435150",
@@ -365,7 +374,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/435150/",
       "reviewed_at": "2026-10-31T12:27:26.482749+00:00",
-      "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+      "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS.",
+      "query_variants": [
+        "NVIDIA® GeForce® GTX 550 ou ATI™ Radeon™ HD 6XXX ou superior"
+      ]
     },
     {
       "id": "435150",
@@ -378,7 +390,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/435150/",
       "reviewed_at": "2026-10-31T12:27:26.483019+00:00",
-      "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+      "notes": "Referência aproximada definida pelo GameCompass para TCC1. A descrição não fixa todos os modelos/variantes; os modelos escolhidos tornam a comparação demonstrável, preservando a descrição original. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS.",
+      "query_variants": [
+        "Intel Core i7 ou equivalente"
+      ]
     },
     {
       "id": "892970",
@@ -806,7 +821,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/435150/",
       "reviewed_at": "2026-10-31T12:31:21.762507+00:00",
-      "notes": "Referência revisada do GameCompass para as identidades publicadas. As variantes de memória escolhidas são referências manuais do protótipo quando a fonte omite a configuração; não são uma configuração oficial certificada nem garantia de FPS."
+      "notes": "Referência revisada do GameCompass para as identidades publicadas. As variantes de memória escolhidas são referências manuais do protótipo quando a fonte omite a configuração; não são uma configuração oficial certificada nem garantia de FPS.",
+      "query_variants": [
+        "NVIDIA GeForce GTX 770 ou AMD R9 280"
+      ]
     },
     {
       "id": "400",
@@ -819,7 +837,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/400/",
       "reviewed_at": "2026-10-31T17:00:27.644863+00:00",
-      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente."
+      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente.",
+      "query_variants": [
+        "Processador de 1.7 GHz"
+      ]
     },
     {
       "id": "400",
@@ -832,7 +853,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/400/",
       "reviewed_at": "2026-10-31T17:00:27.644863+00:00",
-      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente."
+      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente.",
+      "query_variants": [
+        "Placa de Vídeo com DirectX® 8.1 (Requer Suporte para SSE)"
+      ]
     },
     {
       "id": "400",
@@ -845,7 +869,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/400/",
       "reviewed_at": "2026-10-31T17:00:27.644863+00:00",
-      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente."
+      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente.",
+      "query_variants": [
+        "Processador Pentium 4 (3.0 GHz, ou melhor)"
+      ]
     },
     {
       "id": "400",
@@ -858,7 +885,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/400/",
       "reviewed_at": "2026-10-31T17:00:27.644863+00:00",
-      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente."
+      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente.",
+      "query_variants": [
+        "Placa de Vídeo com DirectX® 9"
+      ]
     },
     {
       "id": "239430",
@@ -1040,7 +1070,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/288160/",
       "reviewed_at": "2026-10-31T17:00:27.644863+00:00",
-      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente."
+      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente.",
+      "query_variants": [
+        "Processor 2.0 GHz Dual Core"
+      ]
     },
     {
       "id": "288160",
@@ -1053,7 +1086,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/288160/",
       "reviewed_at": "2026-10-31T17:00:27.644863+00:00",
-      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente."
+      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente.",
+      "query_variants": [
+        "Placa de vídeo com 512MB de VRAM"
+      ]
     },
     {
       "id": "425580",
@@ -1222,7 +1258,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/48000/",
       "reviewed_at": "2026-10-31T17:00:27.644863+00:00",
-      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente."
+      "notes": "Referência aproximada do GameCompass para TCC1, limitada a este jogo, nível e texto. Descrição genérica ou lista não totalmente identificada: usa-se um modelo publicado ou um representante de demonstração. Não certifica SKU mínimo, recursos gráficos nem FPS. Ausência de RAM ou de GPU continua pendente.",
+      "query_variants": [
+        "Deve ter sido lançada há 5 anos ou menos. Gráficos integrados e placas de baixo custo podem não funcionar. A placa precisa ter suporte ao Shader Model 3.0."
+      ]
     },
     {
       "id": "304430",
@@ -1862,7 +1901,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/730/",
       "reviewed_at": "2026-11-09T22:00:00+00:00",
-      "notes": "Referência aproximada definida pelo GameCompass para TCC1. O texto exige apenas GPU compatível com DirectX 11 e Shader Model 5.0; a placa DX11 mais fraca do catálogo é a HD 5450. A descrição original é preservada. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+      "notes": "Referência aproximada definida pelo GameCompass para TCC1. O texto exige apenas GPU compatível com DirectX 11 e Shader Model 5.0; a placa DX11 mais fraca do catálogo é a HD 5450. A descrição original é preservada. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS.",
+      "query_variants": [
+        "A placa de vídeo deve ter 1 GB ou mais de memória, e ser compatível com DirectX 11 e Shader Model 5.0"
+      ]
     },
     {
       "id": "570",
@@ -1875,7 +1917,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/570/",
       "reviewed_at": "2026-11-09T22:00:00+00:00",
-      "notes": "Referência aproximada definida pelo GameCompass para TCC1. Dual core a 2,8 GHz, Intel ou AMD: Athlon 64 X2 5600+ (2,8 GHz) como referência. A descrição original é preservada. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+      "notes": "Referência aproximada definida pelo GameCompass para TCC1. Dual core a 2,8 GHz, Intel ou AMD: Athlon 64 X2 5600+ (2,8 GHz) como referência. A descrição original é preservada. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS.",
+      "query_variants": [
+        "Processador com dois núcleos da Intel ou AMD (2,8 GHz)"
+      ]
     },
     {
       "id": "570",
@@ -1901,7 +1946,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/1055540/",
       "reviewed_at": "2026-11-09T22:00:00+00:00",
-      "notes": "Referência aproximada definida pelo GameCompass para TCC1. Dual core a 2 GHz ou melhor: Core 2 Duo E4400 (2,0 GHz), como no precedente do \"2 Ghz\" já curado. A descrição original é preservada. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS."
+      "notes": "Referência aproximada definida pelo GameCompass para TCC1. Dual core a 2 GHz ou melhor: Core 2 Duo E4400 (2,0 GHz), como no precedente do \"2 Ghz\" já curado. A descrição original é preservada. Não é um SKU mínimo certificado pelo desenvolvedor nem garantia de FPS.",
+      "query_variants": [
+        "Processador Intel ou AMD Dual Core com 2 GHz ou melhor"
+      ]
     },
     {
       "id": "1455840",
@@ -3221,7 +3269,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/261550/",
       "reviewed_at": "2026-12-14T15:00:00+00:00",
-      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"AMD Radeon™ RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md."
+      "notes": "Pendência 16, decisão 1: placa citada sem a memória; usamos a versão mais forte do catálogo (\"AMD Radeon™ RX 580\" → AMD Radeon RX 580 8GB). Estimativa; ver REQUIREMENTS_REVIEW_2026_12.md.",
+      "query_variants": [
+        "NVIDIA® GeForce® GTX 1060 3GB/AMD Radeon™ RX 580"
+      ]
     },
     {
       "id": "2694490",
@@ -4110,7 +4161,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/881100/",
       "reviewed_at": "2026-12-16T12:00:00+00:00",
-      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i5 de dois núcleos). Estimativa; ver REVIEW_2026_12_16.md."
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (i5 de dois núcleos). Estimativa; ver REVIEW_2026_12_16.md.",
+      "query_variants": [
+        "CPU de dois núcleos, Intel i5 ou posterior"
+      ]
     },
     {
       "id": "881100",
@@ -4123,7 +4177,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/881100/",
       "reviewed_at": "2026-12-16T12:00:00+00:00",
-      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (OpenGL 3.0 com 512 MB). Estimativa; ver REVIEW_2026_12_16.md."
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (OpenGL 3.0 com 512 MB). Estimativa; ver REVIEW_2026_12_16.md.",
+      "query_variants": [
+        "512 MB de VRAM, compatível com OpenGL 3.0"
+      ]
     },
     {
       "id": "881100",
@@ -4136,7 +4193,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/881100/",
       "reviewed_at": "2026-12-16T12:00:00+00:00",
-      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (OpenGL 3.0 com 1 GB). Estimativa; ver REVIEW_2026_12_16.md."
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (OpenGL 3.0 com 1 GB). Estimativa; ver REVIEW_2026_12_16.md.",
+      "query_variants": [
+        "1024 MB de VRAM, compatível com OpenGL 3.0"
+      ]
     },
     {
       "id": "1147560",
@@ -4759,9 +4819,12 @@
         "Intel Core i3-10100",
         "AMD Ryzen 3 3100"
       ],
-      "source_url": "https://store.steampowered.com/app/1599340/",
-      "reviewed_at": "2026-12-16T12:00:00+00:00",
-      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+      "source_url": "https://store.steampowered.com/app/1599340/?l=english",
+      "reviewed_at": "2026-12-16T23:00:00+00:00",
+      "notes": "A página da Steam em português do Brasil traz requisitos antigos para este jogo. A referência segue a versão atual, publicada em inglês: Intel Core i3-10100 ou AMD Ryzen 3 3100.",
+      "query_variants": [
+        "Intel i3 ou AMD Ryzen 3"
+      ]
     },
     {
       "id": "1599340",
@@ -4773,9 +4836,12 @@
         "NVIDIA GeForce GTX 1050 Ti 4GB",
         "AMD Radeon RX 560 4GB"
       ],
-      "source_url": "https://store.steampowered.com/app/1599340/",
-      "reviewed_at": "2026-12-16T12:00:00+00:00",
-      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX 560\" → AMD Radeon RX 560 4GB). Estimativa; ver REVIEW_2026_12_16.md."
+      "source_url": "https://store.steampowered.com/app/1599340/?l=english",
+      "reviewed_at": "2026-12-16T23:00:00+00:00",
+      "notes": "A página da Steam em português do Brasil traz requisitos antigos para este jogo. A referência segue a versão atual, publicada em inglês: GTX 1050 Ti ou Radeon RX 560.",
+      "query_variants": [
+        "NVIDIA GeForce GTX 460 / AMD HD6850"
+      ]
     },
     {
       "id": "1599340",
@@ -4787,9 +4853,26 @@
         "Intel Core i5-9400",
         "AMD Ryzen 5 2600"
       ],
-      "source_url": "https://store.steampowered.com/app/1599340/",
-      "reviewed_at": "2026-12-16T12:00:00+00:00",
-      "notes": "Catálogo de 250 jogos: leitura do nome publicado (o texto junta os modelos com outras informações). Ver REVIEW_2026_12_16.md."
+      "source_url": "https://store.steampowered.com/app/1599340/?l=english",
+      "reviewed_at": "2026-12-16T23:00:00+00:00",
+      "notes": "A página da Steam em português do Brasil traz requisitos antigos para este jogo. A referência segue a versão atual, publicada em inglês: Intel Core i5-9400 ou AMD Ryzen 5 2600.",
+      "query_variants": [
+        "Intel i5 ou AMD Ryzen 5"
+      ]
+    },
+    {
+      "id": "1599340",
+      "platform": "Windows",
+      "level": "recommended",
+      "component_type": "GPU",
+      "expected_query": "NVIDIA GeForce GTX 1050 / AMD Radeon RX560 2G",
+      "reference_models": [
+        "NVIDIA GeForce GTX 1660 SUPER 6GB",
+        "AMD Radeon RX 6600 8GB"
+      ],
+      "source_url": "https://store.steampowered.com/app/1599340/?l=english",
+      "reviewed_at": "2026-12-16T23:00:00+00:00",
+      "notes": "A página da Steam em português do Brasil traz requisitos antigos para este jogo. A referência segue a versão atual, publicada em inglês: GTX 1660 Super ou Radeon RX 6600."
     },
     {
       "id": "582660",
@@ -4910,7 +4993,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/238960/",
       "reviewed_at": "2026-12-16T12:00:00+00:00",
-      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (mesmo critério de \"2.6 GHz Quad Core\"). Estimativa; ver REVIEW_2026_12_16.md."
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (mesmo critério de \"2.6 GHz Quad Core\"). Estimativa; ver REVIEW_2026_12_16.md.",
+      "query_variants": [
+        "Compatível com x86, quad core, 2.6GHz"
+      ]
     },
     {
       "id": "238960",
@@ -4923,7 +5009,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/238960/",
       "reviewed_at": "2026-12-16T12:00:00+00:00",
-      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (quatro núcleos a 3,2 GHz). Estimativa; ver REVIEW_2026_12_16.md."
+      "notes": "Catálogo de 250 jogos: decisão 4, descrição sem modelo, usamos uma referência do catálogo (quatro núcleos a 3,2 GHz). Estimativa; ver REVIEW_2026_12_16.md.",
+      "query_variants": [
+        "Compatível com x64, quad core, 3.2GHz"
+      ]
     },
     {
       "id": "238960",
@@ -4937,7 +5026,10 @@
       ],
       "source_url": "https://store.steampowered.com/app/238960/",
       "reviewed_at": "2026-12-16T12:00:00+00:00",
-      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX560\" → AMD Radeon RX 560 4GB). Estimativa; ver REVIEW_2026_12_16.md."
+      "notes": "Catálogo de 250 jogos: decisão 1, placa citada sem a memória, usamos a versão mais forte (\"RX560\" → AMD Radeon RX 560 4GB). Estimativa; ver REVIEW_2026_12_16.md.",
+      "query_variants": [
+        "NVIDIA® GeForce® GTX 1050 Ti ou ATI Radeon™ RX560"
+      ]
     },
     {
       "id": "1284210",

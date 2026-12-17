@@ -82,7 +82,7 @@
     },
     "corrida_1": {
       "genres": [
-        "Corridas"
+        "Corrida"
       ],
       "themes": [
         "Competitivo"
@@ -90,8 +90,8 @@
     },
     "corrida_2": {
       "genres": [
-        "Corridas",
-        "Desporto"
+        "Corrida",
+        "Esportes"
       ],
       "themes": [
         "Competitivo"
@@ -99,7 +99,7 @@
     },
     "corrida_3": {
       "genres": [
-        "Corridas"
+        "Corrida"
       ],
       "themes": [
         "Mundo aberto"
@@ -107,7 +107,7 @@
     },
     "corrida_rpg": {
       "genres": [
-        "Corridas",
+        "Corrida",
         "RPG"
       ],
       "themes": [
@@ -320,7 +320,7 @@
           ]
         },
         "reason_mentions": {
-          "corrida_rpg": "Corridas"
+          "corrida_rpg": "Corrida"
         },
         "engine": "rules_v2"
       }

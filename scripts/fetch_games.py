@@ -7,7 +7,7 @@ import re
 import sys
 import time
 
-from fetch_steam import fetch_app, save_snapshot
+from fetch_steam import GAME_LANGUAGE, fetch_app, save_snapshot
 from game_catalog import ROOT, read_selection, sha256
 from process_requirements import write_json_atomic
 
@@ -60,11 +60,11 @@ def main(argv=None):
                 if snapshot["id"] != row["id"]:
                     raise ValueError("Snapshot salvo com identificação divergente.")
                 metadata = json.loads((target / "metadata.json").read_bytes())
-                if metadata.get("country") != "br" or metadata.get("language") != "portuguese":
-                    raise ValueError("O lote existente não foi coletado em BR/português.")
+                if metadata.get("country") != "br" or metadata.get("language") != GAME_LANGUAGE:
+                    raise ValueError("O lote existente não foi coletado em BR/português do Brasil.")
                 continue
             try:
-                raw, metadata = fetch_app(row["id"], language="portuguese")
+                raw, metadata = fetch_app(row["id"], language=GAME_LANGUAGE)
                 save_snapshot(target, raw, metadata)
                 print(json.dumps({"appid": row["id"], "title": metadata["title"], "status": "collected"}, ensure_ascii=False), flush=True)
             except (OSError, ValueError, UnicodeError) as exc:

@@ -15,6 +15,7 @@ from neo4j import GraphDatabase
 from neo4j.exceptions import Neo4jError
 
 from game_catalog import FIELDS, FORMAT, OWNER, hardware_digest
+import seed_catalog
 from load_games import create_constraints, prepare_payload, write_games
 
 
@@ -87,6 +88,20 @@ class GameLoaderIntegrationTests(unittest.TestCase):
 
     def counts(self):
         return self.query("MATCH (g:Game) WHERE g.id IN $ids OPTIONAL MATCH (g)-[r]->() RETURN count(DISTINCT g) AS games, count(r) AS edges", ids=self.ids)[0]
+
+    def test_old_genre_names_in_profiles_and_history_are_converted_without_repeating(self):
+        self.addCleanup(self.query, "MATCH (n) WHERE (n:User OR n:SuggestionRun) AND n.id STARTS WITH $token DETACH DELETE n", token=self.token)
+        self.query("CREATE (:User {id: $token + 'a', email: $token + 'a', genres: ['RPG', 'Corridas', 'Corrida', 'Desporto']}),"
+                   " (:User {id: $token + 'b', email: $token + 'b', genres: ['RPG']}), (:User {id: $token + 'c', email: $token + 'c'}),"
+                   " (:SuggestionRun {id: $token + 'd', genres: ['Multijogador Massivo Online (MMO)']}),"
+                   " (:Genre {name: $name})", token=self.token, name=self.names[4])
+        for _ in range(2):
+            with self.driver.session(database=self.database) as session:
+                seed_catalog.convert_old_genres(session)
+        rows = self.query("MATCH (n) WHERE (n:User OR n:SuggestionRun) AND n.id STARTS WITH $token RETURN n.genres AS genres ORDER BY n.id", token=self.token)
+        self.assertEqual([row["genres"] for row in rows],
+                         [["RPG", "Corrida", "Esportes"], ["RPG"], None, ["Multijogador Massivo"]])
+        self.assertEqual(self.query("MATCH (g:Genre {name: $name}) RETURN g", name=self.names[4]), [], "gênero sem jogo sai do banco")
 
     def test_repeated_load_keeps_node_and_edge_counts(self):
         self.load()

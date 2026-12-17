@@ -37,7 +37,7 @@ class SnapshotReuseTests(unittest.TestCase):
         self.save(self.source, "101")
         (self.source / "collection.json").write_text('{"fixture": true}', encoding="utf-8")
 
-    def save(self, root, appid, *, language="portuguese"):
+    def save(self, root, appid, *, language="brazilian"):
         raw = json.dumps({appid: {"success": True, "data": {"steam_appid": int(appid),
             "name": f"Fixture {appid}", "type": "game", "is_free": True,
             "platforms": {"windows": True, "mac": False, "linux": False}, "genres": [{"description": "Indie"}],
@@ -74,7 +74,7 @@ class SnapshotReuseTests(unittest.TestCase):
         raw, metadata = self.save(self.root / "fixture", "202")
         with patch("fetch_games.fetch_app", return_value=(raw, metadata)) as fetch, patch("fetch_games.time.sleep"):
             self.assertEqual(fetch_main(["--selection", str(self.selection), "--output-dir", str(self.target), "--resume"]), 0)
-        fetch.assert_called_once_with("202", language="portuguese")
+        fetch.assert_called_once_with("202", language="brazilian")
         manifest = json.loads((self.target / "collection.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["status"], "ok")
         self.assertEqual(manifest["reuse_sources"][0]["appids"], ["101"])
@@ -176,6 +176,14 @@ class LegacyAndHardwareTests(unittest.TestCase):
         self.assertEqual(extract_hardware_text(levels["minimum"], "CPU"), "Processador a 1.7 GHz")
         self.assertEqual(extract_hardware_text(levels["recommended"], "GPU"), "placa gráfica DirectX 9")
         self.assertEqual(extract_os_text(clean_html(levels["recommended"])), "Windows 10")
+
+    def test_legacy_line_in_brazilian_portuguese_keeps_the_gpu_and_the_comma_inside_parentheses(self):
+        raw = ("<b>Recomendado:</b> Processador fixture (3.0 GHz, ou melhor), 1 GB de RAM,"
+               " Placa de Vídeo com DirectX® 9, Windows® Vista/XP, Mouse")
+        self.assertEqual(extract_hardware_text(raw, "CPU"), "Processador fixture (3.0 GHz, ou melhor)")
+        self.assertEqual(extract_hardware_text(raw, "GPU"), "Placa de Vídeo com DirectX® 9")
+        self.assertEqual(extract_ram_gb(raw), 1)
+        self.assertEqual(extract_os_text(clean_html(raw)), "Windows® Vista/XP")
 
     def test_two_unsplit_levels_are_not_silently_used_as_minimum(self):
         with self.assertRaises(ValueError):
