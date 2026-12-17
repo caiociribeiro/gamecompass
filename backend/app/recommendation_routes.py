@@ -18,6 +18,8 @@ from .services.reaction_learning import ENGINE_VERSION as LEARNING_ENGINE, MAX_R
 from .services.upgrade_advisor import upgrade_options
 
 router = APIRouter(prefix='/api', tags=['Recomendações'])
+ANCHOR_GONE = 'Um dos seus jogos âncora não está disponível na Steam. Escolha outro jogo nas âncoras.'
+ANCHORS_GONE = 'Seus jogos âncora não estão disponíveis na Steam. Escolha outros jogos nas âncoras.'
 
 
 def calculation_context(request, profile):
@@ -39,10 +41,15 @@ def calculation_context(request, profile):
 def selected_anchors(request, profile, context):
     if not profile.anchorIds:
         return [], []
-    result = game_collection(request, profile.anchorIds, context=context)
+    try:
+        result = game_collection(request, profile.anchorIds, context=context)
+    except HTTPException as exc:
+        if exc.status_code == 404:
+            raise HTTPException(422, ANCHORS_GONE) from exc
+        raise
     actual = {game['id'] for game in result['items']}
     if any(issue.get('status') == 404 for issue in result['issues']):
-        raise HTTPException(422, 'Um dos seus jogos âncora não está disponível na Steam. Escolha outro jogo nas âncoras.')
+        raise HTTPException(422, ANCHOR_GONE)
     if any(identifier not in actual for identifier in profile.anchorIds):
         raise HTTPException(503, 'Não foi possível consultar todos os jogos âncora. Tente novamente.')
     return result['items'], result['issues']

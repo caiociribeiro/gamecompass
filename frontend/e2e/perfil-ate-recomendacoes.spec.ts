@@ -30,7 +30,8 @@ test.afterAll(() => {
 
 test("do cadastro às recomendações, só pelos botões da tela", async ({ page, request }) => {
   const health = await request.get("/api/hardware").catch(() => null)
-  test.skip(!health?.ok(), "Suba a pilha local antes: docker compose up -d neo4j api e npm run dev.")
+  // No CI a pilha é obrigatória: pular deixaria o resultado verde sem ter testado nada.
+  test.skip(!process.env.CI && !health?.ok(), "Suba a pilha local antes: docker compose up -d neo4j api e npm run dev.")
 
   await page.route("**/api/games/anchors", (route) =>
     route.fulfill({

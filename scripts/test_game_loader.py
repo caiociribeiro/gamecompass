@@ -103,6 +103,21 @@ class GameLoaderIntegrationTests(unittest.TestCase):
                          [["RPG", "Corrida", "Esportes"], ["RPG"], None, ["Multijogador Massivo"]])
         self.assertEqual(self.query("MATCH (g:Genre {name: $name}) RETURN g", name=self.names[4]), [], "gênero sem jogo sai do banco")
 
+    def test_only_loose_parts_out_of_the_catalog_are_removed(self):
+        self.load()
+        loose, owned = self.token + "_loose", self.token + "_owned"
+        self.names += [loose, owned]
+        self.addCleanup(self.query, "MATCH (u:User {id: $token}) DETACH DELETE u", token=self.token)
+        self.query("CREATE (:CPU {name: $loose}), (:GPU {name: $loose}), (:GPU {name: $owned}),"
+                   " (:User {id: $token, email: $token, hw_gpu: $owned})", loose=loose, owned=owned, token=self.token)
+        kept = [row["name"] for row in self.query("MATCH (h) WHERE h:CPU OR h:GPU RETURN h.name AS name") if row["name"] not in (loose, owned)]
+        with self.driver.session(database=self.database) as session:
+            self.assertEqual(seed_catalog.remove_stale_parts(session, kept), {"removed_parts": 2})
+            self.assertEqual(seed_catalog.remove_stale_parts(session, kept), {"removed_parts": 0})
+        left = {row["name"] for row in self.query("MATCH (h) WHERE (h:CPU OR h:GPU) AND h.name STARTS WITH $token RETURN h.name AS name", token=self.token)}
+        self.assertIn(owned, left, "peça no perfil de alguém fica")
+        self.assertNotIn(loose, left)
+
     def test_repeated_load_keeps_node_and_edge_counts(self):
         self.load()
         before = self.counts()

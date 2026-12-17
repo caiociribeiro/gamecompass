@@ -60,6 +60,8 @@ def game_collection(request, appids, *, context=_UNSET):
         issues.extend(steam_issues)
         by_id.update({str(snapshot.data["steam_appid"]): normalize_game(snapshot, context) for snapshot in snapshots})
         if not by_id:
+            if steam_issues and all(issue.get("status") == 404 for issue in steam_issues):
+                raise HTTPException(404, "Nenhum dos jogos pedidos está disponível na Steam.")
             raise HTTPException(503, "A Steam não retornou jogos. Tente novamente em alguns instantes.")
         source = "mixed" if stored and snapshots else "neo4j" if stored else "steam"
         return {"items": [by_id[appid] for appid in appids if appid in by_id],

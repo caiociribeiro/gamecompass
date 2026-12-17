@@ -1,7 +1,7 @@
 name: CI
 
 # Roda os testes da API, dos scripts de dados e do frontend em todo pull request
-# e em todo push para o master. Nenhum job usa Steam ou segredos. Os jobs api, scripts
+# e em todo push para o master. Nenhum job consulta a API da Steam nem usa segredos. Os jobs api, scripts
 # e frontend trabalham com fixtures e com os arquivos versionados em data/catalog; o job
 # neo4j sobe um Neo4j vazio e descartável, com uma senha que só existe nele.
 
@@ -173,3 +173,39 @@ jobs:
       - name: Log do site
         if: failure()
         run: docker compose logs frontend
+
+  browser:
+    name: Navegador (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Banco do próprio job, apagado no fim; a senha não protege nada além dele.
+      NEO4J_PASSWORD: ci-somente-para-teste
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Subir o projeto como uma pessoa nova faria
+        # A API só sobe depois que o catálogo entra no banco, e o site só depois da API.
+        run: docker compose up -d --build frontend
+      - name: Instalar o Playwright e o Chromium
+        working-directory: frontend
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Esperar o site responder
+        run: curl -fsS --retry 30 --retry-delay 1 --retry-all-errors -o /dev/null http://127.0.0.1:5173/api/hardware
+      - name: Do cadastro às sugestões, e só com o teclado
+        working-directory: frontend
+        run: npm run e2e
+      - name: Log dos serviços
+        if: failure()
+        run: docker compose logs --tail 200
+      - name: Guardar as telas da falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright
+          path: frontend/test-results
+          retention-days: 7

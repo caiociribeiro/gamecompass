@@ -182,6 +182,18 @@ class RecommendationApiTests(unittest.TestCase):
         self.assertEqual(len(data['pending']), 2)
         self.assertTrue(all(m['meets'] is None for m in data['pending']))
 
+    def test_anchors_gone_from_steam_ask_for_other_games_even_when_all_three_are_gone(self):
+        for anchors in (['101', '102', '999'], ['997', '998', '999']):
+            response = self.client.post('/api/recommendations', json={**self.payload, 'anchorIds': anchors})
+            self.assertEqual(response.status_code, 422, anchors)
+            self.assertRegex(response.json()['detail'], 'Escolha outros? jogos?')
+
+    def test_steam_failure_on_all_anchors_still_asks_to_try_again(self):
+        issues = [{'appid': appid, 'message': 'fixture', 'status': status} for appid, status in (('997', 404), ('998', 404), ('999', 502))]
+        with patch.object(self.steam, 'get_many', return_value=([], issues)):
+            response = self.client.post('/api/recommendations', json={**self.payload, 'anchorIds': ['997', '998', '999']})
+        self.assertEqual(response.status_code, 503)
+
     def test_database_failure_returns_503_and_does_not_use_local_csv_scores(self):
         self.driver.error = ServiceUnavailable('Fixture sem banco')
         response = self.client.post('/api/recommendations', json=self.payload)

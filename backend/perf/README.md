@@ -1,6 +1,6 @@
 # Tempo de resposta e carga da API (RNF10)
 
-Medição de 13/11/2026 da API do GameCompass, servida como no `docker compose` do projeto. Complementa a [medição das telas do frontend](../../frontend/perf/README.md).
+Medições da API do GameCompass, servida como no `docker compose` do projeto. A atual é a de [17/12/2026, com 250 jogos](#catálogo-de-250-jogos-17122026); as seções até lá contam como se chegou aos 4 processos e aos caches, com 120 jogos. Complementa a [medição das telas do frontend](../../frontend/perf/README.md).
 
 ## Método
 
@@ -134,6 +134,33 @@ Medição com `measure_api.py --users 1,10 --seconds 10`, 4 processos, mesma má
 | Memória da API (10 clientes) | 383 MB | 376 MB |
 
 A primeira chamada de cada processo ainda faz todo o trabalho; as seguintes reaproveitam. Os caches não são compartilhados entre os 4 processos.
+
+## Catálogo de 250 jogos (17/12/2026)
+
+Mesmo script e mesma máquina, com 4 processos, 250 jogos e 412 peças (`2026-12-17-api-250-jogos.json`). Nenhuma chamada falhou.
+
+| Endpoint | 1ª (ms) | p50 (ms) | p95 (ms) |
+|---|---|---|---|
+| `GET /api/hardware` | 12,6 | 12,2 | 18,7 |
+| `GET /api/games?appids=` (3 âncoras) | 34,0 | 15,7 | 21,2 |
+| `GET /api/games/{id}` | 13,6 | 14,6 | 22,9 |
+| `POST /api/games/{id}/comparison` | 61,5 | 19,2 | 26,4 |
+| `POST /api/recommendations`, logada | 243,7 | 130,5 | 180,7 |
+| `POST /api/recommendations`, anônima | 120,2 | 122,5 | 149,0 |
+| `GET /api/games/search?q=elden` (Steam) | **1.043,1** | 8,7 | 10,9 |
+
+| Clientes em `POST /api/recommendations` | Vazão (req/s) | p50 (ms) | p95 (ms) | CPU da API | Memória da API |
+|---|---|---|---|---|---|
+| 1 | 7,11 | 131,0 | 180,5 | 102% | 357 MB |
+| 5 | 18,75 | 221,0 | 487,3 | 390% | 389 MB |
+| 10 | 14,29 | 652,1 | 987,1 | 424% | 436 MB |
+| 20 | 12,11 | 1.401,4 | 2.291,9 | 434% | 541 MB |
+
+- **Com mais que o dobro de jogos,** uma sugestão passou de ~90 ms para ~130 ms (a medição anterior, de 09/12, tinha 120 jogos).
+- **Com 20 pessoas ao mesmo tempo,** a espera mediana é de 1,4 s. O limite continua sendo o processador da API.
+- **A resposta** deste perfil tem 268 KB, ou 29 KB comprimida, como o navegador a recebe.
+- **A busca de jogos** ainda espera a Steam na primeira vez de cada termo, mas a tela mostra antes os jogos do catálogo, com `&source=catalog`.
+- **O limite de pedidos por endereço** fica no servidor do site; a medição fala direto com a API e não passa por ele.
 
 ## Como repetir
 

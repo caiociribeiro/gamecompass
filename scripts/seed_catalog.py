@@ -7,8 +7,8 @@ processados a partir das coletas da Steam). As coletas brutas não são necessá
    notas de hardware), não grava nada.
 2. Senão, carrega o hardware e os jogos com os carregadores de sempre (MERGE, idempotente).
 3. Em seguida, remove jogos que saíram da seleção, exceto os que têm interação de alguma conta.
-
-4. Por fim, converte os gêneros que mudaram de nome nos perfis e históricos salvos, e apaga gêneros sem nenhum jogo.
+4. Por fim, converte os gêneros que mudaram de nome nos perfis e históricos salvos, e apaga gêneros sem nenhum
+   jogo e peças fora do catálogo que ninguém usa.
 
 Contas, sessões e interações nunca são apagadas.
 """
@@ -40,6 +40,12 @@ MATCH (n) WHERE (n:User OR n:SuggestionRun) AND any(name IN n.genres WHERE $name
 SET n.genres = reduce(kept = [], name IN [g IN n.genres | coalesce($names[g], g)] |
                       CASE WHEN name IN kept THEN kept ELSE kept + name END)
 RETURN count(n) AS n
+"""
+# Só as soltas: peça exigida por um jogo mantido ou escolhida no computador de alguém fica.
+STALE_PARTS = """
+MATCH (h) WHERE (h:CPU OR h:GPU) AND NOT h.name IN $names AND NOT (h)--()
+  AND NOT EXISTS { MATCH (u:User) WHERE u.hw_cpu = h.name OR u.hw_gpu = h.name }
+DELETE h RETURN count(h) AS n
 """
 ORPHAN_GENRES = "MATCH (g:Genre) WHERE NOT (g)--() DELETE g RETURN count(g) AS n"
 
@@ -92,6 +98,10 @@ def convert_old_genres(session) -> dict:
     return {"renamed_profiles": renamed, "removed_genres": session.run(ORPHAN_GENRES).single()["n"]}
 
 
+def remove_stale_parts(session, names: list[str]) -> dict:
+    return {"removed_parts": session.run(STALE_PARTS, names=names).single()["n"]}
+
+
 def main(argv: list[str] | None = None) -> int:
     try:
         data = json.loads(GAMES.read_text(encoding="utf-8-sig"))
@@ -124,6 +134,7 @@ def main(argv: list[str] | None = None) -> int:
                     report.update(prune_stale_games(session, ids))
             with driver.session(database=database) as session:
                 report.update(convert_old_genres(session))
+                report.update(remove_stale_parts(session, [row["name"] for row in data["hardware"]]))
         print(json.dumps(report, ensure_ascii=False), flush=True)
         return 0
     except (OSError, ValueError, RuntimeError, DriverError, Neo4jError) as exc:

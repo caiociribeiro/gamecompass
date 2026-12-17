@@ -66,7 +66,8 @@ Para **atualizar** o catálogo (trocar jogos, revisar requisitos ou peças), que
 | Alertas de segurança nas dependências | `cd frontend && npm audit --omit=dev` | Em `dependencias.yml`: quando elas mudam e toda segunda |
 | API e carregadores com Neo4j real | `GAMECOMPASS_TEST_NEO4J=1` em `test_users_neo4j.py`; `scripts/test_*_loader.py --integration` | Sim (job `neo4j`) |
 | Ponta a ponta pela API | `GAMECOMPASS_E2E=1 python3 tests/e2e/test_api_flow.py` | Sim (job `neo4j`) |
-| Ponta a ponta no navegador | `cd frontend && npm run e2e` | Não (precisa do catálogo no Neo4j) |
+| Ponta a ponta no navegador | `cd frontend && npm run e2e` | Sim (job `browser`, que sobe o projeto inteiro do zero) |
+| Servidor do site | `GAMECOMPASS_SITE=http://127.0.0.1:5173 python3 tests/e2e/test_site_server.py` | Sim (job `docker`) |
 
 Para rodar os testes da API e dos scripts fora do Docker, crie um ambiente virtual na raiz (Python 3.12, a mesma versão do CI):
 

@@ -173,7 +173,7 @@ def main() -> None:
     parser.add_argument("--users", default="1,5,10,20", help="níveis de clientes simultâneos")
     parser.add_argument("--seconds", type=float, default=15)
     parser.add_argument("--out")
-    parser.add_argument("--label", default="uvicorn, 1 processo (Dockerfile padrão)", help="descrição do servidor medido")
+    parser.add_argument("--label", default="uvicorn, 4 processos (Dockerfile padrão)", help="descrição do servidor medido")
     parser.add_argument("--skip-latency", action="store_true", help="mede só a carga")
     args = parser.parse_args()
 
