@@ -4,7 +4,7 @@ React 19, TypeScript e Vite, com visual em pixel art. As fontes Press Start 2P e
 
 ## Rodar
 
-O serviço `frontend` do `docker compose` serve o build pelo `vite preview` em http://localhost:5173 e repassa `/api` para a API. Depois de mudar o código, refaça a imagem:
+O serviço `frontend` do `docker compose` serve o build pelo nginx em http://localhost:5173 e repassa `/api` para a API. A configuração está em `nginx.conf.template`: cache dos arquivos, cabeçalhos de segurança e limite de pedidos de sugestão. Para o site carregar imagens ou scripts de outro endereço, inclua-o na `Content-Security-Policy` desse arquivo. Depois de mudar o código, refaça a imagem:
 
 ```bash
 docker compose up -d --build frontend

@@ -9,6 +9,7 @@ from neo4j.exceptions import DriverError, Neo4jError
 
 from app.core.config import settings
 from app.auth_routes import router as auth_router
+from app.http_headers import DefaultHeaders
 from app.catalog_routes import router as catalog_router
 from app.interaction_routes import router as interaction_router
 from app.recommendation_routes import router as recommendation_router
@@ -43,6 +44,7 @@ app = FastAPI(
 # As sugestões chegam a uns 480 KB com o catálogo de 250 jogos; comprimidas, ficam perto de 50 KB.
 # Nível 5: quase o mesmo tamanho do 9, com bem menos processador.
 app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
+app.add_middleware(DefaultHeaders)
 
 
 @app.exception_handler(RequestValidationError)

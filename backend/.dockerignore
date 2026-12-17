@@ -1,0 +1,5 @@
+# A imagem leva só o que a API usa; os testes rodam com a pasta backend/ montada (veja o README).
+*
+!requirements.txt
+!app
+**/__pycache__

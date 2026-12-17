@@ -158,3 +158,18 @@ jobs:
         run: docker compose config --quiet
       - name: Construir as imagens da API, da carga do catálogo e do frontend
         run: docker compose build api catalog frontend
+      - name: Conferir que a API e o site não rodam como administrador
+        run: |
+          for service in api frontend; do
+            uid=$(docker compose run --rm --no-deps --entrypoint id "$service" -u)
+            echo "$service: $uid"
+            test "$uid" != "0"
+          done
+      - name: Conferir o servidor do site
+        # Só o site, sem API nem banco: rotas, cache, cabeçalhos e limite de pedidos são do nginx.
+        run: |
+          docker compose up -d --no-deps --wait frontend
+          GAMECOMPASS_SITE=http://127.0.0.1:5173 python3 tests/e2e/test_site_server.py
+      - name: Log do site
+        if: failure()
+        run: docker compose logs frontend

@@ -145,7 +145,7 @@ def load(base: str, cookie: str, users: int, seconds: float) -> dict:
 
 
 def delete_user(email: str) -> None:
-    query = f'MATCH (u:User {{email: "{email}"}}) OPTIONAL MATCH (u)-[:HAS_SESSION]->(s:Session) DETACH DELETE u, s'
+    query = f'MATCH (u:User {{email: "{email}"}}) OPTIONAL MATCH (u)-[:HAS_SESSION|SUGGESTED]->(n) DETACH DELETE u, n'
     command = f'cypher-shell -u "${{NEO4J_AUTH%%/*}}" -p "${{NEO4J_AUTH#*/}}" \'{query}\''
     try:
         subprocess.run(["docker", "exec", "gamecompass-neo4j", "sh", "-c", command], check=True,

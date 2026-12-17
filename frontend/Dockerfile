@@ -1,4 +1,4 @@
-FROM node:24-slim
+FROM node:24-slim AS build
 
 WORKDIR /app
 
@@ -10,10 +10,16 @@ COPY . .
 # O build faz a checagem de tipos e gera a pasta dist.
 RUN npm run build
 
-# O vite preview serve o build e repassa /api para a API, com a mesma regra de proxy do
-# npm run dev (veja vite.config.ts). Dentro do Compose a API responde em api:8000.
-ENV API_PROXY_TARGET=http://api:8000
+# A imagem final leva só o nginx e os arquivos prontos, sem Node nem código-fonte. Roda sem administrador.
+FROM nginxinc/nginx-unprivileged:1.30-alpine
+
+# Ao subir, a própria imagem troca estas duas variáveis no modelo e grava a configuração.
+# O resolvedor é o DNS do Docker: o site acha a API de novo quando o contêiner dela é recriado.
+ENV API_PROXY_TARGET=http://api:8000 \
+    NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1 \
+    NGINX_ENVSUBST_FILTER="^(API_PROXY_TARGET|NGINX_LOCAL_RESOLVERS)$"
+
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 5173
-
-CMD ["npx", "vite", "preview", "--host", "0.0.0.0", "--port", "5173", "--strictPort"]

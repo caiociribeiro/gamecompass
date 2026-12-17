@@ -34,6 +34,20 @@ class UserStoreNeo4jTests(unittest.TestCase):
                         " DETACH DELETE s, u", suffix=f'-{cls.tag}@example.invalid').consume()
         cls.driver.close()
 
+    def test_cleanup_respects_the_window_of_each_limit(self):
+        # O limite de cadastros dura 1 hora; a faxina de um login (5 minutos) não pode zerá-lo antes disso.
+        hour, login = f'teste-hora-{self.tag}', f'teste-login-{self.tag}'
+        now = time.time()
+        try:
+            self.store.add_failure(key=hour, now=now - 1800, since=now - 1800 - 3600)
+            self.store.add_failure(key=login, now=now, since=now - 300)
+            self.assertEqual(self.store.recent_failures(key=hour, since=now - 3600), 1)
+            self.store.add_failure(key=login, now=now + 1801, since=now + 1501)
+            self.assertEqual(self.store.recent_failures(key=hour, since=0), 0, 'depois de 1 hora, a chave sai do banco')
+        finally:
+            self.store.clear_failures(key=hour)
+            self.store.clear_failures(key=login)
+
     def test_login_failures_are_counted_once_for_all_processes(self):
         key = f'teste-limitador-{self.tag}'
         try:

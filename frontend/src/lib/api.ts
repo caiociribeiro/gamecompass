@@ -12,11 +12,12 @@ export class ApiError extends Error {
 
 type Method = "GET" | "POST" | "PATCH" | "PUT" | "DELETE"
 
-async function apiRequest<T>(path: string, signal?: AbortSignal, payload?: unknown, method?: Method, keepalive = false): Promise<T> {
+async function apiRequest<T>(path: string, signal?: AbortSignal, payload?: unknown, method?: Method, keepalive = false, cache?: RequestCache): Promise<T> {
   const response = await fetch(`${BASE}${path}`, {
     signal,
     // keepalive deixa o navegador terminar o envio mesmo depois que a aba fecha.
     ...(keepalive ? { keepalive: true } : {}),
+    ...(cache ? { cache } : {}),
     method: method ?? (payload === undefined ? "GET" : "POST"),
     // A sessão vai no cookie HttpOnly definido pela API; o JavaScript nunca lê o token.
     credentials: "same-origin",
@@ -44,8 +45,9 @@ export function apiError(error: unknown) {
       : "Falha ao consultar os dados."
 }
 
-export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
-  return apiRequest<T>(path, signal)
+/** Com `fresh`, confere com a API mesmo que o navegador tenha uma cópia guardada (ex.: botão de atualizar). */
+export function apiGet<T>(path: string, signal?: AbortSignal, { fresh = false } = {}): Promise<T> {
+  return apiRequest<T>(path, signal, undefined, undefined, false, fresh ? "no-cache" : undefined)
 }
 export function apiPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
   return apiRequest<T>(path, signal, body)
