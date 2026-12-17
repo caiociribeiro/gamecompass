@@ -14,6 +14,8 @@ COOKIE = 'gc_session'
 SAFE_METHODS = {'GET', 'HEAD', 'OPTIONS'}
 UNAVAILABLE = 'Não foi possível acessar as contas no Neo4j. Tente novamente em alguns instantes.'
 limiter = AttemptLimiter()
+# Por endereço. Folgado de propósito: uma turma inteira costuma sair para a internet com o mesmo endereço.
+register_limiter = AttemptLimiter(limit=30, window_seconds=3600)
 
 
 def same_origin(request: Request):
@@ -80,9 +82,15 @@ def client_key(request: Request, scope: str) -> str:
 
 @router.post('/auth/register', status_code=201)
 def register(payload: RegisterInput, request: Request, response: Response):
+    store = store_of(request)
+    key = client_key(request, 'register')
+    if database(lambda: register_limiter.blocked(store, key)):
+        raise HTTPException(429, 'Muitos cadastros a partir desta conexão. Tente de novo em uma hora.')
+    # Conta toda tentativa, inclusive com e-mail repetido: assim também não dá para testar e-mails em massa.
+    database(lambda: register_limiter.fail(store, key))
     password_hash = hash_password(payload.password)
     try:
-        user = database(lambda: store_of(request).create_user(
+        user = database(lambda: store.create_user(
             name=payload.name, email=payload.email, password_hash=password_hash, now=int(time.time())))
     except EmailTaken:
         raise HTTPException(409, 'Já existe uma conta com esse e-mail.')

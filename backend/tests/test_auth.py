@@ -218,8 +218,25 @@ class AuthApiTests(unittest.TestCase):
         right = fresh.post('/api/auth/login', json={**payload, 'password': CREDENTIALS['password']})
         self.assertEqual(right.status_code, 429)
         # A contagem fica no repositório de contas, só com o hash da chave (sem e-mail nem IP).
-        self.assertEqual(len(self.store.failures), 1)
+        self.assertEqual(sorted(len(times) for times in self.store.failures.values()), [1, 5], 'um cadastro e cinco falhas de login')
+        self.assertNotIn('testclient', json.dumps(self.store.failures))
         self.assertNotIn(CREDENTIALS['email'], json.dumps(self.store.failures))
+
+    def test_account_creation_is_limited_by_address_not_by_email(self):
+        def create(client, number):
+            return client.post('/api/auth/register', json={**CREDENTIALS, 'email': f'p{number}@example.invalid'}).status_code
+        with patch.object(auth_routes, 'register_limiter', AttemptLimiter(limit=3, window_seconds=3600)):
+            self.assertEqual([create(self.new_client(), number) for number in range(5)], [201] * 3 + [429] * 2)
+            self.assertEqual(len(self.store.users), 3)
+            other = TestClient(app, client=('203.0.113.9', 5000))
+            self.assertEqual(create(other, 9), 201)
+            # Quem já tem conta continua entrando.
+            login = self.new_client().post('/api/auth/login', json={'email': 'p0@example.invalid', 'password': CREDENTIALS['password']})
+            self.assertEqual(login.status_code, 200)
+
+    def test_account_creation_limit_fits_a_classroom_on_one_connection(self):
+        self.assertGreaterEqual(auth_routes.register_limiter.limit, 30)
+        self.assertEqual(auth_routes.register_limiter.window, 3600)
 
     def test_login_limit_is_shared_by_every_api_process(self):
         # Cada processo da API tem seu próprio AttemptLimiter; todos usam o mesmo repositório.

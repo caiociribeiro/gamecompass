@@ -75,7 +75,7 @@ async function once() {
     result.sugestoes = { ...(await idle()), elementos: await page.evaluate(() => document.querySelectorAll("*").length) }
   } finally {
     await browser.close()
-    const query = `MATCH (u:User {email: "${email}"}) OPTIONAL MATCH (u)-[:HAS_SESSION]->(s:Session) DETACH DELETE u, s`
+    const query = `MATCH (u:User {email: "${email}"}) OPTIONAL MATCH (u)-[:HAS_SESSION|SUGGESTED]->(n) DETACH DELETE u, n`
     try {
       execFileSync("docker", ["exec", "gamecompass-neo4j", "sh", "-c", `cypher-shell -u "\${NEO4J_AUTH%%/*}" -p "\${NEO4J_AUTH#*/}" '${query}'`], { stdio: "ignore", timeout: 60000 })
     } catch {

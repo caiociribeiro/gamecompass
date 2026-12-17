@@ -33,7 +33,7 @@ def token_digest(token: str) -> str:
 
 
 class AttemptLimiter:
-    """Bloqueia uma chave (IP + e-mail, ou IP + conta) depois de `limit` falhas em `window_seconds`.
+    """Bloqueia uma chave (IP, IP + e-mail ou IP + conta) depois de `limit` falhas em `window_seconds`.
 
     As falhas ficam no repositório de contas (o Neo4j, na API real), e não na memória do processo:
     todos os processos da API (API_WORKERS) veem a mesma contagem e o bloqueio vale para todos.

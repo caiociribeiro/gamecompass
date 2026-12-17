@@ -9,6 +9,7 @@ from neo4j.exceptions import DriverError, Neo4jError
 
 from .auth_routes import optional_user, store_of
 from .core.config import settings
+from .http_headers import public_json
 from .services.hardware import ROOT, read_hardware, matching_context
 from .services.steam import SteamError, game_preview, normalize_game, steam_image
 from .services.game_graph import read_graph_games, refresh_requirements, search_graph_titles, similar_games
@@ -21,7 +22,7 @@ _UNSET = object()
 @router.get("/hardware")
 def hardware(request: Request):
     try:
-        return read_hardware(request.app.state.neo4j_driver, settings.neo4j_database)
+        return public_json(request, read_hardware(request.app.state.neo4j_driver, settings.neo4j_database))
     except (DriverError, Neo4jError, OSError, ValueError) as exc:
         raise HTTPException(503, "Não foi possível consultar o catálogo de hardware no Neo4j.") from exc
 
@@ -128,8 +129,10 @@ def anchor_suggestions(request: Request):
     if not by_id:
         raise HTTPException(503, "Não foi possível carregar as sugestões da Steam. Tente novamente.")
     source = "mixed" if stored and snapshots else "neo4j" if stored else "steam"
-    return {"items": [by_id[appid] for appid in appids if appid in by_id],
-            "issues": issues, "source": source, "selection": "editorial"}
+    result = {"items": [by_id[appid] for appid in appids if appid in by_id],
+              "issues": issues, "source": source, "selection": "editorial"}
+    # Lista incompleta não fica guardada: a próxima visita tenta de novo.
+    return result if issues else public_json(request, result)
 
 
 def named_filters(value):
@@ -187,7 +190,7 @@ def prices_from_graph(request, ids=()):
 @router.get("/prices")
 def prices(request: Request):
     """Menor preço atual de cada jogo do catálogo, entre as lojas consultadas. Vazio quando não há consulta recente."""
-    return {"items": best_offers(prices_from_graph(request)), "source": PRICE_SOURCE}
+    return public_json(request, {"items": best_offers(prices_from_graph(request)), "source": PRICE_SOURCE})
 
 
 @router.get("/games/{appid}/prices")

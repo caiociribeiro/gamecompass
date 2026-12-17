@@ -167,7 +167,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     const controller = new AbortController()
     setHardwareLoading(true)
     setHardwareError(null)
-    apiGet<HardwareCatalog>("/hardware", controller.signal)
+    apiGet<HardwareCatalog>("/hardware", controller.signal, { fresh: revision > 0 })
       .then((data) => { if (!controller.signal.aborted) setHardware(data) })
       .catch((error) => {
         if (!controller.signal.aborted) { setHardware(EMPTY); setHardwareError(apiError(error)) }

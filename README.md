@@ -60,7 +60,7 @@ Para **atualizar** o catálogo (trocar jogos, revisar requisitos ou peças), que
 
 | O quê | Comando | No CI |
 |---|---|---|
-| API | `docker compose run --rm --no-deps api python -m unittest discover -s tests -v` | Sim |
+| API | `docker compose run --rm --no-deps -v "$PWD/backend:/app" api python -m unittest discover -s tests -v` | Sim |
 | Scripts de dados | `python -m unittest discover -s scripts -p "test_*.py" -v` | Sim |
 | Frontend (lint, unidade, interface e build) | `cd frontend && npm run lint && npm test && npm run build` | Sim |
 | Alertas de segurança nas dependências | `cd frontend && npm audit --omit=dev` | Em `dependencias.yml`: quando elas mudam e toda segunda |

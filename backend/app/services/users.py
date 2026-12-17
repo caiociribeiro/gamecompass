@@ -151,11 +151,12 @@ class UserStore:
         self.ensure_schema()
         # O primeiro SET trava o nó; só então a lista é lida e regravada, sem perder falhas de outro processo.
         rows = self._run(
-            "MERGE (a:LoginAttempt {key: $key}) SET a.updated_at = $now"
+            "MERGE (a:LoginAttempt {key: $key}) SET a.updated_at = $now, a.expires_at = $expires"
             " WITH a SET a.failures = [t IN coalesce(a.failures, []) WHERE t > $since] + [$now]"
-            " RETURN size(a.failures) AS n", key=key, now=now, since=since)
+            " RETURN size(a.failures) AS n", key=key, now=now, since=since, expires=now + (now - since))
         # Faxina: chaves sem falha recente não servem mais para nada.
-        self._run("MATCH (a:LoginAttempt) WHERE a.updated_at <= $since DELETE a", since=since)
+        # Cada limite tem sua janela (login: 5 minutos; cadastro: 1 hora), por isso o prazo fica no próprio nó.
+        self._run("MATCH (a:LoginAttempt) WHERE coalesce(a.expires_at, a.updated_at) <= $now DELETE a", now=now)
         return rows[0]["n"]
 
     def clear_failures(self, *, key: str) -> None:

@@ -76,6 +76,11 @@ As contas ficam no Neo4j como `(:User)-[:HAS_SESSION]->(:Session)`. O perfil fic
 - **Usuário:** vem sempre da sessão. Campos extras são rejeitados.
 - **Origem:** rotas que alteram dados recusam `Origin` fora de `ALLOWED_ORIGINS`.
 - **Limitador de login:** cinco falhas em cinco minutos bloqueiam aquele IP e e-mail (e a troca de senha, por conta). As falhas ficam no Neo4j, em nós `:LoginAttempt`, com a chave em SHA-256 e sem e-mail nem IP em texto. Todos os processos da API usam a mesma contagem.
+- **Limite de cadastros:** 30 tentativas por hora e por endereço, com a mesma contagem no Neo4j. É folgado porque uma turma inteira costuma ter um endereço só.
+- **Limite de sugestões:** fica no servidor do site (`frontend/nginx.conf.template`): 5 pedidos por segundo por endereço, com folga de 30.
+- **Endereço de quem pede:** o site informa em `X-Forwarded-For`, e a API só aceita a informação vinda da rede do Docker (`FORWARDED_ALLOW_IPS`). Com outro servidor na frente do site (hospedagem, CDN), o nginx precisa saber em quem confiar (`set_real_ip_from`); sem isso, todas as pessoas contariam como um endereço só.
+- **Cabeçalhos (`app/http_headers.py`):** as respostas saem com `Cache-Control: no-store`, menos as listas públicas (`/api/hardware`, `/api/prices` e `/api/games/anchors`), que ficam 5 minutos no navegador e depois são conferidas por `ETag`.
+- **Contêiner:** a API roda sem administrador, e a imagem não leva os testes.
 - **Conta de demonstração (opcional):** defina `DEMO_EMAIL` e `DEMO_PASSWORD` no `.env` e rode `docker compose run --rm --no-deps api python -m app.seed_demo`.
 - **Limitação:** não há recuperação de senha por e-mail nem verificação de e-mail.
 
@@ -135,13 +140,13 @@ O cache da Steam guarda até 128 consultas por seis horas, com no máximo três 
 ## Testes
 
 ```bash
-docker compose run --rm --no-deps api python -m unittest discover -s tests -v
+docker compose run --rm --no-deps -v "$PWD/backend:/app" api python -m unittest discover -s tests -v
 ```
 
 Os testes HTTP usam fixtures e um repositório de contas em memória; não dependem de Neo4j nem da Steam. A persistência real tem um teste próprio, que precisa do banco no ar:
 
 ```bash
-docker compose run --rm -e GAMECOMPASS_TEST_NEO4J=1 api python -m unittest discover -s tests -p "test_users_neo4j.py" -v
+docker compose run --rm -v "$PWD/backend:/app" -e GAMECOMPASS_TEST_NEO4J=1 api python -m unittest discover -s tests -p "test_users_neo4j.py" -v
 ```
 
 O teste de ponta a ponta pela API fica em [`../tests/e2e/test_api_flow.py`](../tests/e2e/test_api_flow.py). Ele só usa a biblioteca padrão e roda contra a pilha no ar, a partir da raiz do repositório:

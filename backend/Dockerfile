@@ -9,7 +9,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
-COPY tests ./tests
+
+# A API só lê arquivos e fala com o banco: não precisa de administrador dentro do contêiner.
+USER nobody
 
 EXPOSE 8000
 

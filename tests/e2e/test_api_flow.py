@@ -71,7 +71,7 @@ class ApiFlowTests(unittest.TestCase):
     def tearDownClass(cls):
         if not cls.email:
             return
-        query = f'MATCH (u:User {{email: "{cls.email}"}}) OPTIONAL MATCH (u)-[:HAS_SESSION]->(s:Session) DETACH DELETE u, s'
+        query = f'MATCH (u:User {{email: "{cls.email}"}}) OPTIONAL MATCH (u)-[:HAS_SESSION|SUGGESTED]->(n) DETACH DELETE u, n'
         script = f'cypher-shell -u "${{NEO4J_AUTH%%/*}}" -p "${{NEO4J_AUTH#*/}}" \'{query}\''
         try:
             subprocess.run(["docker", "exec", CONTAINER, "sh", "-c", script], check=True, capture_output=True, timeout=60)
