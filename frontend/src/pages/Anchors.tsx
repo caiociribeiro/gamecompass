@@ -1,4 +1,5 @@
 import { useEffect, useState, type DragEvent } from "react"
+import { ageText } from "../components/AgeSeal"
 import { Cover } from "../components/GameCard"
 import { CatalogStatus } from "../components/CatalogStatus"
 import { PageHeader } from "../components/PageHeader"
@@ -210,6 +211,7 @@ export function Anchors() {
                 <>
                   <Cover game={game} />
                   <p className="nm">{game.title}</p>
+                  <span className="sr-only">{ageText(game.age_rating)}</span>
                   <button
                     type="button"
                     className="x"
@@ -343,6 +345,7 @@ export function Anchors() {
                   <Cover game={{ ...game, image_url: game.image_url ?? null }} />
                   <div className="anchor-suggestion-body">
                     <h3>{game.title}</h3>
+                    <span className="sr-only">{ageText(game.age_rating)}</span>
                     <button
                       type="button"
                       className="btn small"

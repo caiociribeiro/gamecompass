@@ -14,7 +14,7 @@ from urllib.parse import urlencode, urlsplit
 import httpx
 
 from .hardware import requirements_block, clean_html
-from extract_steam_requirements import separate_legacy_levels
+from extract_steam_requirements import age_rating, separate_legacy_levels
 
 
 # Os mesmos rótulos que o catálogo tira dos gêneros (scripts/game_catalog.py): preço e estado de desenvolvimento.
@@ -206,6 +206,7 @@ def game_preview(snapshot: Snapshot) -> dict:
     data = snapshot.data
     appid = str(data["steam_appid"])
     return {"id": appid, "title": data["name"], "image_url": steam_image(data.get("header_image")),
+            "age_rating": age_rating(data),
             "store_url": f"https://store.steampowered.com/app/{appid}/"}
 
 

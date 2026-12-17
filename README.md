@@ -133,6 +133,16 @@ docker compose run --rm data python scripts/backup_accounts.py restore --input d
 
 Restaurar de novo não duplica nada. Sessões não entram no backup: cada pessoa só precisa entrar de novo. Reações a jogos que saíram do catálogo são contadas como puladas.
 
+### Idade, privacidade e prazos
+
+O GameCompass é só para maiores de 18 anos: o cadastro e o modo visitante pedem uma declaração. A política fica em `/privacidade`. **Antes de publicar, preencha o responsável e o e-mail em `frontend/src/data/contact.ts`.**
+
+O serviço `cleanup` roda uma vez por dia e apaga contas sem login há 24 meses e sessões vencidas. Para só contar o que sairia:
+
+```bash
+docker compose run --rm data python scripts/purge_old_data.py --dry-run
+```
+
 ## Limites do protótipo
 
 - **Afinidade:** os pesos são heurísticos e não representam probabilidade. A avaliação com usuários ainda é necessária.

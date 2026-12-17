@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from extract_steam_requirements import extract_snapshot, is_notes_only_requirement_text
+from extract_steam_requirements import AGE_RATINGS, age_rating, extract_snapshot, is_notes_only_requirement_text
 from fetch_steam import GAME_LANGUAGE
 from hardware_catalog import MANUAL_SCORE_VERSION, ROOT, read_catalog
 from hardware_matcher import normalize_name, read_aliases
@@ -136,7 +136,7 @@ def build_catalog(snapshot_dir: Path, selection_path: Path, catalog_path: Path, 
             "id": row["id"], "title": extracted["title"], "price": amount,
             "price_text": "Gratuito" if data.get("is_free") is True else price.get("final_formatted") if isinstance(price, dict) else None,
             "developer": ", ".join(x for x in developers if isinstance(x, str)) if isinstance(developers, list) else "",
-            "year": int(year[0]) if year else None,
+            "year": int(year[0]) if year else None, "age_rating": age_rating(data),
             "genres": genres, "themes": row["tags"], "themes_status": "classified",
             "genre_source": {"steam": steam_genres, "editorial": editorial_genres,
                 "method": "gamecompass_genres_v1", "notes": row.get("genre_curation_notes", ""),
@@ -199,6 +199,8 @@ def validate_catalog(data: dict) -> None:
         seen.add(game["id"])
         if not isinstance(game.get("title"), str) or not game["title"].strip():
             raise ValueError("Título inválido.")
+        if game.get("age_rating") is not None and game["age_rating"] not in AGE_RATINGS:
+            raise ValueError("Classificação indicativa inválida.")
         if game.get("price") is not None and (type(game["price"]) not in (float, int) or not math.isfinite(game["price"]) or game["price"] < 0):
             raise ValueError("Preço inválido.")
         for field in FIELDS:

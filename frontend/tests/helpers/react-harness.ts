@@ -18,7 +18,7 @@ export const src = (path: string) => JSON.stringify(join(FRONTEND, "src", path))
 
 export type FetchHandler = (path: string, options: any, log: string[], query: URLSearchParams) => Response | Promise<Response>
 
-const GLOBALS = ["window", "document", "navigator", "localStorage", "HTMLElement", "Event", "MouseEvent", "IS_REACT_ACT_ENVIRONMENT"]
+const GLOBALS = ["window", "document", "FormData", "navigator", "localStorage", "HTMLElement", "Event", "MouseEvent", "IS_REACT_ACT_ENVIRONMENT"]
 
 export async function mountReact(t: TestContext, options: {
   /** Código TSX do módulo de teste; precisa exportar React, createRoot e Harness. */

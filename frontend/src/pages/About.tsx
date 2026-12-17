@@ -1,4 +1,5 @@
 import "../styles/public.css"
+import { Link } from "react-router-dom"
 import { PageHeader } from "../components/PageHeader"
 
 export function About() {
@@ -51,6 +52,7 @@ export function About() {
           <p>
           A conta, o perfil e a configuração do computador ficam salvos no servidor e acompanham você em
           qualquer navegador. Esta é uma interface de teste do TCC, sem recuperação de senha por e-mail.
+          Contas sem uso por 24 meses são apagadas. Veja a <Link to="/privacidade">política de privacidade</Link>.
         </p>
         </section>
       </div>

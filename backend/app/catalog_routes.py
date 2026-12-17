@@ -117,6 +117,7 @@ def anchor_suggestions(request: Request):
     except (DriverError, Neo4jError, OSError, ValueError):
         stored = []
     by_id = {game["id"]: {"id": game["id"], "title": game["title"], "image_url": steam_image(game.get("image_url")),
+                          "age_rating": game.get("age_rating"),
                           "store_url": f"https://store.steampowered.com/app/{game['id']}/", "source": game.get("source")}
              for game in stored}
     missing = [appid for appid in appids if appid not in by_id]

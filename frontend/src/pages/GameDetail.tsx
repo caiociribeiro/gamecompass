@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react"
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom"
+import { ageText } from "../components/AgeSeal"
 import { Cover } from "../components/GameCard"
 import { useTitle } from "../components/PageHeader"
 import { ReactionButtons } from "../components/ReactionButtons"
@@ -123,6 +124,7 @@ export function GameDetail() {
           </p>
           <h1>{game.title}</h1>
           <p className="tags genre-tags">{game.genres.map((genre) => <span key={genre}>{genre}</span>)}</p>
+          <p className="hint age-line">{ageText(game.age_rating)}{game.age_rating ? ", segundo a Steam" : " pela Steam"}.</p>
           <p className="lede">{game.summary}</p>
           {Boolean(game.genre_source?.editorial.length) && (
             <p className="hint">Categorias de jogabilidade classificadas pelo GameCompass: {game.genre_source!.editorial.join(", ")}.</p>

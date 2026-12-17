@@ -109,6 +109,20 @@ class GameCatalogTests(unittest.TestCase):
         self.assertIsNone(game["platforms"]["Linux"]["minimum"])
         self.assertFalse(game["platforms"]["Linux"]["native_support"])
 
+    def test_brazilian_age_rating_comes_from_steam_and_is_never_guessed(self):
+        self.assertIsNone(self.build()["games"][0]["age_rating"], "sem classificação na Steam, fica sem")
+        for given, expected in (("l", "L"), ("14", "14"), (" 18 ", "18"), ("7", None), (18, None), (None, None)):
+            self.raw_data["ratings"] = {"dejus": {"rating": given}, "esrb": {"rating": "m"}}
+            self.save()
+            self.assertEqual(self.build()["games"][0]["age_rating"], expected, given)
+        self.raw_data["ratings"] = None
+        self.save()
+        self.assertIsNone(self.build()["games"][0]["age_rating"])
+        tampered = self.build()
+        tampered["games"][0]["age_rating"] = "livre"
+        with self.assertRaisesRegex(ValueError, "Classificação indicativa"):
+            validate_catalog(tampered)
+
     def test_missing_requirements_stay_null(self):
         self.raw_data["pc_requirements"] = {}
         self.save()

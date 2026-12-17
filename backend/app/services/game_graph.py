@@ -125,7 +125,7 @@ def similar_games(driver, database, appid, *, hidden=(), limit=6):
             continue
         result.append((-(jaccard + STUDIO_BONUS * same), game["title"], game["id"], {
             "id": game["id"], "title": game["title"], "image_url": game.get("image_url"),
-            "developer": game.get("developer"), "year": game.get("year"),
+            "developer": game.get("developer"), "year": game.get("year"), "age_rating": game.get("age_rating"),
             "shared_genres": row["shared_genres"], "shared_themes": row["shared_tags"],
             "same_developer": same, "similarity": round(jaccard * 100)}))
     result.sort(key=lambda item: item[:3])

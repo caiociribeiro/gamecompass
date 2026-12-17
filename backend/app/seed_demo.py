@@ -19,7 +19,7 @@ from app.services.users import EmailTaken, UserStore
 
 def seed(store, *, name: str, email: str, password: str) -> str:
     """Retorna 'criada' ou 'atualizada'. Repetir o comando é seguro."""
-    data = RegisterInput(name=name, email=email, password=password)
+    data = RegisterInput(name=name, email=email, password=password, adult=True)
     now = int(time.time())
     password_hash = hash_password(data.password)
     try:

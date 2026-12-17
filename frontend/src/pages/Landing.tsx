@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { Logo } from "../components/Logo"
 import { useTitle } from "../components/PageHeader"
@@ -79,6 +80,7 @@ export function Landing() {
   useTitle("GameCompass")
   const { user, guest, startGuest } = useSession()
   const navigate = useNavigate()
+  const [age, setAge] = useState<"idle" | "asking" | "minor">("idle")
   const tryAsGuest = () => { startGuest(); void navigate("/app") }
 
   return (
@@ -123,14 +125,24 @@ export function Landing() {
             {user ? "Continuar" : "Começar o cadastro"}
           </Link>
           {!user && (
-            <button type="button" className="btn ghost" onClick={tryAsGuest}>
+            <button type="button" className="btn ghost" aria-expanded={age === "asking"} onClick={() => setAge("asking")}>
               Experimentar sem conta
             </button>
           )}
         </div>
+        {!user && age === "asking" && (
+          <div className="age-check" role="group" aria-labelledby="age-title">
+            <p id="age-title">O GameCompass inclui jogos adultos. Qual é a sua idade?</p>
+            <div className="hero-actions">
+              <button type="button" className="btn" onClick={tryAsGuest}>Tenho 18 anos ou mais</button>
+              <button type="button" className="btn ghost" onClick={() => setAge("minor")}>Tenho menos de 18</button>
+            </div>
+          </div>
+        )}
+        {!user && age === "minor" && <p className="banner warn" role="status">O GameCompass é só para maiores de 18 anos.</p>}
         {!user && (
           <p className="hint guest-hint">
-            Sem conta, suas escolhas ficam só neste navegador. Curtir e a lista quero jogar pedem uma conta.
+            Sem conta, suas escolhas ficam guardadas só neste navegador. Curtir e a lista quero jogar pedem uma conta.
           </p>
         )}
       </section>
@@ -164,6 +176,10 @@ export function Landing() {
         </ol>
       </section>
       </main>
+      <footer className="public-footer">
+        <p>Para maiores de 18 anos.</p>
+        <Link to="/privacidade">Política de privacidade</Link>
+      </footer>
     </div>
   )
 }

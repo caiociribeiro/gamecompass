@@ -103,6 +103,10 @@ jobs:
           python -m unittest discover -s tests -p "test_users_neo4j.py" -v
           python -m unittest discover -s tests -p "test_prices.py" -v
           python -m unittest discover -s tests -p "test_graph_query.py" -v
+      - name: Limpeza de contas paradas no Neo4j real
+        env:
+          GAMECOMPASS_TEST_NEO4J: "1"
+        run: python -m unittest discover -s scripts -p "test_purge_old_data.py" -v
       - name: Subir a API
         working-directory: backend
         run: |

@@ -1,7 +1,7 @@
 """Entradas de conta e de perfil. O id do usuário nunca vem do cliente."""
 
 from typing import Annotated, Literal
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import AfterValidator, BaseModel, BeforeValidator, ConfigDict, Field, StringConstraints, field_validator
 
 from .recommendations import HardwareInput, Preference, SteamID, visible_text
 
@@ -14,11 +14,22 @@ NewPassword = Annotated[str, StringConstraints(strict=True, min_length=8, max_le
 AnyPassword = Annotated[str, StringConstraints(strict=True, min_length=1, max_length=128)]
 
 
+def declared_adult(value):
+    if value is not True:
+        raise ValueError('O GameCompass é para maiores de 18 anos. Confirme sua idade para criar a conta.')
+    return value
+
+
+# Só o valor true conta: 1 ou "true" não são uma declaração.
+AdultDeclaration = Annotated[bool, BeforeValidator(declared_adult)]
+
+
 class RegisterInput(BaseModel):
     model_config = ConfigDict(extra='forbid')
     name: DisplayName
     email: Email
     password: NewPassword
+    adult: AdultDeclaration
 
 
 class LoginInput(BaseModel):

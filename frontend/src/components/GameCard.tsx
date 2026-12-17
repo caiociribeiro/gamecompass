@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { formatPrice, type BestOffer } from "../lib/prices"
 import type { Game } from "../types"
+import { AgeSeal, ageText } from "./AgeSeal"
 
 function hue(id: string) {
   let hash = 0
@@ -10,7 +11,7 @@ function hue(id: string) {
 }
 
 export function Cover({ game, className = "", badge }: {
-  game: Pick<Game, "id" | "title" | "image_url">
+  game: Pick<Game, "id" | "title" | "image_url" | "age_rating">
   className?: string
   badge?: { label: string; tone?: "ok" | "min" | "pending" }
 }) {
@@ -35,6 +36,7 @@ export function Cover({ game, className = "", badge }: {
         <span>{game.title.slice(0, 1)}</span>
       )}
       {badge && <span className={`cover-badge ${badge.tone ?? "pending"}`}>{badge.label}</span>}
+      {game.age_rating !== undefined && <AgeSeal rating={game.age_rating} />}
     </div>
   )
 }
@@ -73,6 +75,7 @@ export function GameCard({
           <h3>{game.title}</h3>
           {typeof affinity === "number" && <strong>{affinity}%</strong>}
         </div>
+        <span className="sr-only">{ageText(game.age_rating)}</span>
         {typeof affinity === "number" && (
           <div className="meter" aria-hidden="true">
             <span style={{ width: `${affinity}%` }} />

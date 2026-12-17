@@ -133,6 +133,8 @@ input, select, textarea {
   width: 100%; font: 26px var(--body); padding: 8px 10px; border: 3px solid var(--ink);
   background: var(--field); color: #fff; box-shadow: inset 3px 3px 0 var(--ink); outline: none; border-radius: 0;
 }
+.check { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.check > input[type="checkbox"] { width: 26px; height: 26px; margin: 0; padding: 0; flex: none; box-shadow: none; accent-color: var(--green); }
 input:focus, select:focus, textarea:focus { border-color: var(--yellow); }
 input:disabled, select:disabled { opacity: 0.4; }
 input::placeholder { color: #8f84bd; opacity: 1; }
@@ -257,6 +259,18 @@ details ul { list-style: none; }
 }
 .cover-badge.ok { background: var(--green); }
 .cover-badge.min { background: var(--yellow); }
+/* Classificação indicativa, em cores próximas das oficiais, ajustadas para o contraste do número. */
+.age-seal {
+  position: absolute; right: 6px; bottom: 6px; min-width: 28px; padding: 6px 4px 4px; text-align: center; font: 11px/1.2 var(--px);
+  border: 2px solid var(--ink); background: var(--muted); color: var(--ink);
+}
+.age-seal.age-L { background: #3ddc6f; }
+.age-seal.age-6 { background: #7fd8ff; }
+.age-seal.age-10 { background: #4fb3ff; }
+.age-seal.age-12 { background: #ffd23f; }
+.age-seal.age-14 { background: #ff9a3d; }
+.age-seal.age-16 { background: #ff6b6b; }
+.age-seal.age-18 { background: #000; color: #fff; border-color: #fff; }
 .game-card-body { padding: 8px; }
 .game-card-top { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
 .game-card-top h3 { font-size: 13px; color: #fff; line-height: 1.7; min-height: 28px; }

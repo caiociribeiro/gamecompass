@@ -697,6 +697,20 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(game["genres"], ["RPG"])
         self.assertEqual(game["genre_source"]["steam"], ["RPG"])
 
+    def test_age_rating_goes_with_every_game_shown_in_lists_and_in_the_detail(self):
+        data = fixture_data("10")
+        data["ratings"] = {"dejus": {"rating": "16"}}
+        game = normalize_game(Snapshot(data, {"source_url": "https://example.org/fixture"}), None)
+        self.assertEqual(game["age_rating"], "16")
+        self.assertIsNone(normalize_game(Snapshot(fixture_data("11"), {"source_url": "https://example.org/fixture"}), None)["age_rating"])
+        self.similar_fixture()
+        for item in self.client.get("/api/games/10/similar").json()["items"]:
+            self.assertIn("age_rating", item)
+        appids = self.editorial_selection()
+        self.driver.graph_rows = self.catalog_anchor_rows(appids[1:])
+        for item in self.client.get("/api/games/anchors").json()["items"]:
+            self.assertIn("age_rating", item, "do catálogo e da Steam")
+
     def test_graph_refresh_reapplies_curation_from_original_text_with_current_scores(self):
         data = self.manual_reference_fixture()
         game = normalize_game(Snapshot(data, {"source_url": "https://example.org/fixture"}),

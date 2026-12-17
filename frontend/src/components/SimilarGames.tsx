@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { apiError, apiGet } from "../lib/api"
 import type { Reaction, SimilarGame } from "../types"
+import { ageText } from "./AgeSeal"
 import { Cover } from "./GameCard"
 
 /** Lista de navegação: jogos do catálogo com gêneros, temáticas ou estúdio em comum. Não mexe na afinidade. */
@@ -37,6 +38,7 @@ export function SimilarGames({ appid, returnTo, reactions }: {
                 <Cover game={item} />
                 <span className="similar-body">
                   <strong>{item.title}</strong>
+                  <span className="sr-only">{ageText(item.age_rating)}</span>
                   <small>
                     Em comum: {shared.join(", ")}
                     {item.same_developer && <> · mesmo estúdio</>}
