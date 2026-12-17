@@ -95,7 +95,8 @@ export function Privacy() {
             <li><b>Contagem de tentativas de entrada e cadastro:</b> até 1 hora de validade, sem o e-mail nem o IP em texto.</li>
             <li><b>Registros do servidor:</b> os mais antigos são apagados quando atingem o limite de tamanho.</li>
             <li>
-              <b>Cópias de segurança:</b> uma conta excluída pode continuar numa cópia antiga até essa cópia ser apagada.
+              <b>Cópias de segurança:</b> feitas uma vez por dia e apagadas depois de 30 dias. Uma conta excluída ainda fica nas cópias antigas até lá. Para ela
+              não voltar ao site se a cópia for usada, guardamos por 24 meses só um código aleatório e a data da exclusão.
             </li>
           </ul>
         </section>
@@ -103,11 +104,12 @@ export function Privacy() {
         <section className="panel">
           <h2>Seus direitos</h2>
           <ul>
-            <li><b>Corrigir:</b> nome e perfil mudam na página Conta e nas fases.</li>
+            <li><b>Corrigir:</b> nome, e-mail e senha mudam na página Conta; o perfil de jogo, nas fases.</li>
+            <li><b>Receber uma cópia:</b> a página Conta tem “Baixar meus dados”, com tudo o que guardamos sobre a sua conta.</li>
             <li><b>Apagar:</b> a página Conta tem “Limpar histórico de jogos” e “Excluir minha conta”. A exclusão vale na hora.</li>
             <li><b>Entender as sugestões:</b> a ficha de cada jogo explica por que ele combina com você.</li>
             <li>
-              <b>Receber uma cópia, corrigir o e-mail, se opor a um uso ou tirar dúvidas:</b>{" "}
+              <b>Se opor a um uso, tirar dúvidas ou fazer outro pedido:</b>{" "}
               {contact ? <>escreva para {contact}.</> : "o canal será publicado junto com o contato."}
             </li>
           </ul>

@@ -86,6 +86,19 @@ class UserStoreNeo4jTests(unittest.TestCase):
         self.store.create_session(user_id=user['id'], token_hash=f'l1-{self.tag}', now=now + 50, expires_at=now + 100)
         self.assertEqual(self.store.find_by_email(self.email('login'))['last_login_at'], now + 50)
 
+    def test_email_change_respects_other_accounts_and_sessions_are_listed(self):
+        now = int(time.time())
+        one = self.store.create_user(name='Eva', email=self.email('antigo'), password_hash='h', now=now)
+        self.store.create_user(name='Leo', email=self.email('ocupado'), password_hash='h', now=now)
+        with self.assertRaises(EmailTaken):
+            self.store.set_email(user_id=one['id'], email=self.email('ocupado'))
+        self.store.set_email(user_id=one['id'], email=self.email('novo'))
+        self.assertEqual(self.store.find_by_email(self.email('novo'))['id'], one['id'])
+        self.assertIsNone(self.store.find_by_email(self.email('antigo')))
+        self.store.create_session(user_id=one['id'], token_hash=f'e1-{self.tag}', now=now, expires_at=now + 100)
+        self.assertEqual(self.store.list_sessions(one['id'], now), [{'createdAt': now, 'expiresAt': now + 100}])
+        self.assertEqual(self.store.list_sessions(one['id'], now + 100), [])
+
     def test_full_account_lifecycle_on_real_database(self):
         now = int(time.time())
         ana = self.store.create_user(name='Ana', email=self.email('ana'), password_hash='hash-a', now=now)
@@ -187,13 +200,16 @@ class UserStoreNeo4jTests(unittest.TestCase):
             for user in (ana, bia):
                 self.store.set_reaction(user_id=user['id'], game_id=game['id'], reaction='liked', now=now)
             self.store.set_wishlist(user_id=ana['id'], game_id=game['id'], saved=True, now=now)
-        self.assertTrue(self.store.delete_user(ana['id']))
-        self.assertFalse(self.store.delete_user(ana['id']))  # repetir não quebra
+        self.assertTrue(self.store.delete_user(ana['id'], now))
+        self.assertFalse(self.store.delete_user(ana['id'], now))  # repetir não quebra
         self.assertIsNone(self.store.find_by_email(self.email('delete')))
         self.assertIsNone(self.store.user_for_session(f'del-{self.tag}', now))
         with self.driver.session(database=settings.neo4j_database) as session:
             orphans = session.run("MATCH (s:Session {token_hash: $hash}) RETURN count(s) AS n", hash=f'del-{self.tag}').single()['n']
             still = session.run("MATCH (g:Game {id: $gid}) RETURN count(g) AS n", gid=game['id']).single()['n'] if game else 1
+            marks = session.run("MATCH (d:DeletedAccount {id: $id}) RETURN properties(d) AS d", id=ana['id']).data()
+            session.run("MATCH (d:DeletedAccount {id: $id}) DELETE d", id=ana['id']).consume()
+        self.assertEqual([row['d'] for row in marks], [{'id': ana['id'], 'deleted_at': now}], 'só o código e a data ficam')
         self.assertEqual((orphans, still), (0, 1))
         if game is not None:
             self.assertEqual([i['reaction'] for i in self.store.list_interactions(bia['id'])], ['liked'])
@@ -221,8 +237,9 @@ class UserStoreNeo4jTests(unittest.TestCase):
         self.assertEqual(history[0]['items'][0]['title'], rows[3]['title'])
         self.assertEqual([a['title'] for a in history[0]['anchors']], [row['title'] for row in rows[:3]])
         self.assertEqual(history[0]['hardware'], {'cpuId': 'CPU', 'gpuId': 'GPU', 'ramGb': 16, 'os': 'Linux'})
-        self.assertTrue(self.store.delete_user(ana['id']))
+        self.assertTrue(self.store.delete_user(ana['id'], now))
         with self.driver.session(database=settings.neo4j_database) as session:
+            session.run("MATCH (d:DeletedAccount {id: $id}) DELETE d", id=ana['id']).consume()
             left = session.run("MATCH (r:SuggestionRun) WHERE NOT (r)<-[:SUGGESTED]-() RETURN count(r) AS n").single()['n']
         self.assertEqual(left, 0, 'excluir a conta não pode deixar retratos soltos')
 

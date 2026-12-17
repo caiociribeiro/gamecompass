@@ -1,7 +1,7 @@
 """Apaga o que passou do prazo prometido na política de privacidade.
 
 1. Contas sem login há dois anos, com tudo o que é delas (sessões, interações e histórico de sugestões).
-2. Sessões vencidas e contagens de tentativas vencidas.
+2. Sessões, contagens de tentativas e marcas de contas excluídas que já venceram.
 
 Conta sem nenhuma data conhecida nunca é apagada. Os jogos do catálogo não mudam.
 
@@ -29,6 +29,8 @@ IDLE = "MATCH (u:User) WHERE coalesce(u.last_login_at, u.profile_updated_at, u.c
 EXPIRED = {
     "sessions": "MATCH (n:Session) WHERE n.expires_at <= $now",
     "attempts": "MATCH (n:LoginAttempt) WHERE coalesce(n.expires_at, n.updated_at) <= $now",
+    # Marca de conta excluída (ver backup_accounts.py). Num backup mais velho que isto, a conta já volta parada e sai no item 1.
+    "deletion_marks": "MATCH (n:DeletedAccount) WHERE n.deleted_at < $limit",
 }
 OWNED = " OPTIONAL MATCH (u)-[:HAS_SESSION|SUGGESTED]->(owned) WHERE owned:Session OR owned:SuggestionRun DETACH DELETE owned"
 
@@ -41,9 +43,9 @@ def purge(runner, now: int, dry_run: bool = False) -> dict:
         runner.run(IDLE + OWNED, limit=limit).consume()
         runner.run(IDLE + " DETACH DELETE u", limit=limit).consume()
     for name, match in EXPIRED.items():
-        report[name] = runner.run(match + " RETURN count(n) AS n", now=now).single()["n"]
+        report[name] = runner.run(match + " RETURN count(n) AS n", now=now, limit=limit).single()["n"]
         if not dry_run:
-            runner.run(match + " DETACH DELETE n", now=now).consume()
+            runner.run(match + " DETACH DELETE n", now=now, limit=limit).consume()
     return report
 
 

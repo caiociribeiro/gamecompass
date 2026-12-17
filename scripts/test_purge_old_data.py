@@ -75,6 +75,14 @@ class PurgeNeo4jTests(unittest.TestCase):
         self.assertEqual(rest, 0)
         self.assertEqual(self.tx.run("MATCH (g:Game {id: $tag}) RETURN count(g) AS n", tag=self.tag).single()["n"], 1)
 
+    def test_deletion_marks_last_as_long_as_an_idle_account(self):
+        # Depois disso a marca não faz falta: num backup tão antigo, a própria conta já está parada e sai na limpeza.
+        self.tx.run("UNWIND [[-1, 'velha'], [60, 'nova']] AS item CREATE (:DeletedAccount {id: item[1] + $tag, deleted_at: $limit + item[0]})",
+                    tag=self.tag, limit=self.now - ACCOUNT_DAYS * DAY).consume()
+        purge(self.tx, self.now)
+        left = self.tx.run("MATCH (d:DeletedAccount) WHERE d.id ENDS WITH $tag RETURN d.id AS id", tag=self.tag).data()
+        self.assertEqual([row["id"] for row in left], [f"nova{self.tag}"])
+
     def test_expired_sessions_and_attempts_leave_and_valid_ones_stay(self):
         self.user("ativa", created_at=self.now)
         self.tx.run("MATCH (u:User {tag: $tag}) UNWIND [[-1, 'velha'], [60, 'valida']] AS item"

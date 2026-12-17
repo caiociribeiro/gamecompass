@@ -1,12 +1,14 @@
 """Cadastro, sessão e perfil do usuário. Toda rota de perfil usa só a sessão do cookie."""
 
+import json
 import time
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from neo4j.exceptions import DriverError, Neo4jError
 
 from .core.config import settings
-from .schemas.auth import AccountDeleteInput, LoginInput, PasswordChangeInput, ProfilePatch, RegisterInput
+from .schemas.auth import AccountDeleteInput, EmailChangeInput, LoginInput, PasswordChangeInput, ProfilePatch, RegisterInput
 from .services.password_rules import MESSAGE as OBVIOUS_PASSWORD, is_obvious
 from .services.auth import AttemptLimiter, hash_password, new_token, token_digest, verify_password
 from .services.users import EmailTaken, UserStore, account_from
@@ -147,6 +149,58 @@ def account_details(request: Request):
     return {'email': user['email']}
 
 
+def iso(seconds) -> str | None:
+    return datetime.fromtimestamp(seconds, timezone.utc).isoformat() if seconds else None
+
+
+def readable_dates(value):
+    """Troca os campos de data (…At), guardados em segundos, por datas legíveis."""
+    if isinstance(value, dict):
+        return {key: iso(item) if key.endswith('At') else readable_dates(item) for key, item in value.items()}
+    return [readable_dates(item) for item in value] if isinstance(value, list) else value
+
+
+@router.get('/me/export')
+def export_account(request: Request):
+    """Cópia de tudo o que o banco guarda sobre a conta (LGPD, arts. 18 e 19), menos o hash da senha e o das sessões."""
+    user, _ = authenticated(request)
+    store, now = store_of(request), int(time.time())
+    profile = {key: value for key, value in account_from(user).items() if key not in ('id', 'name')}
+    data = {
+        'exportedAt': now,
+        'account': {'id': user['id'], 'name': user['name'], 'email': user['email'], 'createdAt': user.get('created_at'),
+                    'adultDeclaredAt': user.get('adult_declared_at'), 'lastLoginAt': user.get('last_login_at'),
+                    'passwordChangedAt': user.get('password_changed_at'), 'profileUpdatedAt': user.get('profile_updated_at')},
+        'profile': profile,
+        'interactions': database(lambda: store.list_interactions(user['id'])),
+        'suggestions': database(lambda: store.list_suggestions(user['id'])),
+        'sessions': database(lambda: store.list_sessions(user['id'], now)),
+    }
+    return Response(json.dumps(readable_dates(data), ensure_ascii=False, indent=2), media_type='application/json',
+                    headers={'Content-Disposition': 'attachment; filename="gamecompass-meus-dados.json"'})
+
+
+@router.post('/me/email')
+def change_email(payload: EmailChangeInput, request: Request):
+    """Corrige o e-mail de acesso. Sem envio de e-mails, não dá para confirmar que o endereço existe."""
+    user, _ = authenticated(request)
+    store = store_of(request)
+    key = client_key(request, f'email:{user["id"]}')
+    if database(lambda: limiter.take(store, key)) is None:
+        raise HTTPException(429, 'Muitas tentativas. Aguarde alguns minutos.')
+    if not verify_password(user['password_hash'], payload.password):
+        raise HTTPException(400, 'A senha não confere.')
+    database(lambda: limiter.reset(store, key))
+    # Mesma cota do cadastro: a resposta também revela se um e-mail já tem conta.
+    if database(lambda: register_limiter.take(store, client_key(request, 'register'))) is None:
+        raise HTTPException(429, 'Muitas trocas e cadastros a partir desta conexão. Tente de novo em uma hora.')
+    try:
+        database(lambda: store.set_email(user_id=user['id'], email=payload.email))
+    except EmailTaken:
+        raise HTTPException(409, 'Já existe uma conta com esse e-mail.')
+    return {'email': payload.email}
+
+
 @router.post('/auth/password')
 def change_password(payload: PasswordChangeInput, request: Request):
     user, digest = authenticated(request)
@@ -175,7 +229,7 @@ def delete_account(payload: AccountDeleteInput, request: Request, response: Resp
     if not verify_password(user['password_hash'], payload.password):
         raise HTTPException(400, 'A senha não confere.')
     database(lambda: limiter.reset(store, key))
-    database(lambda: store.delete_user(user['id']))
+    database(lambda: store.delete_user(user['id'], int(time.time())))
     response.delete_cookie(COOKIE, path='/', httponly=True, samesite='lax', secure=settings.session_cookie_secure)
     return {'status': 'ok'}
 

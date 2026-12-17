@@ -31,6 +31,8 @@ class FakeGraph:
         self.games = set(games)
         self.users = {}
         self.links = {}  # (user_id, game_id) -> props
+        self.runs = {}  # histórico: (user_id, run_id) -> props
+        self.deleted = {}  # código da conta excluída -> data
         self.queries = []
 
     def run(self, query, **params):
@@ -41,10 +43,24 @@ class FakeGraph:
             rows = []
             for user in sorted(self.users.values(), key=lambda u: (u.get("created_at"), u["id"])):
                 links = [{**props, "game_id": gid} for (uid, gid), props in self.links.items() if uid == user["id"]]
-                rows.append({"user": dict(user), "interactions": links or [None]})
+                rows.append({"user": dict(user), "interactions": links or [None],
+                             "suggestions": [dict(run) for (uid, _), run in self.runs.items() if uid == user["id"]]})
             return FakeResult(rows)
+        if query == backup_accounts.DELETED_QUERY:
+            return FakeResult([{"id": key, "deleted_at": when} for key, when in sorted(self.deleted.items())])
+        if query == backup_accounts.RESTORE_DELETED:
+            for row in params["rows"]:
+                self.deleted.setdefault(row["id"], row["deleted_at"])
+            return FakeResult([])
         if query == backup_accounts.RESTORE_USER:
-            self.users[params["user"]["id"]] = dict(params["user"])
+            user = dict(params["user"])
+            if any(other["email"] == user["email"] and key != user["id"] for key, other in self.users.items()):
+                return FakeResult([])
+            self.users[user["id"]] = user
+            return FakeResult([{"id": user["id"]}])
+        if query == backup_accounts.RESTORE_SUGGESTIONS:
+            for run in params["rows"]:
+                self.runs[(params["uid"], run["id"])] = dict(run)
             return FakeResult([])
         if query == backup_accounts.RESTORE_INTERACTIONS:
             done = 0
@@ -67,6 +83,7 @@ def populated():
     graph.users = {"u1": dict(ANA), "u2": dict(BIA)}
     graph.links = {("u1", "105"): {"views": 2, "reaction": "liked", "reacted_at": 30},
                    ("u1", "106"): {"views": 0, "wishlisted_at": 40}}
+    graph.runs = {("u1", "r1"): {"id": "r1", "created_at": 50, "item_ids": ["105"], "item_affinities": [70]}}
     return graph
 
 
@@ -80,23 +97,60 @@ class BackupAccountsTests(unittest.TestCase):
         self.assertEqual(ana["interactions"], [{"game_id": "105", "views": 2, "reaction": "liked", "reacted_at": 30},
                                                {"game_id": "106", "views": 0, "wishlisted_at": 40}])
         self.assertEqual(bia["interactions"], [])
+        self.assertEqual(([run["id"] for run in ana["suggestions"]], bia["suggestions"]), (["r1"], []))
 
     def test_restore_into_an_empty_database_gives_back_the_same_export(self):
         original = backup_accounts.export_accounts(populated(), now=99)
         empty = FakeGraph({"101", "105", "106"})
         report = backup_accounts.restore_accounts(empty, json.loads(json.dumps(original)))
-        self.assertEqual(report, {"users": 2, "interactions": 2, "skipped_interactions": 0})
+        self.assertEqual(report, {"users": 2, "interactions": 2, "skipped_interactions": 0, "skipped_deleted": 0, "skipped_emails": 0})
         self.assertEqual(backup_accounts.export_accounts(empty, now=99), original)
         # Restaurar de novo não duplica nada.
         backup_accounts.restore_accounts(empty, original)
         self.assertEqual(backup_accounts.export_accounts(empty, now=99), original)
         self.assertTrue(any(query.startswith("CREATE CONSTRAINT user_email") for query in empty.queries))
 
+    def test_deleted_account_does_not_come_back_from_an_old_backup(self):
+        graph = populated()
+        old = backup_accounts.export_accounts(graph, now=99)
+        self.assertEqual(old["deleted"], [])
+        del graph.users["u1"]
+        graph.deleted["u1"] = 100
+        report = backup_accounts.restore_accounts(graph, old)
+        self.assertEqual((report["users"], report["skipped_deleted"], report["interactions"]), (1, 1, 0))
+        self.assertEqual(set(graph.users), {"u2"})
+
+    def test_deletions_noted_in_newer_backups_count_even_in_an_empty_database(self):
+        graph = populated()
+        old = backup_accounts.export_accounts(graph, now=99)
+        del graph.users["u1"]
+        graph.deleted["u1"] = 100
+        new = backup_accounts.export_accounts(graph, now=101)
+        self.assertEqual(new["deleted"], [{"id": "u1", "deleted_at": 100}])
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, content in (("contas-1.json", old), ("contas-2.json", new), ("contas-3.json", {"users": []})):
+                (Path(tmp) / name).write_text(json.dumps(content), encoding="utf-8")
+            (Path(tmp) / "contas-4.json").write_text("{quebrado", encoding="utf-8")
+            (Path(tmp) / "outro.json").write_text("[]", encoding="utf-8")
+            known = backup_accounts.deletions_beside(Path(tmp) / "contas-1.json")
+        self.assertEqual(known, [{"id": "u1", "deleted_at": 100}])
+        empty = FakeGraph({"101", "105", "106"})
+        backup_accounts.restore_accounts(empty, old, known)
+        self.assertEqual((set(empty.users), empty.deleted), ({"u2"}, {"u1": 100}), "a marca volta junto, para a próxima restauração")
+
+    def test_email_now_used_by_another_account_is_skipped_instead_of_stopping_halfway(self):
+        old = backup_accounts.export_accounts(populated(), now=99)
+        graph = FakeGraph({"105", "106"})
+        graph.users = {"u3": {"id": "u3", "email": ANA["email"], "name": "Outra"}}
+        report = backup_accounts.restore_accounts(graph, old)
+        self.assertEqual((report["users"], report["skipped_emails"], report["interactions"]), (1, 1, 0))
+        self.assertEqual((set(graph.users), graph.users["u3"]["name"]), ({"u2", "u3"}, "Outra"))
+
     def test_interaction_with_a_game_outside_the_catalog_is_skipped_and_counted(self):
         original = backup_accounts.export_accounts(populated(), now=99)
         without_106 = FakeGraph({"101", "105"})
         report = backup_accounts.restore_accounts(without_106, original)
-        self.assertEqual(report, {"users": 2, "interactions": 1, "skipped_interactions": 1})
+        self.assertEqual(report, {"users": 2, "interactions": 1, "skipped_interactions": 1, "skipped_deleted": 0, "skipped_emails": 0})
 
     def test_unknown_format_or_account_without_email_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -122,6 +176,53 @@ class BackupAccountsTests(unittest.TestCase):
                 path = backup_accounts.write_backup({"format": backup_accounts.FORMAT, "users": []}, data / "backups" / "c.json")
             owner = data.stat()
             self.assertEqual(calls, [(data / "backups", owner.st_uid, owner.st_gid), (path, owner.st_uid, owner.st_gid)])
+
+    def names(self, folder):
+        return sorted(path.name for path in Path(folder).iterdir())
+
+    def test_daily_backup_waits_a_day_and_removes_copies_older_than_thirty_days(self):
+        now = 1797500000  # 17/12/2026
+        stamp = lambda days: backup_accounts.backup_name(now - int(days * 86400))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "backups"
+            first = backup_accounts.automatic(populated(), folder, now)
+            self.assertEqual((first["action"], first["users"], first["removed"]), ("backup", 2, 0))
+            self.assertEqual(self.names(folder), [stamp(0)])
+            again = backup_accounts.automatic(populated(), folder, now + 3600)
+            self.assertEqual((again["action"], again["next_in"]), ("em dia", 23 * 3600))
+            others = ["neo4j-5.23.0.tar.gz", "contas-antes-da-prova.json", "contas-20200101-000000.json.bak"]
+            for name in (stamp(29.9), stamp(31), stamp(400), *others):
+                (folder / name).write_text("{}", encoding="utf-8")
+            later = backup_accounts.automatic(populated(), folder, now + 86400)
+            self.assertEqual((later["action"], later["removed"]), ("backup", 3))
+            self.assertEqual(self.names(folder), sorted([stamp(0), stamp(-1), *others]), "só apaga o que tem o nome e a data do próprio backup")
+
+    def test_empty_database_never_replaces_or_removes_the_old_copies(self):
+        now = 1797500000
+        with tempfile.TemporaryDirectory() as tmp:
+            old = Path(tmp) / backup_accounts.backup_name(now - 60 * 86400)
+            old.write_text("{}", encoding="utf-8")
+            report = backup_accounts.automatic(FakeGraph(set()), Path(tmp), now)
+            self.assertEqual((report["action"], report["removed"]), ("sem contas", 0))
+            self.assertEqual(self.names(tmp), [old.name])
+
+    def test_half_written_file_left_by_a_crash_is_removed_the_next_day(self):
+        now = 1797500000
+        with tempfile.TemporaryDirectory() as tmp:
+            crashed, writing = (backup_accounts.backup_name(now - age) + ".parcial" for age in (2 * 86400, 60))
+            for name in (crashed, writing):
+                (Path(tmp) / name).write_text("{", encoding="utf-8")
+            backup_accounts.automatic(populated(), Path(tmp), now)
+            self.assertEqual(self.names(tmp), sorted([writing, backup_accounts.backup_name(now)]))
+
+    def test_failed_backup_keeps_the_old_copies(self):
+        now = 1797500000
+        with tempfile.TemporaryDirectory() as tmp, patch.object(backup_accounts, "write_backup", side_effect=OSError("disco cheio")):
+            old = Path(tmp) / backup_accounts.backup_name(now - 60 * 86400)
+            old.write_text("{}", encoding="utf-8")
+            with self.assertRaises(OSError):
+                backup_accounts.automatic(populated(), Path(tmp), now)
+            self.assertTrue(old.exists())
 
     def test_backups_folder_is_ignored_by_git(self):
         gitignore = backup_accounts.ROOT / ".gitignore"

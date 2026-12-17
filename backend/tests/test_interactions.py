@@ -246,7 +246,7 @@ class InteractionApiTests(unittest.TestCase):
         self.client.post('/api/recommendations', json=self.payload)
         user_id = next(iter(self.store.users))
         self.assertEqual(len(self.store.runs[user_id]), 1)
-        self.store.delete_user(user_id)
+        self.store.delete_user(user_id, 0)
         self.assertNotIn(user_id, self.store.runs)
 
     def test_database_failure_is_a_503(self):
