@@ -38,7 +38,7 @@ class FakeDatabase:
 
     def __init__(self, games, parts, stale=0, interacted_stale=0):
         self.games, self.parts, self.stale, self.interacted_stale = games, parts, stale, interacted_stale
-        self.queries, self.old_profiles = [], 0
+        self.queries, self.old_profiles, self.old_parts = [], 0, 0
 
     def run(self, query, **params):
         self.queries.append(query)
@@ -51,6 +51,9 @@ class FakeDatabase:
         if query == seed_catalog.RENAME_GENRES:
             assert params == {"names": seed_catalog.GENRE_RENAMES}
             return FakeResult([{"n": self.old_profiles}])
+        if query == seed_catalog.STALE_PARTS:
+            assert set(params["names"]) == {row["name"] for row in DATA["hardware"]}
+            return FakeResult([{"n": self.old_parts}])
         if query == seed_catalog.ORPHAN_GENRES:
             return FakeResult([{"n": 0}])
         if "DETACH DELETE" in query:
@@ -166,6 +169,11 @@ class SeedCatalogTests(unittest.TestCase):
         genres = {name for game in DATA["games"] for name in game["genres"]}
         self.assertLessEqual(set(seed_catalog.GENRE_RENAMES.values()), genres)
         self.assertFalse(set(seed_catalog.GENRE_RENAMES) & genres)
+
+    def test_parts_out_of_the_catalog_leave_the_database(self):
+        database = FakeDatabase(stored(), complete_parts())
+        database.old_parts = 2
+        self.assertEqual(run(database)[1]["removed_parts"], 2)
 
     def test_failed_load_stops_the_api_from_starting(self):
         with patch.dict("os.environ", {"NEO4J_PASSWORD": "teste"}), \

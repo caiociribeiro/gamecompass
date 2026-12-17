@@ -8,7 +8,9 @@ export default defineConfig({
   timeout: 90_000,
   expect: { timeout: 10_000 },
   workers: 1,
-  retries: 0,
+  // No CI, um test.only esquecido é erro, e uma falha passageira da máquina tem uma segunda chance (aparece como "flaky").
+  forbidOnly: Boolean(process.env.CI),
+  retries: process.env.CI ? 1 : 0,
   reporter: [["list"]],
   outputDir: "./test-results",
   use: {

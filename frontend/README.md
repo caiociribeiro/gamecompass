@@ -70,7 +70,7 @@ npm run build
 
 `npm run lint` roda o ESLint: promessas esquecidas, regras dos hooks e acessibilidade (o `eslint.config.js` explica o que ficou desligado). `npm test` roda os testes de unidade e de interface. Os de interface montam os componentes reais num jsdom, com respostas HTTP fictícias. `npm run build` checa os tipos e gera o build.
 
-O teste de ponta a ponta percorre cadastro, as quatro fases, as reações, a ficha, a conta e a saída, só pelos botões da tela. Ele roda contra a pilha no ar em http://127.0.0.1:5173, cria uma conta descartável e a apaga no fim. Não faz parte do CI, porque precisa do catálogo carregado no Neo4j. Na primeira vez, baixe o Chromium:
+São dois roteiros no navegador: um percorre cadastro, as quatro fases, as reações, a ficha, a conta e a saída, só pelos botões da tela; o outro usa só o teclado, em tela de computador e de celular. Eles rodam contra a pilha no ar em http://127.0.0.1:5173, criam uma conta descartável e a apagam no fim. No CI, o job `browser` sobe o projeto inteiro do zero antes; se falhar, as telas ficam no anexo `playwright` da execução. Na primeira vez, baixe o Chromium:
 
 ```bash
 npx playwright install chromium
