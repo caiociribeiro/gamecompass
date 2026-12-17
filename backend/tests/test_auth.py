@@ -90,14 +90,15 @@ class MemoryStore:
         self._check()
         return len(self.runs.pop(user_id, []))
 
-    def recent_failures(self, *, key, since):
+    def take_attempt(self, *, key, now, since, limit):
         self._check()
-        return len([moment for moment in self.failures.get(key, []) if moment > since])
+        recent = [moment for moment in self.failures.get(key, []) if moment > since]
+        self.failures[key] = recent + [now] if len(recent) < limit else recent
+        return len(recent) < limit
 
-    def add_failure(self, *, key, now, since):
+    def release_attempt(self, *, key, moment):
         self._check()
-        self.failures[key] = [moment for moment in self.failures.get(key, []) if moment > since] + [now]
-        return len(self.failures[key])
+        self.failures[key] = [kept for kept in self.failures.get(key, []) if kept != moment]
 
     def clear_failures(self, *, key):
         self._check()
@@ -218,7 +219,8 @@ class AuthApiTests(unittest.TestCase):
         right = fresh.post('/api/auth/login', json={**payload, 'password': CREDENTIALS['password']})
         self.assertEqual(right.status_code, 429)
         # A contagem fica no repositório de contas, só com o hash da chave (sem e-mail nem IP).
-        self.assertEqual(sorted(len(times) for times in self.store.failures.values()), [1, 5], 'um cadastro e cinco falhas de login')
+        self.assertEqual(sorted(len(times) for times in self.store.failures.values()), [1, 5, 5],
+                         'um cadastro e cinco falhas de login, contadas pela conta e pelo endereço')
         self.assertNotIn('testclient', json.dumps(self.store.failures))
         self.assertNotIn(CREDENTIALS['email'], json.dumps(self.store.failures))
 
@@ -243,21 +245,70 @@ class AuthApiTests(unittest.TestCase):
         processes = [AttemptLimiter(), AttemptLimiter(), AttemptLimiter(), AttemptLimiter()]
         key = 'login:203.0.113.7:ana@example.invalid'
         for attempt in range(5):
-            self.assertFalse(processes[attempt % 4].blocked(self.store, key))
-            processes[attempt % 4].fail(self.store, key)
-        self.assertTrue(all(process.blocked(self.store, key) for process in processes))
+            self.assertTrue(processes[attempt % 4].take(self.store, key))
+        self.assertFalse(any(process.take(self.store, key) for process in processes))
         processes[2].reset(self.store, key)
-        self.assertFalse(any(process.blocked(self.store, key) for process in processes))
+        self.assertTrue(processes[0].take(self.store, key))
 
     def test_login_limit_forgets_failures_outside_the_window(self):
         limiter = AttemptLimiter(limit=2, window_seconds=60)
         key = 'login:203.0.113.8:bia@example.invalid'
         with patch('app.services.auth.time.time', return_value=1_000.0):
-            limiter.fail(self.store, key)
-            limiter.fail(self.store, key)
-            self.assertTrue(limiter.blocked(self.store, key))
+            self.assertTrue(limiter.take(self.store, key))
+            self.assertTrue(limiter.take(self.store, key))
+        with patch('app.services.auth.time.time', return_value=1_059.0):
+            self.assertFalse(limiter.take(self.store, key), 'insistir durante o bloqueio não conta')
         with patch('app.services.auth.time.time', return_value=1_061.0):
-            self.assertFalse(limiter.blocked(self.store, key))
+            self.assertTrue(limiter.take(self.store, key))
+
+    def test_attempt_is_counted_before_the_password_is_checked(self):
+        # Contar só depois deixava dezenas de senhas simultâneas passarem antes da primeira falha ser gravada.
+        self.register()
+        self.store.failures.clear()
+        seen = []
+        def check(_hash, _password):
+            seen.append(sorted(len(times) for times in self.store.failures.values()))
+            return False
+        with patch.object(auth_routes, 'verify_password', side_effect=check):
+            self.client.post('/api/auth/login', json={'email': CREDENTIALS['email'], 'password': 'errada-errada'})
+            self.client.post('/api/auth/password', json={'current': 'errada-errada', 'next': 'nova-senha-123'})
+            self.client.request('DELETE', '/api/me/account', json={'password': 'errada-errada'})
+        self.assertEqual(seen, [[1, 1], [1, 1, 1], [1, 1, 1, 1]])
+
+    def test_one_password_against_many_accounts_is_limited_by_address(self):
+        self.register()
+        def enter(client, email, password='errada-errada'):
+            return client.post('/api/auth/login', json={'email': email, 'password': password}).status_code
+        with patch.object(auth_routes, 'login_address_limiter', AttemptLimiter(limit=3, window_seconds=600)):
+            fresh = self.new_client()
+            # Quem acerta não gasta a cota da turma.
+            self.assertEqual([enter(fresh, CREDENTIALS['email'], CREDENTIALS['password']) for _ in range(5)], [200] * 5)
+            self.assertEqual([enter(fresh, f'alvo{number}@example.invalid') for number in range(5)], [401] * 3 + [429] * 2)
+            self.assertEqual(enter(TestClient(app, client=('203.0.113.9', 5000)), 'alvo9@example.invalid'), 401)
+
+    def test_login_limit_by_address_fits_a_classroom(self):
+        self.assertGreaterEqual(auth_routes.login_address_limiter.limit, 40)
+
+    def test_obvious_passwords_are_refused_when_created_or_changed(self):
+        for password in ('12345678', '25121998', 'password', 'Password123', 'Senha@123', 'P@ssw0rd!', 'qwertyuiop', 'aaaaaaaa',
+                         'abababab', 'flamengo10', 'gamecompass', 'ana@example.invalid', 'anaclaudia1'):
+            refused = self.register(email='anaclaudia@example.invalid' if password == 'anaclaudia1' else CREDENTIALS['email'],
+                                    password=password)
+            self.assertEqual(refused.status_code, 422, password)
+            self.assertIn('fácil de adivinhar', refused.json()['detail'], password)
+        self.assertFalse(self.store.users)
+        for number, password in enumerate(('senha-de-teste-1', 'cavalo correto bateria', 'x7Kq-29fLz')):
+            self.assertEqual(self.register(self.new_client(), email=f'p{number}@example.invalid', password=password).status_code, 201, password)
+        self.register()
+        changed = self.client.post('/api/auth/password', json={'current': CREDENTIALS['password'], 'next': 'senha123'})
+        self.assertEqual(changed.status_code, 422)
+
+    def test_names_need_visible_text_without_hidden_characters(self):
+        for name in ('x\x00y', 'Ana\u202egpj.exe', 'a\nb', 'Ana\u200b', '\u200d\u200d', '\u2066ab'):
+            self.assertEqual(self.register(name=name).status_code, 422, ascii(name))
+        self.assertEqual(self.register(email='a\x00b@example.invalid').status_code, 422)
+        self.assertEqual(self.register(name='João 👩\u200d💻').status_code, 201)
+        self.assertEqual(self.client.patch('/api/me/profile', json={'genres': ['RPG\x00']}).status_code, 422)
 
     def test_avatar_is_one_of_the_characters_and_null_goes_back_to_default(self):
         self.register()

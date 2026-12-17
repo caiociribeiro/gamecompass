@@ -1,13 +1,15 @@
 """Entradas de conta e de perfil. O id do usuário nunca vem do cliente."""
 
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
-from .recommendations import HardwareInput, Preference, SteamID
+from .recommendations import HardwareInput, Preference, SteamID, visible_text
 
-DisplayName = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=2, max_length=80)]
+DisplayName = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=2, max_length=80),
+                        AfterValidator(visible_text)]
 Email = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, to_lower=True, max_length=254,
-                                         pattern=r'^[^\s@]+@[^\s@]+\.[^\s@]+$')]
+                                         pattern=r'^[^\s@]+@[^\s@]+\.[^\s@]+$'),
+                  AfterValidator(visible_text)]
 NewPassword = Annotated[str, StringConstraints(strict=True, min_length=8, max_length=128)]
 AnyPassword = Annotated[str, StringConstraints(strict=True, min_length=1, max_length=128)]
 

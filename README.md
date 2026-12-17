@@ -50,7 +50,7 @@ Isso sobe o Neo4j, carrega o catálogo, sobe a API e o site, nessa ordem. O site
 
 As portas ficam presas ao `127.0.0.1` e podem ser trocadas no `.env`. Ao publicar o site em outra porta, inclua a nova origem em `ALLOWED_ORIGINS`, ou a API recusa cadastro e perfil. `API_WORKERS` define quantos processos a API usa (padrão 4).
 
-O `.env` define a senha local do Neo4j (`compass_secret`) e é ignorado pelo Git. `NEO4J_AUTH` só vale na criação do volume: mudar a senha depois não altera um banco que já existe. O Neo4j está fixo na 5.23.0; não reaproveite um volume criado por uma versão mais nova.
+O `.env` define a senha local do Neo4j (`compass_secret`) e é ignorado pelo Git. `NEO4J_AUTH` só vale na criação do volume: mudar a senha depois não altera um banco que já existe. O Neo4j está fixo na 5.26.35. Um banco criado pela 5.23.0 é atualizado sozinho no primeiro `up`, mas não volta para a versão antiga: faça antes o [backup das contas](#backup-das-contas).
 
 O catálogo já vem pronto. A cada `up`, o serviço `catalog` confere o Neo4j e, se o banco estiver vazio ou desatualizado, carrega as 412 peças e os 250 jogos versionados em `data/catalog/`. Num banco novo isso leva menos de um minuto, e nos `up` seguintes só confere. A API só sobe depois disso. Não é preciso coletar nada da Steam nem rodar scripts.
 
@@ -63,7 +63,7 @@ Para **atualizar** o catálogo (trocar jogos, revisar requisitos ou peças), que
 | API | `docker compose run --rm --no-deps -v "$PWD/backend:/app" api python -m unittest discover -s tests -v` | Sim |
 | Scripts de dados | `python -m unittest discover -s scripts -p "test_*.py" -v` | Sim |
 | Frontend (lint, unidade, interface e build) | `cd frontend && npm run lint && npm test && npm run build` | Sim |
-| Alertas de segurança nas dependências | `cd frontend && npm audit --omit=dev` | Em `dependencias.yml`: quando elas mudam e toda segunda |
+| Alertas de segurança nas dependências | `cd frontend && npm audit` | Em `dependencias.yml`: quando elas mudam e toda segunda |
 | API e carregadores com Neo4j real | `GAMECOMPASS_TEST_NEO4J=1` em `test_users_neo4j.py`; `scripts/test_*_loader.py --integration` | Sim (job `neo4j`) |
 | Ponta a ponta pela API | `GAMECOMPASS_E2E=1 python3 tests/e2e/test_api_flow.py` | Sim (job `neo4j`) |
 | Ponta a ponta no navegador | `cd frontend && npm run e2e` | Sim (job `browser`, que sobe o projeto inteiro do zero) |
@@ -79,7 +79,7 @@ cd backend && ../.venv/bin/python -m unittest discover -s tests -v
 
 No Windows, troque `.venv/bin/` por `.venv\Scripts\`. Os testes funcionam no Windows sem configuração extra: toda leitura e escrita de arquivo de texto passa `encoding="utf-8"`, porque o padrão do Windows não é UTF-8 e quebraria os acentos. Mantenha isso ao escrever código novo.
 
-O CI (`.github/workflows/ci.yml`) roda em todo pull request e em todo push para o `master`, sem Steam nem segredos. O job `neo4j` sobe um Neo4j 5.23 vazio e descartável, carrega o catálogo versionado, confere que uma segunda carga não muda nada e roda os testes com banco real e o ponta a ponta pela API. Os testes de ponta a ponta criam uma conta descartável e a apagam no fim (no CI, ela some com o banco do job).
+O CI (`.github/workflows/ci.yml`) roda em todo pull request e em todo push para o `master`, sem Steam nem segredos. O job `neo4j` sobe um Neo4j 5.26 vazio e descartável, carrega o catálogo versionado, confere que uma segunda carga não muda nada e roda os testes com banco real e o ponta a ponta pela API. Os testes de ponta a ponta criam uma conta descartável e a apagam no fim (no CI, ela some com o banco do job).
 
 ## Pastas
 

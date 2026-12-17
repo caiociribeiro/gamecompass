@@ -33,9 +33,12 @@ def token_digest(token: str) -> str:
 
 
 class AttemptLimiter:
-    """Bloqueia uma chave (IP, IP + e-mail ou IP + conta) depois de `limit` falhas em `window_seconds`.
+    """Deixa passar até `limit` tentativas por chave (IP, IP + e-mail ou IP + conta) em `window_seconds`.
 
-    As falhas ficam no repositório de contas (o Neo4j, na API real), e não na memória do processo:
+    A tentativa é reservada ANTES de conferir a senha, numa operação só no banco. Contar depois deixaria
+    dezenas de tentativas simultâneas passarem juntas. Quem acerta devolve a reserva (release ou reset).
+
+    As tentativas ficam no repositório de contas (o Neo4j, na API real), e não na memória do processo:
     todos os processos da API (API_WORKERS) veem a mesma contagem e o bloqueio vale para todos.
     A chave é guardada como SHA-256, sem o e-mail nem o IP em texto.
     """
@@ -47,13 +50,14 @@ class AttemptLimiter:
     def _digest(key: str) -> str:
         return hashlib.sha256(key.encode("utf-8")).hexdigest()
 
-    def blocked(self, store, key: str) -> bool:
+    def take(self, store, key: str) -> float | None:
+        """Reserva uma tentativa e devolve o momento dela, ou None se o limite já foi atingido."""
         now = time.time()
-        return store.recent_failures(key=self._digest(key), since=now - self.window) >= self.limit
+        allowed = store.take_attempt(key=self._digest(key), now=now, since=now - self.window, limit=self.limit)
+        return now if allowed else None
 
-    def fail(self, store, key: str) -> None:
-        now = time.time()
-        store.add_failure(key=self._digest(key), now=now, since=now - self.window)
+    def release(self, store, key: str, moment: float) -> None:
+        store.release_attempt(key=self._digest(key), moment=moment)
 
     def reset(self, store, key: str) -> None:
         store.clear_failures(key=self._digest(key))
