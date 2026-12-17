@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from "react-router-dom"
 import { useSession } from "../context/SessionContext"
 import { useSound } from "../context/SoundContext"
 import { Avatar } from "./PixelIcons"
+import { mainContent } from "./SkipLink"
 
 const PHASE: [RegExp, string][] = [
   [/^\/app\/preferencias/, "FASE 1 · PERFIL"],
@@ -23,10 +24,20 @@ const MENU: [string, string, string][] = [
 ]
 
 function SideMenu({ pathname, onClose }: { pathname: string; onClose: () => void }) {
-  const first = useRef<HTMLAnchorElement>(null)
+  const menu = useRef<HTMLDivElement>(null)
+  useEffect(() => menu.current?.querySelector<HTMLElement>("li a")?.focus(), [])
   useEffect(() => {
-    first.current?.focus()
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose()
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose()
+      if (event.key !== "Tab" || !menu.current) return
+      // O Tab dá a volta dentro do menu: a página de trás está coberta.
+      const items = [...menu.current.querySelectorAll<HTMLElement>("a, button")]
+      const index = items.findIndex((item) => item === document.activeElement)
+      const leaving = event.shiftKey ? index <= 0 : index === -1 || index === items.length - 1
+      if (!leaving) return
+      event.preventDefault()
+      items[event.shiftKey ? items.length - 1 : 0].focus()
+    }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [onClose])
@@ -34,19 +45,24 @@ function SideMenu({ pathname, onClose }: { pathname: string; onClose: () => void
   return (
     <>
       <div className="drawer-backdrop" onClick={onClose} aria-hidden="true" />
-      <nav className="drawer" id="menu-lateral" aria-label="Menu das fases">
-        <p className="drawer-title">MENU</p>
+      <div className="drawer" id="menu-lateral" role="dialog" aria-modal="true" aria-label="Menu das fases" ref={menu}>
+        <div className="drawer-head">
+          <p className="drawer-title">MENU</p>
+          <button type="button" className="top-btn" onClick={onClose}>FECHAR</button>
+        </div>
+        <nav aria-label="Fases">
         <ul>
-          {MENU.map(([to, mark, name], index) => (
+          {MENU.map(([to, mark, name]) => (
             <li key={to}>
-              <Link ref={index === 0 ? first : undefined} to={to} className={current(to) ? "cur" : ""} aria-current={current(to) ? "page" : undefined} onClick={onClose}>
+              <Link to={to} className={current(to) ? "cur" : ""} aria-current={current(to) ? "page" : undefined} onClick={onClose}>
                 <b aria-hidden="true">{mark}</b>
                 {name}
               </Link>
             </li>
           ))}
         </ul>
-      </nav>
+        </nav>
+      </div>
     </>
   )
 }
@@ -93,7 +109,7 @@ export function AppShell() {
         </div>
       </header>
       {open && <SideMenu pathname={pathname} onClose={close} />}
-      <main className="workspace-main">
+      <main className="workspace-main" {...mainContent}>
         {guest && (
           <p className="guest-banner" role="note">
             <b>MODO VISITANTE.</b> <span className="guest-more">Suas escolhas ficam só neste navegador. </span>

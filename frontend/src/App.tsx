@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react"
 import { Route, Routes } from "react-router-dom"
 import { AppShell } from "./components/AppShell"
+import { SkipLink } from "./components/SkipLink"
 import { GuestOnly, RequireAuth } from "./components/Guards"
 import { Landing } from "./pages/Landing"
 
@@ -20,6 +21,8 @@ const Register = lazy(() => import("./pages/Register").then((module) => ({ defau
 
 export function App() {
   return (
+    <>
+    <SkipLink />
     <Suspense fallback={<p className="hint page-loading" role="status">Carregando…</p>}>
     <Routes>
       <Route path="/" element={<Landing />} />
@@ -67,5 +70,6 @@ export function App() {
       <Route path="*" element={<NotFound />} />
     </Routes>
     </Suspense>
+    </>
   )
 }

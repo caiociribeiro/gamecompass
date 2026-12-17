@@ -50,7 +50,7 @@
 }
 .search-select [role="option"] strong { font-weight: 400; }
 .search-select [role="option"] span { font: 10px var(--px); opacity: 0.7; }
-.search-select [role="option"]:hover, .search-select [role="option"]:focus-visible { background: var(--yellow); color: var(--ink); outline: none; }
+.search-select [role="option"]:hover, .search-select [role="option"][aria-selected="true"] { background: var(--yellow); color: var(--ink); outline: none; }
 .picked {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 3px solid var(--ink);
   background: var(--green-dk); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 8px 10px; font-size: 26px;

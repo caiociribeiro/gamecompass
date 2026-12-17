@@ -16,7 +16,7 @@ export const FRONTEND = fileURLToPath(new URL("../../", import.meta.url))
 /** Caminho de um arquivo de frontend/src pronto para entrar num import do Harness. */
 export const src = (path: string) => JSON.stringify(join(FRONTEND, "src", path))
 
-export type FetchHandler = (path: string, options: any, log: string[]) => Response | Promise<Response>
+export type FetchHandler = (path: string, options: any, log: string[], query: URLSearchParams) => Response | Promise<Response>
 
 const GLOBALS = ["window", "document", "navigator", "localStorage", "HTMLElement", "Event", "MouseEvent", "IS_REACT_ACT_ENVIRONMENT"]
 
@@ -44,9 +44,9 @@ export async function mountReact(t: TestContext, options: {
   options.beforeImport?.()
   const log: string[] = []
   t.mock.method(globalThis, "fetch", async (url: any, init: any = {}) => {
-    const path = new URL(String(url), "http://localhost").pathname
+    const { pathname: path, searchParams } = new URL(String(url), "http://localhost")
     log.push(`${init.method ?? "GET"} ${path}`)
-    return options.fetch(path, init, log)
+    return options.fetch(path, init, log, searchParams)
   })
   const m = await import(pathToFileURL(outfile).href)
   const { act } = m.React
@@ -69,6 +69,14 @@ export async function mountReact(t: TestContext, options: {
   const click = (element: Element) => act(async () => {
     element.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }))
   })
+  /** Tecla apertada em `element` (por padrão, onde o foco está). Devolve false se a página impediu a ação padrão. */
+  const press = async (key: string, init: object = {}, element: Element = document.activeElement ?? document.body) => {
+    let allowed = true
+    await act(async () => {
+      allowed = element.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }))
+    })
+    return allowed
+  }
   /** Primeiro botão cujo texto (sem espaços nas pontas) é exatamente `label`. */
   const button = (label: string) => [...document.querySelectorAll("button")].find((item) => item.textContent?.trim() === label)
   /** Digita num input controlado pelo React (o setter nativo dispara o onChange). */
@@ -76,5 +84,5 @@ export async function mountReact(t: TestContext, options: {
     const setter = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, "value")!.set!
     await act(async () => { setter.call(input, value); input.dispatchEvent(new dom.window.Event("input", { bubbles: true })) })
   }
-  return { m, act, dom, log, settle, click, button, type }
+  return { m, act, dom, log, settle, click, press, button, type }
 }

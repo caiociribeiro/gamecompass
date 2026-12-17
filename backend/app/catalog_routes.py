@@ -3,6 +3,7 @@
 import json
 import re
 import time
+from typing import Literal
 from fastapi import APIRouter, HTTPException, Query, Request
 from neo4j.exceptions import DriverError, Neo4jError
 
@@ -67,14 +68,22 @@ def game_collection(request, appids, *, context=_UNSET):
 
 
 @router.get("/games/search")
-def search_games(request: Request, q: str = Query(min_length=2, max_length=100)):
-    """Catálogo primeiro; a Steam só completa a lista e, se falhar, não derruba o que o catálogo achou."""
+def search_games(request: Request, q: str = Query(min_length=2, max_length=100),
+                 source: Literal["all", "catalog"] = "all"):
+    """Catálogo primeiro; a Steam só completa a lista e, se falhar, não derruba o que o catálogo achou.
+
+    Com source=catalog a resposta sai na hora, sem esperar a Steam; a tela usa as duas consultas juntas.
+    """
     if not 2 <= len(" ".join(q.split())) <= 100:
         raise HTTPException(422, "Digite de 2 a 100 caracteres para pesquisar.")
     try:
         found = search_graph_titles(request.app.state.neo4j_driver, settings.neo4j_database, q)
-    except (DriverError, Neo4jError, OSError, ValueError):
+    except (DriverError, Neo4jError, OSError, ValueError) as exc:
+        if source == "catalog":
+            raise HTTPException(503, "Não foi possível consultar o catálogo de jogos no Neo4j.") from exc
         found = []
+    if source == "catalog":
+        return {"items": found, "source": "neo4j", "issues": []}
     try:
         steam = request.app.state.steam_client.search(q)["items"]
     except SteamError as exc:

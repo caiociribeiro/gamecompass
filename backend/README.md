@@ -124,7 +124,7 @@ Cada `POST /api/recommendations` feito com sessão guarda um retrato em `(:User)
 | `GET /api/games?appids=123,456` | Até 30 jogos, do grafo ou, se faltarem, da Steam |
 | `GET /api/games/{appid}` | Detalhes de um jogo |
 | `GET /api/games/{appid}/similar` | Até 6 jogos do catálogo com gêneros, temáticas e estúdio em comum (sem os não curtidos da sessão) |
-| `GET /api/games/search?q=nome` | Busca por nome: primeiro nos títulos do catálogo, depois a Steam completa a lista (até 20, sem repetir) |
+| `GET /api/games/search?q=nome` | Busca por nome: primeiro nos títulos do catálogo, depois a Steam completa a lista (até 20, sem repetir). Com `&source=catalog`, responde na hora só com o catálogo; a tela faz as duas consultas juntas |
 | `GET /api/games/anchors` | Sugestões editoriais de âncora (`data/catalog/anchor_suggestions.json`), lidas do catálogo; a Steam só é consultada para alguma que falte |
 | `GET /api/games/discover` | Candidatos ligados às âncoras por gênero e temática |
 
