@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react"
 import { Link } from "react-router-dom"
 import { Logo } from "./Logo"
+import { mainContent } from "./SkipLink"
 import "../styles/public.css"
 
 export function AuthFrame({
@@ -13,7 +14,7 @@ export function AuthFrame({
   children: ReactNode
 }) {
   return (
-    <div className="auth">
+    <main className="auth" {...mainContent}>
       <section className="auth-panel">
         <Link to="/" className="auth-back">
           ◀ INÍCIO
@@ -25,7 +26,7 @@ export function AuthFrame({
         <p className="lede">{lede}</p>
         {children}
       </section>
-    </div>
+    </main>
   )
 }
 

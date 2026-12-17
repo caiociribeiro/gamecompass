@@ -3,6 +3,7 @@ import { Logo } from "../components/Logo"
 import { useTitle } from "../components/PageHeader"
 import { useSession } from "../context/SessionContext"
 import { CompassIcon } from "../components/PixelIcons"
+import { mainContent } from "../components/SkipLink"
 import "../styles/public.css"
 
 const STEPS = [
@@ -102,6 +103,7 @@ export function Landing() {
         </nav>
       </header>
 
+      <main {...mainContent}>
       <section className="hero">
         <div className="hero-compass">
           <CompassIcon spin size={76} />
@@ -161,7 +163,7 @@ export function Landing() {
           ))}
         </ol>
       </section>
-
+      </main>
     </div>
   )
 }

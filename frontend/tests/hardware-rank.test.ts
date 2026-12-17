@@ -24,3 +24,9 @@ test("CPUs (sem dado de popularidade) seguem a pontuação; busca põe quem come
   assert.equal(searchRanked(cpus, "").length, 3)
   assert.equal(surveyLabel("March 2027"), "mar/2027")
 })
+
+test("quem tem o termo digitado como está vem antes de quem só tem os pedaços dele", () => {
+  const options = ["AMD Ryzen 7 9850X3D", "AMD Ryzen 9 9950X3D", "AMD Ryzen 7 5800X", "AMD Ryzen 5 9600X", "AMD Ryzen 5 5600"].map((label) => ({ label }))
+  assert.deepEqual(searchRanked(options, "ryzen 5").map((item) => item.label).slice(0, 2), ["AMD Ryzen 5 9600X", "AMD Ryzen 5 5600"])
+  assert.equal(searchRanked(options, "ryzen 5").length, 5, "os outros continuam na lista, depois")
+})

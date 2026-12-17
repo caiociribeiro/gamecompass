@@ -36,12 +36,18 @@ export function rankParts(parts: Part[], survey?: GpuSurvey): RankedOption[] {
     })
 }
 
-/** Filtra mantendo a ordem de popularidade, mas com quem começa pelo termo digitado na frente. */
+/** Filtra mantendo a ordem de popularidade, com o termo digitado como está na frente ("ryzen 5" antes de "Ryzen 9 9950X"). */
 export function searchRanked<T extends { label: string }>(options: T[], query: string, limit = 8): T[] {
-  const needle = fold(query.trim())
+  const needle = fold(query.trim()).replace(/\s+/g, " ")
   if (!needle) return options.slice(0, limit)
-  const words = needle.split(/\s+/)
-  const hits = options.filter((option) => { const text = fold(option.label); return words.every((word) => text.includes(word)) })
-  const starts = (option: T) => fold(option.label).split(/\s+/).some((word) => word.startsWith(words[0]))
-  return [...hits.filter(starts), ...hits.filter((option) => !starts(option))].slice(0, limit)
+  const words = needle.split(" ")
+  const tiers: T[][] = [[], [], []]
+  for (const option of options) {
+    const text = fold(option.label)
+    if (!words.every((word) => text.includes(word))) continue
+    const exact = ` ${text}`.includes(` ${needle}`)
+    const starts = text.split(/\s+/).some((word) => word.startsWith(words[0]))
+    tiers[exact ? 0 : starts ? 1 : 2].push(option)
+  }
+  return tiers.flat().slice(0, limit)
 }

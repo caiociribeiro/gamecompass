@@ -546,6 +546,25 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(data["source"], "neo4j")
         self.assertTrue(data["issues"])
 
+    def test_catalog_only_search_answers_without_waiting_for_steam(self):
+        self.driver.title_rows = [{"id": "1091500", "title": "Jogo fixture 1091500"}]
+        for query, items in (("fixture", [{"id": "1091500", "title": "Jogo fixture 1091500"}]), ("inexistente", [])):
+            response = self.client.get("/api/games/search", params={"q": query, "source": "catalog"})
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json(), {"items": items, "source": "neo4j", "issues": []})
+        self.assertEqual(self.calls, [])
+
+    def test_catalog_only_search_reports_the_database_being_down(self):
+        self.driver.error = ServiceUnavailable("fixture")
+        response = self.client.get("/api/games/search", params={"q": "fixture", "source": "catalog"})
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(self.calls, [])
+
+    def test_unknown_search_source_is_rejected(self):
+        response = self.client.get("/api/games/search", params={"q": "fixture", "source": "outra"})
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(self.calls, [])
+
     def test_search_still_uses_steam_when_the_database_is_down(self):
         self.driver.error = ServiceUnavailable("fixture")
         response = self.client.get("/api/games/search", params={"q": "fixture"})

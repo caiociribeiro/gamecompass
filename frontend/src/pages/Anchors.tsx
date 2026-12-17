@@ -15,6 +15,12 @@ import type { GameSearchResult } from "../types"
 const GAME_TYPE = "application/x-gamecompass-game"
 const SLOT_TYPE = "application/x-gamecompass-slot"
 
+// Pausa na digitação antes de consultar: o catálogo responde em milésimos; a Steam demora e limita as consultas.
+const CATALOG_DELAY_MS = 120
+const STEAM_DELAY_MS = 350
+
+type SearchAnswer = { items: GameSearchResult[]; issues: { message: string }[] }
+
 type Suggestions = {
   items: GameSearchResult[]
   issues: { appid: string; message: string }[]
@@ -29,6 +35,7 @@ export function Anchors() {
   const [searching, setSearching] = useState(false)
   const [adding, setAdding] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
   const [searchRevision, setSearchRevision] = useState(0)
   const [addError, setAddError] = useState<string | null>(null)
   const [suggestions, setSuggestions] = useState<GameSearchResult[]>([])
@@ -68,13 +75,28 @@ export function Anchors() {
     const controller = new AbortController()
     setResults([])
     setError(null)
+    setNotice(null)
     setSearching(false)
     if (term.length < 2 || full) return () => controller.abort()
     setSearching(true)
-    const timer = setTimeout(() => {
-      apiGet<{ items: GameSearchResult[] }>(`/games/search?q=${encodeURIComponent(term)}`, controller.signal)
+    const path = `/games/search?q=${encodeURIComponent(term)}`
+    // Os jogos do catálogo aparecem na hora; a lista completa, que espera a Steam, entra no lugar depois.
+    let complete = false
+    const catalogTimer = setTimeout(() => {
+      apiGet<SearchAnswer>(`${path}&source=catalog`, controller.signal)
         .then((data) => {
-          if (!controller.signal.aborted) setResults(data.items)
+          if (!controller.signal.aborted && !complete) setResults(data.items)
+        })
+        // A consulta completa também lê o catálogo e mostra o erro, se houver.
+        .catch(() => undefined)
+    }, CATALOG_DELAY_MS)
+    const timer = setTimeout(() => {
+      apiGet<SearchAnswer>(path, controller.signal)
+        .then((data) => {
+          if (controller.signal.aborted) return
+          complete = true
+          setResults(data.items)
+          setNotice(data.issues[0]?.message ?? null)
         })
         .catch((error) => {
           if (!controller.signal.aborted) setError(apiError(error))
@@ -82,13 +104,15 @@ export function Anchors() {
         .finally(() => {
           if (!controller.signal.aborted) setSearching(false)
         })
-    }, 350)
+    }, STEAM_DELAY_MS)
     return () => {
+      clearTimeout(catalogTimer)
       clearTimeout(timer)
       controller.abort()
     }
   }, [term, full, searchRevision])
   if (!user) return null
+  const shown = results.filter((game) => !anchorIds.includes(game.id))
   const selected = anchorIds.map((id) => games.find((game) => game.id === id))
   // Jogos já escolhidos cujos dados ainda estão chegando: é carregamento, não falta de escolha.
   const loadingSaved = gamesLoading && selected.some((game) => !game)
@@ -235,31 +259,9 @@ export function Anchors() {
           onChange={(event) => setQuery(event.target.value)}
         />
       </label>
-      {searching && (
-        <p className="hint" role="status">
-          Buscando jogos…
-        </p>
-      )}
-      {error && (
-        <div className="banner warn" role="alert">
-          <p>{error}</p>
-          <button
-            type="button"
-            className="btn ghost small"
-            onClick={() => setSearchRevision((value) => value + 1)}
-          >
-            Tentar novamente
-          </button>
-        </div>
-      )}
-      {!searching && !error && term.length >= 2 && !full && !results.length && (
-        <p className="empty">Nenhum jogo encontrado para esse nome.</p>
-      )}
-      {!full && (
+      {!full && shown.length > 0 && (
         <ul className="search-results">
-          {results
-            .filter((game) => !anchorIds.includes(game.id))
-            .map((game) => (
+          {shown.map((game) => (
               <li key={game.id} draggable={!adding} onDragStart={(event) => startDrag(event, game)} onDragEnd={endDrag}>
                 <div>
                   <strong>{game.title}</strong>
@@ -275,6 +277,28 @@ export function Anchors() {
               </li>
             ))}
         </ul>
+      )}
+      {/* Abaixo da lista: quando a Steam termina, o aviso some sem mover os botões já visíveis. */}
+      {searching && (
+        <p className="hint" role="status">
+          {shown.length ? "Buscando mais jogos na Steam…" : "Buscando jogos…"}
+        </p>
+      )}
+      {error && (
+        <div className="banner warn" role="alert">
+          <p>{error}</p>
+          <button
+            type="button"
+            className="btn ghost small"
+            onClick={() => setSearchRevision((value) => value + 1)}
+          >
+            Tentar novamente
+          </button>
+        </div>
+      )}
+      {notice && <p className="hint" role="status">{notice}</p>}
+      {!searching && !error && term.length >= 2 && !full && !results.length && (
+        <p className="empty">Nenhum jogo encontrado para esse nome.</p>
       )}
       {term.length < 2 && (
         <section className="anchor-suggestions" aria-labelledby="anchor-suggestions-title">
