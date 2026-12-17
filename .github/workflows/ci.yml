@@ -59,7 +59,7 @@ jobs:
     timeout-minutes: 15
     services:
       neo4j:
-        image: neo4j:5.23.0-community
+        image: neo4j:5.26.35-community
         env:
           NEO4J_AUTH: neo4j/ci-somente-para-teste
         ports:

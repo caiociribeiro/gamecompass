@@ -79,5 +79,19 @@ class SiteServerTests(unittest.TestCase):
         self.assertEqual(fetch("/")[0], 200, "o resto do site continua respondendo")
 
 
+    def test_searches_and_comparisons_have_a_shared_limit(self):
+        # Corpo e busca inválidos: a API recusa sem calcular nada e sem consultar a Steam.
+        def ask(number):
+            if number % 2:
+                return fetch("/api/games/search?q=a")
+            return fetch("/api/games/1/comparison", method="POST", data=b"[]", headers={"Content-Type": "application/json"})
+        with ThreadPoolExecutor(30) as pool:
+            answers = list(pool.map(ask, range(400)))
+        limited = [body for status, _, body in answers if status == 429]
+        self.assertTrue(limited, "400 pedidos seguidos do mesmo endereço precisam esbarrar no limite")
+        self.assertGreaterEqual(len(answers) - len(limited), 100, "uma turma abrindo o site junta não pode ser barrada")
+        self.assertIn("Aguarde", json.loads(limited[0])["detail"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

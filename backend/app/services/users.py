@@ -141,23 +141,25 @@ class UserStore:
                          uid=user_id, props=profile_properties(changes), now=now)
         return rows[0]["user"] if rows else None
 
-    # Falhas de login (limitador compartilhado por todos os processos da API). `key` já vem em SHA-256.
-    def recent_failures(self, *, key: str, since: float) -> int:
-        rows = self._run("MATCH (a:LoginAttempt {key: $key}) RETURN size([t IN a.failures WHERE t > $since]) AS n",
-                         key=key, since=since)
-        return rows[0]["n"] if rows else 0
-
-    def add_failure(self, *, key: str, now: float, since: float) -> int:
+    # Tentativas contadas pelos limites (compartilhadas por todos os processos da API). `key` já vem em SHA-256.
+    def take_attempt(self, *, key: str, now: float, since: float, limit: int) -> bool:
+        """Conta a tentativa se ainda houver espaço na janela. Devolve False, sem contar, se o limite já foi atingido."""
         self.ensure_schema()
-        # O primeiro SET trava o nó; só então a lista é lida e regravada, sem perder falhas de outro processo.
+        # O primeiro SET trava o nó; só então a lista é lida e regravada, sem perder tentativas simultâneas.
         rows = self._run(
             "MERGE (a:LoginAttempt {key: $key}) SET a.updated_at = $now, a.expires_at = $expires"
-            " WITH a SET a.failures = [t IN coalesce(a.failures, []) WHERE t > $since] + [$now]"
-            " RETURN size(a.failures) AS n", key=key, now=now, since=since, expires=now + (now - since))
-        # Faxina: chaves sem falha recente não servem mais para nada.
+            " WITH a, [t IN coalesce(a.failures, []) WHERE t > $since] AS recent"
+            " SET a.failures = CASE WHEN size(recent) < $limit THEN recent + [$now] ELSE recent END"
+            " RETURN size(recent) < $limit AS allowed",
+            key=key, now=now, since=since, limit=limit, expires=now + (now - since))
+        # Faxina: chaves sem tentativa recente não servem mais para nada.
         # Cada limite tem sua janela (login: 5 minutos; cadastro: 1 hora), por isso o prazo fica no próprio nó.
         self._run("MATCH (a:LoginAttempt) WHERE coalesce(a.expires_at, a.updated_at) <= $now DELETE a", now=now)
-        return rows[0]["n"]
+        return rows[0]["allowed"]
+
+    def release_attempt(self, *, key: str, moment: float) -> None:
+        self._run("MATCH (a:LoginAttempt {key: $key}) SET a.updated_at = a.updated_at"
+                  " WITH a SET a.failures = [t IN a.failures WHERE t <> $moment]", key=key, moment=moment)
 
     def clear_failures(self, *, key: str) -> None:
         self._run("MATCH (a:LoginAttempt {key: $key}) DELETE a", key=key)

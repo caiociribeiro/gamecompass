@@ -7,6 +7,7 @@ from neo4j.exceptions import DriverError, Neo4jError
 
 from .core.config import settings
 from .schemas.auth import AccountDeleteInput, LoginInput, PasswordChangeInput, ProfilePatch, RegisterInput
+from .services.password_rules import MESSAGE as OBVIOUS_PASSWORD, is_obvious
 from .services.auth import AttemptLimiter, hash_password, new_token, token_digest, verify_password
 from .services.users import EmailTaken, UserStore, account_from
 
@@ -14,7 +15,9 @@ COOKIE = 'gc_session'
 SAFE_METHODS = {'GET', 'HEAD', 'OPTIONS'}
 UNAVAILABLE = 'Não foi possível acessar as contas no Neo4j. Tente novamente em alguns instantes.'
 limiter = AttemptLimiter()
-# Por endereço. Folgado de propósito: uma turma inteira costuma sair para a internet com o mesmo endereço.
+# Por endereço. Folgados de propósito: uma turma inteira costuma sair para a internet com o mesmo endereço.
+# O de login conta só os erros, em qualquer e-mail: barra quem testa uma senha comum em muitas contas.
+login_address_limiter = AttemptLimiter(limit=50, window_seconds=600)
 register_limiter = AttemptLimiter(limit=30, window_seconds=3600)
 
 
@@ -80,14 +83,18 @@ def client_key(request: Request, scope: str) -> str:
     return f'{scope}:{request.client.host if request.client else "?"}'
 
 
+def refuse_obvious(password: str, email: str) -> None:
+    if is_obvious(password, email):
+        raise HTTPException(422, OBVIOUS_PASSWORD)
+
+
 @router.post('/auth/register', status_code=201)
 def register(payload: RegisterInput, request: Request, response: Response):
+    refuse_obvious(payload.password, payload.email)
     store = store_of(request)
-    key = client_key(request, 'register')
-    if database(lambda: register_limiter.blocked(store, key)):
-        raise HTTPException(429, 'Muitos cadastros a partir desta conexão. Tente de novo em uma hora.')
     # Conta toda tentativa, inclusive com e-mail repetido: assim também não dá para testar e-mails em massa.
-    database(lambda: register_limiter.fail(store, key))
+    if database(lambda: register_limiter.take(store, client_key(request, 'register'))) is None:
+        raise HTTPException(429, 'Muitos cadastros a partir desta conexão. Tente de novo em uma hora.')
     password_hash = hash_password(payload.password)
     try:
         user = database(lambda: store.create_user(
@@ -102,14 +109,18 @@ def register(payload: RegisterInput, request: Request, response: Response):
 def login(payload: LoginInput, request: Request, response: Response):
     store = store_of(request)
     key = f'{client_key(request, "login")}:{payload.email}'
-    if database(lambda: limiter.blocked(store, key)):
+    address = client_key(request, 'login-address')
+    if database(lambda: limiter.take(store, key)) is None:
         raise HTTPException(429, 'Muitas tentativas de entrada. Aguarde alguns minutos.')
+    reserved = database(lambda: login_address_limiter.take(store, address))
+    if reserved is None:
+        raise HTTPException(429, 'Muitas tentativas de entrada a partir desta conexão. Aguarde alguns minutos.')
     user = database(lambda: store.find_by_email(payload.email))
     valid = verify_password(user['password_hash'] if user else None, payload.password)
     if not user or not valid:
-        database(lambda: limiter.fail(store, key))
         raise HTTPException(401, 'E-mail ou senha não conferem.')
     database(lambda: limiter.reset(store, key))
+    database(lambda: login_address_limiter.release(store, address, reserved))
     start_session(request, response, user)
     return account_from(user)
 
@@ -139,12 +150,12 @@ def account_details(request: Request):
 @router.post('/auth/password')
 def change_password(payload: PasswordChangeInput, request: Request):
     user, digest = authenticated(request)
+    refuse_obvious(payload.next, user['email'])
     store = store_of(request)
     key = client_key(request, f'password:{user["id"]}')
-    if database(lambda: limiter.blocked(store, key)):
+    if database(lambda: limiter.take(store, key)) is None:
         raise HTTPException(429, 'Muitas tentativas. Aguarde alguns minutos.')
     if not verify_password(user['password_hash'], payload.current):
-        database(lambda: limiter.fail(store, key))
         raise HTTPException(400, 'A senha atual não confere.')
     database(lambda: limiter.reset(store, key))
     new_hash = hash_password(payload.next)
@@ -159,10 +170,9 @@ def delete_account(payload: AccountDeleteInput, request: Request, response: Resp
     user, _ = authenticated(request)
     store = store_of(request)
     key = client_key(request, f'delete:{user["id"]}')
-    if database(lambda: limiter.blocked(store, key)):
+    if database(lambda: limiter.take(store, key)) is None:
         raise HTTPException(429, 'Muitas tentativas. Aguarde alguns minutos.')
     if not verify_password(user['password_hash'], payload.password):
-        database(lambda: limiter.fail(store, key))
         raise HTTPException(400, 'A senha não confere.')
     database(lambda: limiter.reset(store, key))
     database(lambda: store.delete_user(user['id']))

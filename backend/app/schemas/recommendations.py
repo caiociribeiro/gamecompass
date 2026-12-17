@@ -1,11 +1,23 @@
 """O cliente envia identidades e preferências, nunca notas ou requisitos."""
 
+import unicodedata
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
+
+JOINERS = '\u200c\u200d'  # juntam emojis e letras de alguns idiomas; sozinhos não mostram nada
+
+
+def visible_text(value: str) -> str:
+    """Recusa quebras de linha, nulos e caracteres invisíveis, que servem para esconder ou inverter o texto."""
+    kinds = [unicodedata.category(char) for char in value if char not in JOINERS]
+    if not kinds or any(kind in ('Cc', 'Cf', 'Zl', 'Zp') for kind in kinds):
+        raise ValueError('Use só letras, números e símbolos visíveis.')
+    return value
+
 
 SteamID = Annotated[str, StringConstraints(strict=True, pattern=r'^[1-9][0-9]{0,9}$')]
-Name = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=160)]
-Preference = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=80)]
+Name = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=160), AfterValidator(visible_text)]
+Preference = Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=80), AfterValidator(visible_text)]
 
 
 class HardwareInput(BaseModel):

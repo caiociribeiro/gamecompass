@@ -52,7 +52,7 @@ export function Register() {
           <input name="confirm" type="password" autoComplete="new-password" minLength={8} maxLength={128} required />
         </label>
         <FormError message={error} />
-        <p className="hint">Use pelo menos 8 caracteres.</p>
+        <p className="hint">Use pelo menos 8 caracteres. Senhas comuns, como 12345678, não são aceitas.</p>
         <button className="btn" type="submit" disabled={pending}>
           {pending ? "Criando…" : "Criar conta"}
         </button>

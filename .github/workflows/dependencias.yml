@@ -1,6 +1,6 @@
 name: Dependências
 
-# Procura alertas de segurança conhecidos nas dependências que vão para o ar. Fica fora do CI de propósito: um alerta
+# Procura alertas de segurança conhecidos nas dependências, inclusive nas ferramentas de desenvolvimento. Fica fora do CI de propósito: um alerta
 # novo pode surgir a qualquer dia, sem relação com o pull request aberto, e não deve travar o merge dele.
 
 on:
@@ -23,9 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Verificar as dependências do site (alertas altos e críticos)
+      - name: Verificar as dependências e ferramentas do site (alertas altos e críticos)
         working-directory: frontend
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --audit-level=high
 
   pip:
     name: API e scripts (pip-audit)

@@ -4,6 +4,7 @@ Só roda com GAMECOMPASS_TEST_NEO4J=1 e o banco do Compose ativo. Usa e-mails
 únicos de teste e apaga o que criou; não toca em jogos, CPUs ou GPUs.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import os
 import time
 import unittest
@@ -39,11 +40,14 @@ class UserStoreNeo4jTests(unittest.TestCase):
         hour, login = f'teste-hora-{self.tag}', f'teste-login-{self.tag}'
         now = time.time()
         try:
-            self.store.add_failure(key=hour, now=now - 1800, since=now - 1800 - 3600)
-            self.store.add_failure(key=login, now=now, since=now - 300)
-            self.assertEqual(self.store.recent_failures(key=hour, since=now - 3600), 1)
-            self.store.add_failure(key=login, now=now + 1801, since=now + 1501)
-            self.assertEqual(self.store.recent_failures(key=hour, since=0), 0, 'depois de 1 hora, a chave sai do banco')
+            take = self.store.take_attempt
+            self.assertTrue(take(key=hour, now=now - 1800, since=now - 1800 - 3600, limit=1))
+            take(key=login, now=now, since=now - 300, limit=5)
+            self.assertFalse(take(key=hour, now=now, since=now - 3600, limit=1), 'continua contando depois da faxina do login')
+            take(key=login, now=now + 3601, since=now + 3301, limit=5)
+            with self.driver.session(database=settings.neo4j_database) as session:
+                left = session.run("MATCH (a:LoginAttempt {key: $key}) RETURN count(a) AS n", key=hour).single()['n']
+            self.assertEqual(left, 0, 'depois de 1 hora, a chave sai do banco')
         finally:
             self.store.clear_failures(key=hour)
             self.store.clear_failures(key=login)
@@ -51,14 +55,24 @@ class UserStoreNeo4jTests(unittest.TestCase):
     def test_login_failures_are_counted_once_for_all_processes(self):
         key = f'teste-limitador-{self.tag}'
         try:
-            self.assertEqual(self.store.recent_failures(key=key, since=0), 0)
-            self.assertEqual(self.store.add_failure(key=key, now=100.0, since=0), 1)
-            self.assertEqual(self.store.add_failure(key=key, now=200.0, since=0), 2)
-            # Falhas antes de `since` saem da lista na próxima falha e não contam.
-            self.assertEqual(self.store.recent_failures(key=key, since=150.0), 1)
-            self.assertEqual(self.store.add_failure(key=key, now=300.0, since=150.0), 2)
+            take = lambda now, since=0: self.store.take_attempt(key=key, now=now, since=since, limit=2)
+            self.assertEqual([take(100.0), take(200.0), take(210.0)], [True, True, False])
+            # Falhas antes de `since` deixam de contar.
+            self.assertEqual([take(300.0, 150.0), take(310.0, 150.0)], [True, False])
+            self.store.release_attempt(key=key, moment=300.0)
+            self.assertTrue(take(320.0, 150.0))
             self.store.clear_failures(key=key)
-            self.assertEqual(self.store.recent_failures(key=key, since=0), 0)
+            self.assertTrue(take(330.0))
+        finally:
+            self.store.clear_failures(key=key)
+
+    def test_simultaneous_attempts_never_pass_the_limit(self):
+        key, now = f'teste-corrida-{self.tag}', time.time()
+        try:
+            with ThreadPoolExecutor(30) as pool:
+                allowed = list(pool.map(lambda step: self.store.take_attempt(
+                    key=key, now=now + step / 1000, since=now - 300, limit=5), range(90)))
+            self.assertEqual(sum(allowed), 5)
         finally:
             self.store.clear_failures(key=key)
 

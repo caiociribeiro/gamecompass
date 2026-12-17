@@ -12,6 +12,8 @@ map $uri $site_cache {
 # Cada cálculo de sugestões ocupa a API por uns 150 ms. O uso normal passa folgado, mesmo com uma turma
 # inteira na mesma conexão; o limite só barra quem dispara pedidos sem parar.
 limit_req_zone $binary_remote_addr zone=suggestions:10m rate=5r/s;
+# Busca, ficha e comparação de jogos: leves, mas algumas consultam a Steam.
+limit_req_zone $binary_remote_addr zone=games:10m rate=10r/s;
 
 server {
     listen 5173;
@@ -62,6 +64,19 @@ server {
         limit_req_status 429;
         error_page 429 @too_many;
         proxy_pass $api;
+    }
+
+    location /api/games {
+        limit_req zone=games burst=120 nodelay;
+        limit_req_status 429;
+        error_page 429 @too_many_games;
+        proxy_pass $api;
+    }
+
+    location @too_many_games {
+        internal;
+        default_type "application/json; charset=utf-8";
+        return 429 '{"detail":"Muitos pedidos seguidos. Aguarde alguns segundos e tente de novo."}';
     }
 
     location @too_many {
