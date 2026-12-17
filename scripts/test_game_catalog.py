@@ -57,7 +57,7 @@ class GameCatalogTests(unittest.TestCase):
         if not interface.exists():
             self.skipTest("Sem frontend/ aqui (ex.: contêiner com só scripts/ e data/ montados).")
         text = interface.read_text(encoding="utf-8")
-        offered = set(re.findall(r'"([^"]+)"', text.split("export const THEMES")[0]))
+        offered = set(re.findall(r'"([^"]+)"', re.search(r"export const GENRES = \[(.*?)\]", text, re.S)[1]))
         self.assertEqual(genres, offered, "todo gênero do catálogo precisa ser uma opção da Fase 1, e vice-versa")
 
     def test_processed_genres_cannot_disagree_with_their_sources(self):
